@@ -1,0 +1,680 @@
+{
+ "format": "ai3d-director/1",
+ "runtime": "1.0.0",
+ "title": "스마트폰 분해",
+ "duration": 5,
+ "fps": 30,
+ "frames": 150,
+ "width": 1920,
+ "height": 1080,
+ "coordinate": "three-y-up",
+ "unit": "meter",
+ "look": {
+  "environment": "studio-dark",
+  "quality": "semi",
+  "mood": "어두운 제품 스튜디오, 따뜻한 키 + 차가운 림",
+  "envIntensity": 0.45,
+  "environmentMap": "environment.hdr"
+ },
+ "background": "#0d1015",
+ "exposure": 1,
+ "toneMapping": "ACESFilmic",
+ "fog": null,
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "등장·화면 켜짐",
+   "start": 0,
+   "end": 1.2,
+   "note": ""
+  },
+  {
+   "id": "s2",
+   "label": "층별 분해",
+   "start": 1.2,
+   "end": 3.4,
+   "note": ""
+  },
+  {
+   "id": "s3",
+   "label": "부품 소개·정착",
+   "start": 3.4,
+   "end": 5,
+   "note": ""
+  }
+ ],
+ "objects": [
+  {
+   "id": "ground",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "role": "ground",
+    "shadowOnly": false,
+    "color": "#14171c"
+   },
+   "materials": [
+    "ground"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "phone",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "휴대폰 전체",
+   "upgrade": null,
+   "materials": [
+    "back_glass",
+    "battery_wrap",
+    "battery_label",
+    "pcb",
+    "chip",
+    "gold_contact",
+    "camera_body",
+    "lens_ring",
+    "lens_glass",
+    "frame_alu",
+    "display_panel_display",
+    "cover_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "back_glass",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "phone",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "glass-back",
+    "bevel": 0.006
+   },
+   "materials": [
+    "back_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "battery",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "phone",
+   "important": true,
+   "label": "배터리",
+   "upgrade": {
+    "bevel": 0.006
+   },
+   "materials": [
+    "battery_wrap",
+    "battery_label"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "board",
+   "kind": "object",
+   "type": "Group",
+   "parent": "phone",
+   "important": true,
+   "label": "메인보드",
+   "upgrade": null,
+   "materials": [
+    "pcb",
+    "chip",
+    "gold_contact"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "camera_module",
+   "kind": "object",
+   "type": "Group",
+   "parent": "phone",
+   "important": true,
+   "label": "카메라",
+   "upgrade": null,
+   "materials": [
+    "camera_body",
+    "lens_ring",
+    "lens_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "frame",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "phone",
+   "important": false,
+   "label": "프레임",
+   "upgrade": {
+    "material": "aluminum"
+   },
+   "materials": [
+    "frame_alu"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "display",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "phone",
+   "important": true,
+   "label": "디스플레이",
+   "upgrade": {
+    "material": "screen"
+   },
+   "materials": [
+    "display_panel_display"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cover_glass",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "phone",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "glass"
+   },
+   "materials": [
+    "cover_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "board_sparks",
+   "kind": "fx",
+   "type": "Points",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "fx_board_sparks"
+   ],
+   "fx": {
+    "mode": "composite",
+    "blend": "add",
+    "recipe": "particles",
+    "params": {
+     "count": 260,
+     "seed": 5,
+     "emitter": [
+      0,
+      1.2,
+      -0.75
+     ],
+     "radius": 0.5,
+     "dir": [
+      0,
+      1,
+      0
+     ],
+     "spread": 0.55,
+     "speed": 0.9,
+     "gravity": -0.15,
+     "drag": 0.8,
+     "life": 1.6,
+     "t0": 2,
+     "t1": 3.4,
+     "color": "#9fe4ff",
+     "size": 0.085,
+     "blend": "add",
+     "mode": "composite"
+    }
+   },
+   "customShader": false
+  }
+ ],
+ "materials": {
+  "ground": {
+   "type": "MeshStandardMaterial",
+   "color": [
+    0.0069954101845983935,
+    0.008568125615105716,
+    0.011612245176281512
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.55,
+   "metalness": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "upgrade": null
+  },
+  "back_glass": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.012286488353353374,
+    0.024157632443547246,
+    0.057805430183792694
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.22,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.6,
+   "upgrade": {
+    "material": "plastic-gloss"
+   }
+  },
+  "battery_wrap": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.023153366173251363,
+    0.02732089163382382,
+    0.035601314869097636
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.62,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "plastic-matte"
+   }
+  },
+  "battery_label": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.5840784178830671,
+    0.3712376804636741,
+    0.04373502925049377
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.5,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "plastic-matte"
+   }
+  },
+  "pcb": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.013702083043526807,
+    0.10224173307914941,
+    0.04231141061442144
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.47000000000000003,
+   "metalness": 0.1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "pcb"
+   }
+  },
+  "chip": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.0069954101845983935,
+    0.008023192982520563,
+    0.010329823026364548
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.4,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "plastic-matte"
+   }
+  },
+  "gold_contact": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.7681511472425809,
+    0.46207699964472876,
+    0.10224173307914941
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.22,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "gold"
+   }
+  },
+  "camera_body": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2663556047920505,
+    0.2917706498067337,
+    0.3277780980458375
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.32,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "aluminum"
+   }
+  },
+  "lens_ring": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8069522576650873,
+    0.8227857543924378,
+    0.8468732315065057
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.06,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "chrome"
+   }
+  },
+  "lens_glass": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.04373502925049377,
+    0.06847816983662762,
+    0.13286832154414627
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.02,
+   "metalness": 0,
+   "transmission": 0.2,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0.6,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "glass-tinted"
+   }
+  },
+  "frame_alu": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.48514994004665124,
+    0.514917665367466,
+    0.5647115056965487
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.32,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "aluminum"
+   }
+  },
+  "display_panel_display": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.0015176349176470587,
+    0.0021246888847058823,
+    0.0030352698352941175
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 0,
+   "opacity": 1,
+   "roughness": 0.08,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 1,
+   "upgrade": {
+    "material": "screen"
+   }
+  },
+  "cover_glass": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.03,
+   "metalness": 0,
+   "transmission": 1,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0.05,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "glass"
+   }
+  }
+ },
+ "lights": [
+  {
+   "id": "key_light",
+   "type": "DirectionalLight",
+   "castShadow": true,
+   "upgrade": null
+  },
+  {
+   "id": "fill_light",
+   "type": "DirectionalLight",
+   "castShadow": false,
+   "upgrade": null
+  },
+  {
+   "id": "rim_light",
+   "type": "SpotLight",
+   "castShadow": false,
+   "upgrade": null
+  }
+ ],
+ "overlays": [
+  {
+   "id": "title",
+   "anchor": null,
+   "text": "얇은 몸체 속,정교하게 쌓인 층"
+  },
+  {
+   "id": "lbl_display",
+   "anchor": "display",
+   "text": "디스플레이"
+  },
+  {
+   "id": "lbl_board",
+   "anchor": "board",
+   "text": "메인보드"
+  },
+  {
+   "id": "lbl_battery",
+   "anchor": "battery",
+   "text": "배터리"
+  },
+  {
+   "id": "lbl_camera",
+   "anchor": "camera_module",
+   "text": "카메라"
+  }
+ ],
+ "fx": [
+  "board_sparks"
+ ],
+ "layers": {
+  "fxAdd": true,
+  "fxAlpha": false,
+  "overlay": true
+ },
+ "warnings": [],
+ "referenceFrames": [
+  0,
+  18,
+  36,
+  69,
+  102,
+  126,
+  149
+ ],
+ "exportFps": 30,
+ "layerDirs": {
+  "fx-add": "layers/fx-add",
+  "overlay": "layers/overlay"
+ },
+ "errors": []
+}

@@ -1,0 +1,196 @@
+{
+ "$comment": "자동 생성(_shared/sync.js): 내용 소리(layer content)는 content.js CONTENT.sound, 스타일 소리(layer style)는 sync.js STYLE_SOUND",
+ "mode": "music-sfx",
+ "duration": 10,
+ "target": {
+  "lufs": -16,
+  "truePeak": -4
+ },
+ "music": {
+  "file": "../_shared/sound/music_carefree_excerpt.mp3",
+  "title": "Carefree",
+  "artist": "Kevin MacLeod",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "credit": "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/",
+  "gain": -13,
+  "fadeIn": 0.3,
+  "fadeOut": 1.2,
+  "start": 0,
+  "offset": 0,
+  "layer": "style"
+ },
+ "ambience": [
+  {
+   "file": "../_shared/sound/river_ambience.wav",
+   "start": 0,
+   "end": 10,
+   "gain": -2,
+   "fade": 0.8,
+   "title": "강물·새소리 환경음",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용, 스킬에 번들하지 않음",
+   "layer": "content"
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.15,
+   "type": "appear",
+   "sound": "sfx:pop/fs-447910-plop.ogg",
+   "gain": -10,
+   "desc": "마을이 통통 세워짐 1",
+   "layer": "style"
+  },
+  {
+   "t": 0.5,
+   "type": "appear",
+   "sound": "sfx:kit/pop.ogg",
+   "gain": -10,
+   "desc": "마을이 통통 세워짐 2",
+   "layer": "style"
+  },
+  {
+   "t": 0.9,
+   "type": "appear",
+   "sound": "sfx:pop/fs-447910-plop.ogg",
+   "gain": -10,
+   "desc": "마을이 통통 세워짐 3",
+   "layer": "style"
+  },
+  {
+   "t": 1.3,
+   "type": "appear",
+   "sound": "sfx:kit/pop.ogg",
+   "gain": -10,
+   "desc": "마을이 통통 세워짐 4",
+   "layer": "style"
+  },
+  {
+   "t": 1.8,
+   "type": "appear",
+   "sound": "sfx:pop/fs-824189-pop-in-sfx.ogg",
+   "gain": -9,
+   "desc": "배·소달구지 등장",
+   "layer": "style"
+  },
+  {
+   "t": 2.05,
+   "type": "oar",
+   "sound": "../_shared/sound/oar.wav",
+   "gain": -3,
+   "dur": 2.6,
+   "desc": "나룻배 노 젓는 물소리",
+   "layer": "content",
+   "title": "노 젓는 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용"
+  },
+  {
+   "t": 2.3,
+   "type": "cart",
+   "sound": "../_shared/sound/cart.wav",
+   "gain": -5,
+   "dur": 2.6,
+   "desc": "소달구지 바퀴 삐걱",
+   "layer": "content",
+   "title": "달구지 바퀴 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용"
+  },
+  {
+   "t": 2.35,
+   "type": "appear",
+   "sound": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -9,
+   "desc": "말풍선 \"영차\"",
+   "layer": "style"
+  },
+  {
+   "t": 3.4,
+   "type": "scene_cut",
+   "sound": "sfx:kit/whoosh.ogg",
+   "gain": -11,
+   "desc": "휙 이동(소달구지로)",
+   "layer": "style"
+  },
+  {
+   "t": 3.65,
+   "type": "appear",
+   "sound": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -9,
+   "desc": "말풍선 \"음매\"",
+   "layer": "style"
+  },
+  {
+   "t": 4.95,
+   "type": "scene_cut",
+   "sound": "sfx:kit/whoosh.ogg",
+   "gain": -11,
+   "desc": "휙 이동(다리로)",
+   "layer": "style"
+  },
+  {
+   "t": 5.15,
+   "type": "car",
+   "sound": "../_shared/sound/car.wav",
+   "gain": -3,
+   "dur": 2.4,
+   "desc": "자동차가 다리를 지나감",
+   "layer": "content",
+   "title": "자동차 지나가는 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용"
+  },
+  {
+   "t": 5.35,
+   "type": "appear",
+   "sound": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -9,
+   "desc": "말풍선 \"부릉\"",
+   "layer": "style"
+  },
+  {
+   "t": 5.45,
+   "type": "train",
+   "sound": "../_shared/sound/train.wav",
+   "gain": -2,
+   "dur": 2.5,
+   "desc": "KTX 도착",
+   "layer": "content",
+   "title": "고속열차 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용"
+  },
+  {
+   "t": 6.4,
+   "type": "scene_cut",
+   "sound": "sfx:kit/whoosh.ogg",
+   "gain": -11,
+   "desc": "휙 이동(KTX로)",
+   "layer": "style"
+  },
+  {
+   "t": 6.55,
+   "type": "appear",
+   "sound": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -9,
+   "desc": "말풍선 \"슝\"",
+   "layer": "style"
+  },
+  {
+   "t": 8.2,
+   "type": "success",
+   "sound": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "gain": -12,
+   "desc": "정리 문장 등장",
+   "layer": "content"
+  }
+ ],
+ "voice": []
+}

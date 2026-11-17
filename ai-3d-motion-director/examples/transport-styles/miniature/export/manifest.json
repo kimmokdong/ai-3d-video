@@ -1,0 +1,3903 @@
+{
+ "format": "ai3d-director/1",
+ "runtime": "1.1.0",
+ "title": "옛날과 오늘날의 교통수단",
+ "duration": 10,
+ "fps": 30,
+ "frames": 300,
+ "width": 1920,
+ "height": 1080,
+ "coordinate": "three-y-up",
+ "unit": "meter",
+ "look": {
+  "environment": "studio-dark",
+  "quality": "semi",
+  "mood": "따뜻한 작업실 조명 아래 나무 판 위의 강 마을 모형",
+  "envIntensity": 0.55,
+  "style": "miniature",
+  "environmentMap": "environment.hdr"
+ },
+ "style": "miniature",
+ "camera": {
+  "type": "perspective",
+  "orthoHeight": null
+ },
+ "dof": {
+  "fstop": 0.12,
+  "maxblur": 0.025
+ },
+ "toon": null,
+ "toonOutline": {},
+ "form": {
+  "detail": "low"
+ },
+ "background": "#2e2620",
+ "exposure": 1.05,
+ "toneMapping": "ACESFilmic",
+ "fog": null,
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "강 마을 전경",
+   "start": 0,
+   "end": 2,
+   "note": ""
+  },
+  {
+   "id": "s2",
+   "label": "옛날 교통수단",
+   "start": 2,
+   "end": 5,
+   "note": ""
+  },
+  {
+   "id": "s3",
+   "label": "오늘날 교통수단",
+   "start": 5,
+   "end": 8,
+   "note": ""
+  },
+  {
+   "id": "s4",
+   "label": "정리",
+   "start": 8,
+   "end": 10,
+   "note": ""
+  }
+ ],
+ "objects": [
+  {
+   "id": "bank_left",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "왼쪽 둑(옛날 마을)",
+   "upgrade": {
+    "outline": false,
+    "role": "terrain"
+   },
+   "materials": [
+    "bank_soil",
+    "grass_old"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "bank_right",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "오른쪽 둑(오늘날 도시)",
+   "upgrade": {
+    "outline": false,
+    "role": "terrain"
+   },
+   "materials": [
+    "bank_soil",
+    "grass_new"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "riverbed",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": false,
+    "role": "sand"
+   },
+   "materials": [
+    "riverbed"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "river_water",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "강",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "river_water"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "board",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "모형 받침",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "plinth_wood",
+    "plinth_trim"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "table",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "table_wood"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "mountain_left",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "산",
+   "upgrade": null,
+   "materials": [
+    "mountain"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "mountain_right",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "산",
+   "upgrade": null,
+   "materials": [
+    "mountain"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "hill_far_left",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "산",
+   "upgrade": null,
+   "materials": [
+    "mountain"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "road_dirt",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "흙길",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "dirt_road"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "dock",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나루터",
+   "upgrade": null,
+   "materials": [
+    "dock_plank",
+    "wood_dark"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "house_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "초가집",
+   "upgrade": null,
+   "materials": [
+    "plaster",
+    "wood_dark",
+    "paper_window",
+    "thatch",
+    "thatch_rope"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "house_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "초가집",
+   "upgrade": null,
+   "materials": [
+    "plaster",
+    "wood_dark",
+    "paper_window_2",
+    "thatch",
+    "thatch_rope_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "house_3",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "초가집",
+   "upgrade": null,
+   "materials": [
+    "plaster",
+    "wood_dark",
+    "paper_window_3",
+    "thatch",
+    "thatch_rope_3"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "house_4",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "초가집",
+   "upgrade": null,
+   "materials": [
+    "plaster",
+    "wood_dark",
+    "paper_window_4",
+    "thatch",
+    "thatch_rope_4"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "stone_wall",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "돌담",
+   "upgrade": null,
+   "materials": [
+    "stone_wall"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "paddy",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "논",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "paddy_water"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "paddy_rice",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "rice"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "pine_leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_3",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "pine_leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_4",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_5",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_6",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_7",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_8",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_9",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tree_10",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무",
+   "upgrade": null,
+   "materials": [
+    "trunk",
+    "leaf"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "bridge",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": true,
+   "label": "다리",
+   "upgrade": null,
+   "materials": [
+    "concrete",
+    "asphalt",
+    "rail_steel",
+    "rail_steel_2",
+    "rail_steel_3",
+    "rail_steel_4",
+    "rail_steel_5",
+    "rail_steel_6",
+    "rail_steel_7",
+    "rail_steel_8",
+    "rail_steel_9",
+    "rail_steel_10",
+    "rail_steel_11",
+    "rail_steel_12",
+    "rail_steel_13",
+    "rail_steel_14",
+    "rail_steel_15",
+    "rail_steel_16",
+    "rail_steel_17",
+    "rail_steel_18",
+    "rail_steel_19",
+    "rail_steel_20"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "road_modern",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "포장도로",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "asphalt",
+    "road_line"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "road_bridge_left",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": false
+   },
+   "materials": [
+    "asphalt"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "apt_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "건물",
+   "upgrade": null,
+   "materials": [
+    "wall_apt_1",
+    "window_glass",
+    "concrete"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "apt_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "건물",
+   "upgrade": null,
+   "materials": [
+    "wall_apt_2",
+    "window_glass",
+    "concrete"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tower",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "건물",
+   "upgrade": null,
+   "materials": [
+    "wall_tower",
+    "window_glass",
+    "concrete"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shop_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "건물",
+   "upgrade": null,
+   "materials": [
+    "wall_shop_1",
+    "window_glass",
+    "concrete"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shop_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "건물",
+   "upgrade": null,
+   "materials": [
+    "wall_shop_2",
+    "window_glass",
+    "concrete"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "viaduct",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "고가 철로",
+   "upgrade": null,
+   "materials": [
+    "concrete",
+    "rail",
+    "rail_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "tunnel",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "터널",
+   "upgrade": null,
+   "materials": [
+    "concrete",
+    "tunnel_dark"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "station",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "KTX 역",
+   "upgrade": null,
+   "materials": [
+    "concrete",
+    "station_roof",
+    "rail_steel_21",
+    "rail_steel_22",
+    "rail_steel_23"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "lamp_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": true
+   },
+   "materials": [
+    "pole",
+    "pole_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "lamp_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": true
+   },
+   "materials": [
+    "pole_3",
+    "pole_4"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "lamp_3",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": true
+   },
+   "materials": [
+    "pole_5",
+    "pole_6"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "lamp_4",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "outline": true
+   },
+   "materials": [
+    "pole_7",
+    "pole_8"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "scatter_old",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "scatter": {
+     "kinds": [
+      "flock",
+      "pebble"
+     ],
+     "size": 0.1,
+     "area": [
+      -14,
+      -9.5,
+      -2.45,
+      8
+     ],
+     "y": 1.1920928966180355e-8,
+     "on": "bank_left",
+     "avoidIds": [
+      "road_dirt",
+      "dock",
+      "paddy",
+      "stone_wall",
+      "house_1",
+      "house_2",
+      "house_3",
+      "house_4"
+     ],
+     "avoid": [
+      [
+       -12.000000190734863,
+       0.6000000238418579,
+       -2.399999809265137,
+       1.899999976158142
+      ],
+      [
+       -3.099999988079071,
+       0.2499999880790711,
+       -1.7000000119209289,
+       1.350000011920929
+      ],
+      [
+       -11.199999952316285,
+       3.099999952316284,
+       -5.600000047683716,
+       6.500000047683716
+      ],
+      [
+       -11.229999542236328,
+       -4.130000114440918,
+       -4.53000020980835,
+       -3.7699999809265137
+      ],
+      [
+       -10.384001458774934,
+       -6.399635460630449,
+       -6.815998541225065,
+       -3.6003645393695507
+      ],
+      [
+       -6.562517204701165,
+       -7.193574367236321,
+       -3.437482795298835,
+       -4.806425632763679
+      ],
+      [
+       -11.433374491939517,
+       -3.1738809978051368,
+       -7.766625508060482,
+       -0.026119002194863405
+      ],
+      [
+       -7.186319461482316,
+       -4.005471648269744,
+       -4.013680538517684,
+       -1.3945283517302562
+      ]
+     ],
+     "color": "#7fae55",
+     "seed": 7,
+     "density": 1
+    },
+    "outline": false
+   },
+   "materials": [
+    "scatter_flock",
+    "scatter_pebble"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "scatter_new",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "scatter": {
+     "kinds": [
+      "flock"
+     ],
+     "size": 0.08,
+     "area": [
+      2.45,
+      -9.5,
+      14,
+      8
+     ],
+     "y": 1.1920928966180355e-8,
+     "on": "bank_right",
+     "avoidIds": [
+      "road_modern",
+      "road_bridge_left",
+      "station",
+      "viaduct",
+      "apt_1",
+      "apt_2",
+      "tower",
+      "shop_1",
+      "shop_2"
+     ],
+     "avoid": [
+      [
+       3.600000190734864,
+       -4.25,
+       11.999999809265137,
+       -2.75
+      ],
+      [
+       -5.200000011920929,
+       -4.25,
+       -3.5999999880790714,
+       -2.75
+      ],
+      [
+       8.449999988079071,
+       -0.6000000476837157,
+       10.050000011920929,
+       5.8000000476837155
+      ],
+      [
+       7.300000011920929,
+       -8,
+       8.699999988079071,
+       7
+      ],
+      [
+       3.5350000143051146,
+       -6.811999988555908,
+       5.074999976158142,
+       -5.575
+      ],
+      [
+       5.435000014305115,
+       -7.211999988555908,
+       6.974999976158142,
+       -5.975
+      ],
+      [
+       10.035000014305115,
+       -6.364999985694885,
+       11.574999976158143,
+       -4.8250000238418576
+      ],
+      [
+       10.28600001335144,
+       -0.21599998474121096,
+       11.725000023841858,
+       1.4249999880790711
+      ],
+      [
+       10.28600001335144,
+       2.3840000152587892,
+       11.725000023841858,
+       4.024999988079071
+      ]
+     ],
+     "color": "#8ab862",
+     "seed": 7,
+     "density": 0.6
+    },
+    "outline": false
+   },
+   "materials": [
+    "scatter_flock_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "boat",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": true,
+   "label": "나룻배",
+   "upgrade": null,
+   "materials": [
+    "wood",
+    "wood_dark",
+    "cloth",
+    "vest",
+    "skin",
+    "straw_hat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "boatman",
+   "kind": "object",
+   "type": "Group",
+   "parent": "boat",
+   "important": false,
+   "label": "사공",
+   "upgrade": null,
+   "materials": [
+    "cloth",
+    "vest",
+    "skin",
+    "straw_hat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "oar",
+   "kind": "object",
+   "type": "Group",
+   "parent": "boat",
+   "important": false,
+   "label": "노",
+   "upgrade": null,
+   "materials": [
+    "wood_dark"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "oxcart",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": true,
+   "label": "소달구지",
+   "upgrade": null,
+   "materials": [
+    "ox_hide",
+    "ox_nose",
+    "horn",
+    "horn_2",
+    "wood",
+    "wood_dark",
+    "thatch"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ox",
+   "kind": "object",
+   "type": "Group",
+   "parent": "oxcart",
+   "important": false,
+   "label": "소",
+   "upgrade": null,
+   "materials": [
+    "ox_hide",
+    "ox_nose",
+    "horn",
+    "horn_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ox_leg_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "ox",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "ox_hide"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ox_leg_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "ox",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "ox_hide"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ox_leg_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "ox",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "ox_hide"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ox_leg_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "ox",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "ox_hide"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cart",
+   "kind": "object",
+   "type": "Group",
+   "parent": "oxcart",
+   "important": false,
+   "label": "수레",
+   "upgrade": null,
+   "materials": [
+    "wood",
+    "wood_dark",
+    "thatch"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cart_wheel_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "oxcart",
+   "important": false,
+   "label": "수레바퀴",
+   "upgrade": null,
+   "materials": [
+    "wood_dark",
+    "wood"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cart_wheel_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "oxcart",
+   "important": false,
+   "label": "수레바퀴",
+   "upgrade": null,
+   "materials": [
+    "wood_dark",
+    "wood"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "car",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": true,
+   "label": "자동차",
+   "upgrade": null,
+   "materials": [
+    "car_paint",
+    "window_glass",
+    "headlight",
+    "headlight_2",
+    "tire"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "car_wheel_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "car",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "tire"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "car_wheel_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "car",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "tire"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "car_wheel_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "car",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "tire"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "car_wheel_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "car",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "tire"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ktx",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "KTX",
+   "upgrade": null,
+   "materials": [
+    "ktx_body",
+    "ktx_stripe",
+    "window_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ktx_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": "ktx",
+   "important": true,
+   "label": "KTX 1호차",
+   "upgrade": null,
+   "materials": [
+    "ktx_body",
+    "ktx_stripe",
+    "window_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ktx_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": "ktx",
+   "important": false,
+   "label": "KTX 2호차",
+   "upgrade": null,
+   "materials": [
+    "ktx_body",
+    "ktx_stripe",
+    "window_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ktx_3",
+   "kind": "object",
+   "type": "Group",
+   "parent": "ktx",
+   "important": false,
+   "label": "KTX 3호차",
+   "upgrade": null,
+   "materials": [
+    "ktx_body",
+    "ktx_stripe",
+    "window_glass"
+   ],
+   "fx": null,
+   "customShader": false
+  }
+ ],
+ "materials": {
+  "bank_soil": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.14702726648767014,
+    0.08437621153575764,
+    0.03954623527052923
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.996,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "soil",
+    "recipe": "soil"
+   }
+  },
+  "grass_old": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.21223075740342198,
+    0.4232676699760063,
+    0.09084171117479915
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.95,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage",
+    "recipe": "grass"
+   }
+  },
+  "grass_new": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2541520943200296,
+    0.4793201830913402,
+    0.12213877222015301
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage",
+    "recipe": "grass"
+   }
+  },
+  "riverbed": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.10224173307914941,
+    0.0722718506743852,
+    0.04231141061442144
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.978,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "sand"
+   }
+  },
+  "river_water": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.07036009568874305,
+    0.2917706498067337,
+    0.4178850708380236
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.18,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.3,
+   "upgrade": {
+    "material": "plastic-gloss",
+    "recipe": "water"
+   }
+  },
+  "plinth_wood": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.19461783043107173,
+    0.08865558627723595,
+    0.0343398068028541
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.55,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.35,
+   "upgrade": {
+    "material": "wood",
+    "recipe": "wood"
+   }
+  },
+  "plinth_trim": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.04518620437910499,
+    0.023153366173251363,
+    0.011612245176281512
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.45,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.5,
+   "upgrade": {
+    "material": "paint",
+    "recipe": "paint"
+   }
+  },
+  "table_wood": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.06847816983662762,
+    0.0343398068028541,
+    0.01764195448412081
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.524,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "mountain": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.10702310296918527,
+    0.20507873637973145,
+    0.06301001764564068
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.92,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "dirt_road": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.3231432091022285,
+    0.13843161502267545
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "soil",
+    "recipe": "soil"
+   }
+  },
+  "dock_plank": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2541520943200296,
+    0.10224173307914941,
+    0.035601314869097636
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.624,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood",
+    "recipe": "plank"
+   }
+  },
+  "wood_dark": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.10461648408208657,
+    0.04231141061442144,
+    0.015996293361446288
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.624,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "plaster": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.7912979403281551,
+    0.7156935005005721,
+    0.55201140150344
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.85,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "paper_window": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.5840784178830671,
+    0.3515325994898463
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.924,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "thatch": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.5840784178830671,
+    0.3712376804636741,
+    0.10702310296918527
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric",
+    "recipe": "straw"
+   }
+  },
+  "thatch_rope": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3967552307153359,
+    0.23455058215026167,
+    0.04970656597728775
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "paper_window_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.5840784178830671,
+    0.3515325994898463
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.924,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "thatch_rope_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3967552307153359,
+    0.23455058215026167,
+    0.04970656597728775
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "paper_window_3": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.5840784178830671,
+    0.3515325994898463
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.924,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "thatch_rope_3": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3967552307153359,
+    0.23455058215026167,
+    0.04970656597728775
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "paper_window_4": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.5840784178830671,
+    0.3515325994898463
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.924,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "thatch_rope_4": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3967552307153359,
+    0.23455058215026167,
+    0.04970656597728775
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "stone_wall": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3231432091022285,
+    0.29613827078752575,
+    0.2541520943200296
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9600000000000001,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rock",
+    "recipe": "stone"
+   }
+  },
+  "paddy_water": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.09084171117479915,
+    0.21223075740342198,
+    0.08021982030622662
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.95,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage",
+    "recipe": "grass"
+   }
+  },
+  "rice": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.38642943377667954,
+    0.5775804404214573,
+    0.11193242782769693
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "trunk": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.14702726648767014,
+    0.06847816983662762,
+    0.02732089163382382
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.624,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "pine_leaf": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.04666508633021928,
+    0.14412847084818123,
+    0.04231141061442144
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "leaf": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.07818742179702069,
+    0.2746773120495699,
+    0.04518620437910499
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "concrete": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.4793201830913402,
+    0.4969329950515914,
+    0.5209955731953768
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.8,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte",
+    "recipe": "concrete"
+   }
+  },
+  "asphalt": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.04231141061442144,
+    0.04817182422013895,
+    0.057805430183792694
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.89,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rock",
+    "recipe": "asphalt"
+   }
+  },
+  "rail_steel": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_3": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_4": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_5": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_6": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_7": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_8": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_9": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_10": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_11": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_12": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_13": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_14": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_15": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_16": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_17": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_18": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_19": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_20": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "road_line": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8879231178794776,
+    0.8879231178794776,
+    0.85499260812105
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.6,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "wall_apt_1": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.7230551289161951,
+    0.7681511472425809
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "window_glass": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.028426039499072558,
+    0.06847816983662762,
+    0.12477181755144427
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.12,
+   "metalness": 0.3,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0.6,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "glass-tinted"
+   }
+  },
+  "wall_apt_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.623960391667596,
+    0.6866853124288864,
+    0.76052450467022
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "wall_tower": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.775822218312646,
+    0.6938717612856897,
+    0.5775804404214573
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "wall_shop_1": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.623960391667596,
+    0.6866853124288864,
+    0.76052450467022
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "wall_shop_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.7230551289161951,
+    0.7681511472425809
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": true,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "ceramic",
+    "recipe": "plaster"
+   }
+  },
+  "rail": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2663556047920505,
+    0.2917706498067337,
+    0.3231432091022285
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2663556047920505,
+    0.2917706498067337,
+    0.3231432091022285
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "tunnel_dark": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.0033465357620980074,
+    0.0036765073221525194,
+    0.004391442035325718
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "station_roof": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.028426039499072558,
+    0.15292615198613213,
+    0.43415363616478553
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.62,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "plastic-matte"
+   }
+  },
+  "rail_steel_21": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_22": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "rail_steel_23": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.55201140150344,
+    0.5840784178830671,
+    0.623960391667596
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_3": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_4": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_5": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_6": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_7": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "pole_8": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.20155625378383743,
+    0.22696587349938613,
+    0.25818285291079235
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.38,
+   "metalness": 1,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "steel"
+   }
+  },
+  "wood": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2541520943200296,
+    0.10224173307914941,
+    0.035601314869097636
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.624,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "cloth": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8148465722120952,
+    0.775822218312646,
+    0.6724431569510133
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "vest": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.14702726648767014,
+    0.10224173307914941,
+    0.06480326668529614
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "skin": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6938717612856897,
+    0.36625259558833256,
+    0.20863687013464577
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.48,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "skin"
+   }
+  },
+  "straw_hat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.5840784178830671,
+    0.3712376804636741,
+    0.10702310296918527
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "ox_hide": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.25818285291079235,
+    0.10224173307914941,
+    0.024157632443547246
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.9,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "fabric"
+   }
+  },
+  "ox_nose": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6866853124288864,
+    0.45641102317066595,
+    0.3231432091022285
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.48,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "skin"
+   }
+  },
+  "horn": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8069522576650873,
+    0.7156935005005721,
+    0.5271151256969157
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.25,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.4,
+   "upgrade": {
+    "material": "ceramic"
+   }
+  },
+  "horn_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8069522576650873,
+    0.7156935005005721,
+    0.5271151256969157
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.25,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0.4,
+   "upgrade": {
+    "material": "ceramic"
+   }
+  },
+  "car_paint": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6866853124288864,
+    0.05126945836711539,
+    0.028426039499072558
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.35,
+   "metalness": 0.2,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 1,
+   "upgrade": {
+    "material": "paint"
+   }
+  },
+  "headlight": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    0.9215818562755338,
+    0.6866853124288864
+   ],
+   "emissive": [
+    1,
+    0.8879231178794776,
+    0.55201140150344
+   ],
+   "emissiveIntensity": 1.2,
+   "opacity": 1,
+   "roughness": 0.5,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "emissive"
+   }
+  },
+  "headlight_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    0.9215818562755338,
+    0.6866853124288864
+   ],
+   "emissive": [
+    1,
+    0.8879231178794776,
+    0.55201140150344
+   ],
+   "emissiveIntensity": 1.2,
+   "opacity": 1,
+   "roughness": 0.5,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "emissive"
+   }
+  },
+  "tire": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.011612245176281512,
+    0.012286488353353374,
+    0.014443843592229466
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.85,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rubber"
+   }
+  },
+  "ktx_body": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8796223968851662,
+    0.8962693533719567,
+    0.9215818562755338
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.3,
+   "metalness": 0.2,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 1,
+   "upgrade": {
+    "material": "paint"
+   }
+  },
+  "ktx_stripe": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.024157632443547246,
+    0.10224173307914941,
+    0.36625259558833256
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.35,
+   "metalness": 0.2,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "previewDetail": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 1,
+   "upgrade": {
+    "material": "paint"
+   }
+  }
+ },
+ "lights": [
+  {
+   "id": "lamp_key",
+   "type": "DirectionalLight",
+   "castShadow": true,
+   "upgrade": null
+  },
+  {
+   "id": "lamp_fill",
+   "type": "DirectionalLight",
+   "castShadow": false,
+   "upgrade": null
+  }
+ ],
+ "overlays": [
+  {
+   "id": "cap_title",
+   "anchor": null,
+   "text": "옛날과 오늘날의 교통수단"
+  },
+  {
+   "id": "cap_old",
+   "anchor": null,
+   "text": "옛날: 나룻배와 소달구지"
+  },
+  {
+   "id": "cap_new",
+   "anchor": null,
+   "text": "오늘날: 자동차와 KTX"
+  },
+  {
+   "id": "cap_end",
+   "anchor": null,
+   "text": "더 빠르게, 더 멀리!"
+  }
+ ],
+ "fx": [],
+ "layers": {
+  "fxAdd": false,
+  "fxAlpha": false,
+  "overlay": true
+ },
+ "warnings": [],
+ "referenceFrames": [
+  0,
+  30,
+  60,
+  105,
+  150,
+  195,
+  240,
+  270,
+  299
+ ],
+ "exportFps": 30,
+ "layerDirs": {
+  "overlay": "layers/overlay"
+ },
+ "errors": []
+}

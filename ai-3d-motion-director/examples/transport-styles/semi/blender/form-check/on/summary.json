@@ -1,0 +1,559 @@
+{
+ "quality": "semi",
+ "mode": "upgrade",
+ "warnings": [],
+ "imported_objects": 266,
+ "nodes_total": 266,
+ "nodes_missing": [],
+ "nodes_animated": 30,
+ "materials": [
+  "bank_soil",
+  "grass_old",
+  "grass_new",
+  "riverbed",
+  "river_water",
+  "mountain",
+  "mountain_far",
+  "dirt_road",
+  "dock_plank",
+  "wood_dark",
+  "plaster",
+  "paper_window",
+  "thatch",
+  "thatch_rope",
+  "paper_window_2",
+  "thatch_rope_2",
+  "paper_window_3",
+  "thatch_rope_3",
+  "paper_window_4",
+  "thatch_rope_4",
+  "stone_wall",
+  "paddy_water",
+  "rice",
+  "trunk",
+  "pine_leaf",
+  "leaf",
+  "concrete",
+  "asphalt",
+  "rail_steel",
+  "rail_steel_2",
+  "rail_steel_3",
+  "rail_steel_4",
+  "rail_steel_5",
+  "rail_steel_6",
+  "rail_steel_7",
+  "rail_steel_8",
+  "rail_steel_9",
+  "rail_steel_10",
+  "rail_steel_11",
+  "rail_steel_12",
+  "rail_steel_13",
+  "rail_steel_14",
+  "rail_steel_15",
+  "rail_steel_16",
+  "rail_steel_17",
+  "rail_steel_18",
+  "rail_steel_19",
+  "rail_steel_20",
+  "road_line",
+  "wall_apt_1",
+  "window_glass",
+  "wall_apt_2",
+  "wall_tower",
+  "wall_shop_1",
+  "wall_shop_2",
+  "rail",
+  "rail_2",
+  "tunnel_dark",
+  "station_roof",
+  "rail_steel_21",
+  "rail_steel_22",
+  "rail_steel_23",
+  "pole",
+  "pole_2",
+  "pole_3",
+  "pole_4",
+  "pole_5",
+  "pole_6",
+  "pole_7",
+  "pole_8",
+  "wood",
+  "cloth",
+  "vest",
+  "skin",
+  "straw_hat",
+  "ox_hide",
+  "ox_nose",
+  "horn",
+  "horn_2",
+  "car_paint",
+  "headlight",
+  "headlight_2",
+  "tire",
+  "ktx_body",
+  "ktx_stripe"
+ ],
+ "materials_missing": [],
+ "object_upgrades": [
+  "bank_left: outline, role",
+  "bank_right: outline, role",
+  "riverbed: outline, role",
+  "river_water: outline",
+  "mountain_far_0: outline",
+  "mountain_far_1: outline",
+  "mountain_far_2: outline",
+  "mountain_far_3: outline",
+  "mountain_far_4: outline",
+  "road_dirt: outline",
+  "paddy: outline",
+  "paddy_rice: outline",
+  "road_modern: outline",
+  "road_bridge_left: outline",
+  "lamp_1: outline",
+  "lamp_2: outline",
+  "lamp_3: outline",
+  "lamp_4: outline"
+ ],
+ "camera": {
+  "frames": 300,
+  "type": "PERSP",
+  "fov_animated": false,
+  "ortho_animated": false,
+  "dof_fstop": 1.4
+ },
+ "lights": [
+  "sun: DirectionalLight→SUN",
+  "sky_fill: 월드 환경광으로 흡수"
+ ],
+ "style": "semi",
+ "form_applied": [
+  "장소 outdoor · 디테일 high",
+  "재질 asphalt ×1",
+  "재질 ceramic ×2",
+  "재질 concrete ×1",
+  "재질 fabric ×8",
+  "재질 foliage ×5",
+  "재질 glass ×1",
+  "재질 metal ×33",
+  "재질 organic ×2",
+  "재질 paint ×3",
+  "재질 plank(판자 틈) ×1",
+  "재질 plaster ×6",
+  "재질 plastic ×1",
+  "재질 rubber ×1",
+  "재질 sand ×1",
+  "재질 soil ×2",
+  "재질 stone ×1",
+  "재질 straw ×1",
+  "재질 terrain ×3",
+  "재질 water ×1",
+  "재질 wood ×7",
+  "베벨 80개 메시",
+  "지형 실제 변위 3개(아래로만)",
+  "scatter_old: 흩뿌림 grass 915, pebble 343",
+  "scatter_new: 흩뿌림 grass 1962"
+ ],
+ "form_seconds": 0.4,
+ "style_applied": [],
+ "device": "GPU",
+ "engine": "BLENDER_EEVEE",
+ "view": "ACES 1.3",
+ "exposure": 0.7369655966758728,
+ "fx_layers": {
+  "overlay": "layers/overlay"
+ },
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "projections": {
+  "bridge": {
+   "0": {
+    "cx": 1008.18,
+    "cy": 643.75,
+    "behind": false,
+    "x0": 439.1,
+    "y0": 552.5,
+    "x1": 1586.3,
+    "y1": 749.9
+   },
+   "30": {
+    "cx": 1054.01,
+    "cy": 645.1,
+    "behind": false,
+    "x0": 423.0,
+    "y0": 542.7,
+    "x1": 1706.2,
+    "y1": 767.5
+   },
+   "60": {
+    "cx": 1103.68,
+    "cy": 636.58,
+    "behind": false,
+    "x0": 396.6,
+    "y0": 520.6,
+    "x1": 1848.3,
+    "y1": 778.3
+   },
+   "105": {
+    "cx": 780.26,
+    "cy": 507.58,
+    "behind": false,
+    "x0": -230.4,
+    "y0": 352.4,
+    "x1": 1613.5,
+    "y1": 751.9
+   },
+   "150": {
+    "cx": 2954.31,
+    "cy": 751.92,
+    "behind": false,
+    "x0": 1801.8,
+    "y0": 549.6,
+    "x1": 4891.9,
+    "y1": 1085.6
+   },
+   "195": {
+    "cx": -69.86,
+    "cy": 728.56,
+    "behind": false,
+    "x0": -1401.5,
+    "y0": 539.4,
+    "x1": 837.5,
+    "y1": 1024.6
+   },
+   "240": {
+    "cx": -2520.53,
+    "cy": 1170.82,
+    "behind": false,
+    "x0": -8074.0,
+    "y0": 805.3,
+    "x1": -787.4,
+    "y1": 2336.4
+   },
+   "270": {
+    "cx": 184.88,
+    "cy": 583.62,
+    "behind": false,
+    "x0": -441.8,
+    "y0": 453.1,
+    "x1": 699.5,
+    "y1": 737.6
+   },
+   "299": {
+    "cx": 892.02,
+    "cy": 551.33,
+    "behind": false,
+    "x0": 523.5,
+    "y0": 465.6,
+    "x1": 1252.2,
+    "y1": 642.7
+   }
+  },
+  "boat": {
+   "0": {
+    "cx": 693.61,
+    "cy": 632.06,
+    "behind": false,
+    "x0": 451.0,
+    "y0": 460.8,
+    "x1": 917.4,
+    "y1": 813.1
+   },
+   "30": {
+    "cx": 690.82,
+    "cy": 640.46,
+    "behind": false,
+    "x0": 405.2,
+    "y0": 439.7,
+    "x1": 951.3,
+    "y1": 857.0
+   },
+   "60": {
+    "cx": 699.98,
+    "cy": 626.39,
+    "behind": false,
+    "x0": 351.8,
+    "y0": 408.7,
+    "x1": 1006.8,
+    "y1": 868.6
+   },
+   "105": {
+    "cx": 1223.18,
+    "cy": 571.13,
+    "behind": false,
+    "x0": 740.1,
+    "y0": 215.3,
+    "x1": 1746.3,
+    "y1": 1023.1
+   },
+   "150": {
+    "cx": 6590.27,
+    "cy": 1119.24,
+    "behind": false,
+    "x0": 4814.9,
+    "y0": 449.2,
+    "x1": 9757.7,
+    "y1": 2230.4
+   },
+   "195": {
+    "cx": 178.89,
+    "cy": 922.2,
+    "behind": false,
+    "x0": -432.7,
+    "y0": 544.0,
+    "x1": 662.1,
+    "y1": 1423.3
+   },
+   "240": {
+    "cx": -3016.5,
+    "cy": 1531.43,
+    "behind": false,
+    "x0": -5375.9,
+    "y0": 893.2,
+    "x1": -1797.3,
+    "y1": 2754.8
+   },
+   "270": {
+    "cx": 263.33,
+    "cy": 770.71,
+    "behind": false,
+    "x0": 15.2,
+    "y0": 593.8,
+    "x1": 477.1,
+    "y1": 959.3
+   },
+   "299": {
+    "cx": 1010.8,
+    "cy": 717.52,
+    "behind": false,
+    "x0": 886.0,
+    "y0": 610.0,
+    "x1": 1137.3,
+    "y1": 826.8
+   }
+  },
+  "oxcart": {
+   "0": {
+    "cx": -1376.04,
+    "cy": 536.9,
+    "behind": false,
+    "x0": -1877.3,
+    "y0": 398.6,
+    "x1": -926.9,
+    "y1": 674.7
+   },
+   "30": {
+    "cx": -1653.14,
+    "cy": 533.19,
+    "behind": false,
+    "x0": -2237.4,
+    "y0": 375.5,
+    "x1": -1134.2,
+    "y1": 693.6
+   },
+   "60": {
+    "cx": -2067.34,
+    "cy": 519.8,
+    "behind": false,
+    "x0": -2797.6,
+    "y0": 332.7,
+    "x1": -1432.8,
+    "y1": 714.6
+   },
+   "105": {
+    "cx": -8234.91,
+    "cy": 680.02,
+    "behind": false,
+    "x0": -50459.1,
+    "y0": -2349.7,
+    "x1": -3198.3,
+    "y1": 4387.1
+   },
+   "150": {
+    "cx": 1413.99,
+    "cy": 678.39,
+    "behind": false,
+    "x0": 479.8,
+    "y0": 269.9,
+    "x1": 2604.7,
+    "y1": 1246.2
+   },
+   "195": {
+    "cx": -6107.76,
+    "cy": 1160.67,
+    "behind": false,
+    "x0": -15433.0,
+    "y0": 486.2,
+    "x1": -2950.4,
+    "y1": 2888.9
+   },
+   "240": {
+    "cx": 17596.48,
+    "cy": -1271.02,
+    "behind": true,
+    "x0": -133626.5,
+    "y0": -4354.8,
+    "x1": 25307.5,
+    "y1": 23723.1
+   },
+   "270": {
+    "cx": -1235.34,
+    "cy": 822.69,
+    "behind": false,
+    "x0": -1870.9,
+    "y0": 621.4,
+    "x1": -725.1,
+    "y1": 1052.9
+   },
+   "299": {
+    "cx": 236.67,
+    "cy": 689.45,
+    "behind": false,
+    "x0": -1.1,
+    "y0": 584.4,
+    "x1": 453.8,
+    "y1": 798.8
+   }
+  },
+  "car": {
+   "0": null,
+   "30": null,
+   "60": null,
+   "105": null,
+   "150": {
+    "cx": 1842.55,
+    "cy": 567.84,
+    "behind": false,
+    "x0": 1669.4,
+    "y0": 484.4,
+    "x1": 2039.3,
+    "y1": 661.8
+   },
+   "195": {
+    "cx": 1055.38,
+    "cy": 558.45,
+    "behind": false,
+    "x0": 912.9,
+    "y0": 480.5,
+    "x1": 1202.8,
+    "y1": 644.5
+   },
+   "240": {
+    "cx": 729.97,
+    "cy": 727.57,
+    "behind": false,
+    "x0": 613.3,
+    "y0": 664.0,
+    "x1": 844.3,
+    "y1": 798.3
+   },
+   "270": {
+    "cx": 1584.88,
+    "cy": 450.43,
+    "behind": false,
+    "x0": 1490.7,
+    "y0": 396.1,
+    "x1": 1682.9,
+    "y1": 507.0
+   },
+   "299": {
+    "cx": 1937.15,
+    "cy": 511.73,
+    "behind": false,
+    "x0": 1857.8,
+    "y0": 468.1,
+    "x1": 2020.2,
+    "y1": 556.3
+   }
+  },
+  "ktx_1": {
+   "0": {
+    "cx": 1876.9,
+    "cy": 425.63,
+    "behind": false,
+    "x0": 1780.9,
+    "y0": 378.8,
+    "x1": 1990.8,
+    "y1": 465.1
+   },
+   "30": {
+    "cx": 1997.65,
+    "cy": 401.73,
+    "behind": false,
+    "x0": 1886.8,
+    "y0": 350.2,
+    "x1": 2131.3,
+    "y1": 444.5
+   },
+   "60": {
+    "cx": 2115.5,
+    "cy": 364.13,
+    "behind": false,
+    "x0": 1985.8,
+    "y0": 307.5,
+    "x1": 2274.5,
+    "y1": 410.3
+   },
+   "105": {
+    "cx": 1552.33,
+    "cy": 188.65,
+    "behind": false,
+    "x0": 1410.9,
+    "y0": 134.4,
+    "x1": 1720.5,
+    "y1": 233.1
+   },
+   "150": {
+    "cx": 4092.55,
+    "cy": 305.86,
+    "behind": false,
+    "x0": 3683.4,
+    "y0": 209.9,
+    "x1": 4654.9,
+    "y1": 375.7
+   },
+   "195": {
+    "cx": 2807.84,
+    "cy": 263.69,
+    "behind": false,
+    "x0": 2191.9,
+    "y0": 59.0,
+    "x1": 3871.8,
+    "y1": 388.5
+   },
+   "240": {
+    "cx": 1393.18,
+    "cy": 534.12,
+    "behind": false,
+    "x0": 903.6,
+    "y0": 361.1,
+    "x1": 2139.3,
+    "y1": 715.5
+   },
+   "270": {
+    "cx": 1805.19,
+    "cy": 605.67,
+    "behind": false,
+    "x0": 1557.2,
+    "y0": 439.8,
+    "x1": 2165.8,
+    "y1": 842.2
+   },
+   "299": {
+    "cx": 2027.92,
+    "cy": 722.54,
+    "behind": false,
+    "x0": 1877.0,
+    "y0": 585.2,
+    "x1": 2220.0,
+    "y1": 891.3
+   }
+  }
+ },
+ "render_seconds": 5.15,
+ "seconds_per_frame": 1.717,
+ "out": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\blender\\form-check\\on",
+ "total_seconds": 7.65
+}

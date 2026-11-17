@@ -1,0 +1,19 @@
+{
+ "video": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\blender-upgrade_semi.mp4",
+ "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\blender-upgrade_semi.mp4",
+ "lufs": -16.3,
+ "lra": 4,
+ "truePeak": -4.5,
+ "mono": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\blender-upgrade_semi.mp4",
+  "lufs": -16.3,
+  "lra": 4,
+  "truePeak": -4.5
+ },
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "issues": []
+}

@@ -1,0 +1,604 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso",
+ "title": "옛날과 오늘날의 교통수단",
+ "fps": 30,
+ "frames": 300,
+ "duration": 10,
+ "referenceFrames": [
+  0,
+  30,
+  60,
+  105,
+  150,
+  195,
+  240,
+  270,
+  299
+ ],
+ "tags": {
+  "upgrade_draft": {
+   "label": "Blender 빠른 확인",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": 0.7309656143188477,
+   "autoEV": -0.006,
+   "nodesTotal": 264,
+   "nodesMissing": [],
+   "materials": 86,
+   "materialsMissing": [],
+   "lights": [
+    "sun: DirectionalLight→SUN"
+   ],
+   "objectUpgrades": [
+    "bank_left: outline",
+    "bank_right: outline",
+    "riverbed: outline",
+    "river_water: outline",
+    "slab: outline",
+    "road_dirt: outline",
+    "paddy: outline",
+    "paddy_rice: outline",
+    "road_modern: outline",
+    "road_bridge_left: outline",
+    "lamp_1: outline",
+    "lamp_2: outline",
+    "lamp_3: outline",
+    "lamp_4: outline",
+    "zone_old: outline",
+    "zone_new: outline"
+   ],
+   "secondsPerFrame": 0.812,
+   "renderSeconds": 7.31,
+   "perObject": {
+    "bridge": [
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ],
+    "boat": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 0.01,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ],
+    "oxcart": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 5.75,
+      "iou": 0.939
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 3.74,
+      "iou": 0.953
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 3.45,
+      "iou": 0.954
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 3.43,
+      "iou": 0.953
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 2.27,
+      "iou": 0.954
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 2.27,
+      "iou": 0.954
+     }
+    ],
+    "car": [
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 1.56,
+      "iou": 0.972
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 1.9,
+      "iou": 0.967
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 1.26,
+      "iou": 0.967
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 1.26,
+      "iou": 0.967
+     }
+    ],
+    "ktx_1": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "offscreen": true
+     },
+     {
+      "frame": 150,
+      "offscreen": true
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0.01,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.882,
+     "blenderMean": 0.882
+    },
+    "30": {
+     "threeMean": 0.868,
+     "blenderMean": 0.868
+    },
+    "60": {
+     "threeMean": 0.86,
+     "blenderMean": 0.858
+    },
+    "105": {
+     "threeMean": 0.852,
+     "blenderMean": 0.855
+    },
+    "150": {
+     "threeMean": 0.844,
+     "blenderMean": 0.848
+    },
+    "195": {
+     "threeMean": 0.808,
+     "blenderMean": 0.801
+    },
+    "240": {
+     "threeMean": 0.812,
+     "blenderMean": 0.805
+    },
+    "270": {
+     "threeMean": 0.86,
+     "blenderMean": 0.858
+    },
+    "299": {
+     "threeMean": 0.86,
+     "blenderMean": 0.858
+    }
+   },
+   "centerErrMeanPx": 0.76,
+   "centerErrMaxPx": 5.75,
+   "visibilityMismatch": 0,
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\compare\\sheet_upgrade_draft.png"
+  },
+  "upgrade_semi": {
+   "label": "Blender EEVEE 업그레이드",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": 0.7039656043052673,
+   "autoEV": -0.033,
+   "nodesTotal": 264,
+   "nodesMissing": [],
+   "materials": 87,
+   "materialsMissing": [],
+   "lights": [
+    "sun: DirectionalLight→SUN"
+   ],
+   "objectUpgrades": [
+    "bank_left: outline, role",
+    "bank_right: outline, role",
+    "riverbed: outline, role",
+    "river_water: outline",
+    "slab: outline",
+    "road_dirt: outline",
+    "paddy: outline",
+    "paddy_rice: outline",
+    "road_modern: outline",
+    "road_bridge_left: outline",
+    "lamp_1: outline",
+    "lamp_2: outline",
+    "lamp_3: outline",
+    "lamp_4: outline",
+    "zone_old: outline",
+    "zone_new: outline"
+   ],
+   "secondsPerFrame": 3.144,
+   "renderSeconds": 943.22,
+   "perObject": {
+    "bridge": [
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ],
+    "boat": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 0.01,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ],
+    "oxcart": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0.72,
+      "iou": 0.991
+     },
+     {
+      "frame": 105,
+      "centerErrPx": 5.75,
+      "iou": 0.939
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 3.74,
+      "iou": 0.953
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 3.45,
+      "iou": 0.954
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 3.43,
+      "iou": 0.953
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 2.27,
+      "iou": 0.954
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 2.27,
+      "iou": 0.954
+     }
+    ],
+    "car": [
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 1.47,
+      "iou": 0.974
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 1.75,
+      "iou": 0.969
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 1.16,
+      "iou": 0.97
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 1.16,
+      "iou": 0.97
+     }
+    ],
+    "ktx_1": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 30,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 60,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 105,
+      "offscreen": true
+     },
+     {
+      "frame": 150,
+      "offscreen": true
+     },
+     {
+      "frame": 195,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0.01,
+      "iou": 1
+     },
+     {
+      "frame": 270,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 299,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.882,
+     "blenderMean": 0.892
+    },
+    "30": {
+     "threeMean": 0.868,
+     "blenderMean": 0.88
+    },
+    "60": {
+     "threeMean": 0.86,
+     "blenderMean": 0.868
+    },
+    "105": {
+     "threeMean": 0.852,
+     "blenderMean": 0.859
+    },
+    "150": {
+     "threeMean": 0.844,
+     "blenderMean": 0.852
+    },
+    "195": {
+     "threeMean": 0.808,
+     "blenderMean": 0.81
+    },
+    "240": {
+     "threeMean": 0.812,
+     "blenderMean": 0.814
+    },
+    "270": {
+     "threeMean": 0.86,
+     "blenderMean": 0.868
+    },
+    "299": {
+     "threeMean": 0.86,
+     "blenderMean": 0.868
+    }
+   },
+   "centerErrMeanPx": 0.75,
+   "centerErrMaxPx": 5.75,
+   "visibilityMismatch": 0,
+   "video": {
+    "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\blender-upgrade_semi.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 300,
+    "duration": 10,
+    "expectedFrames": 300,
+    "expectedDuration": 10,
+    "timingOk": true
+   },
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\compare\\sheet_upgrade_semi.png"
+  }
+ },
+ "finalSheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\compare\\sheet_final.png"
+}

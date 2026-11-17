@@ -1,0 +1,74 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island",
+ "meta": {
+  "title": "무인도 주변 환경",
+  "duration": 40,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#9cc6e4",
+  "exposure": 0.5,
+  "fov": 42,
+  "seed": 7,
+  "look": {
+   "environment": "outdoor",
+   "quality": "semi",
+   "mood": "따뜻한 오후 햇빛, 맑은 하늘, 청록색 얕은 바다, 울창한 정글",
+   "envIntensity": 1.1,
+   "skyCamera": true
+  }
+ },
+ "notes": [
+  "길이 40초 · 30fps · 1920×1080 · 장면 7개",
+  "결정성 통과 (t=21.2s 재렌더 차 0.00000)",
+  "오브젝트 296개 · 트랙 2개 · 삼각형 5,472,957 · 드로우콜 307"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"island\" 중심이 화면 밖",
+   "at": "6.8~35.2s (108샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"island\" 가 카메라 뒤",
+   "at": "26.7~29.8s (32샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"island\" 가 화면 가장자리에서 자주 잘림",
+   "at": "0~39.9s (260샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"cave_cliff\" 중심이 화면 밖",
+   "at": "6.3~34.8s (77샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"cave_cliff\" 가 화면 가장자리에서 자주 잘림",
+   "at": "5.8~35.3s (171샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t0_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t3_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t6_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t8_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t11_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t14_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t17_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t19_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t22_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t25_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t27_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t29_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t31_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t32_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t34_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t37_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\check\\t39_90.png"
+ ]
+}

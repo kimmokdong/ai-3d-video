@@ -1,0 +1,29 @@
+{
+ "style": "toon",
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "exposure": 0,
+ "scale": 50,
+ "samples": 24,
+ "off": {
+  "seconds": 10,
+  "secondsPerFrame": 1.625,
+  "form": [
+   "형태 다듬기 꺼짐(--no-form)"
+  ],
+  "formSeconds": 0
+ },
+ "on": {
+  "seconds": 9,
+  "secondsPerFrame": 1.46,
+  "form": [
+   "장소 studio · 디테일 none",
+   "재질 미세 디테일 제거(깨끗한 면) ×86"
+  ],
+  "formSeconds": 0.06
+ },
+ "renderTimeChange": 0.9
+}

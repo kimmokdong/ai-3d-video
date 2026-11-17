@@ -1,0 +1,30 @@
+{
+ "style": "iso",
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "exposure": 0,
+ "scale": 50,
+ "samples": 24,
+ "off": {
+  "seconds": 8,
+  "secondsPerFrame": 1.188,
+  "form": [
+   "형태 다듬기 꺼짐(--no-form)"
+  ],
+  "formSeconds": 0
+ },
+ "on": {
+  "seconds": 8,
+  "secondsPerFrame": 1.386,
+  "form": [
+   "장소 studio · 디테일 none",
+   "재질 미세 디테일 제거(깨끗한 면) ×87",
+   "베벨 219개 메시"
+  ],
+  "formSeconds": 0.06
+ },
+ "renderTimeChange": 1.17
+}

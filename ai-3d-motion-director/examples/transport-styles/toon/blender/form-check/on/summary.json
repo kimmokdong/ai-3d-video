@@ -1,0 +1,508 @@
+{
+ "quality": "semi",
+ "mode": "upgrade",
+ "warnings": [],
+ "imported_objects": 266,
+ "nodes_total": 266,
+ "nodes_missing": [],
+ "nodes_animated": 185,
+ "materials": [
+  "bank_soil",
+  "grass_old",
+  "grass_new",
+  "riverbed",
+  "river_water",
+  "mountain",
+  "mountain_far",
+  "dirt_road",
+  "dock_plank",
+  "wood_dark",
+  "plaster",
+  "paper_window",
+  "thatch",
+  "thatch_rope",
+  "paper_window_2",
+  "thatch_rope_2",
+  "paper_window_3",
+  "thatch_rope_3",
+  "paper_window_4",
+  "thatch_rope_4",
+  "stone_wall",
+  "paddy_water",
+  "rice",
+  "trunk",
+  "pine_leaf",
+  "leaf",
+  "concrete",
+  "asphalt",
+  "rail_steel",
+  "rail_steel_2",
+  "rail_steel_3",
+  "rail_steel_4",
+  "rail_steel_5",
+  "rail_steel_6",
+  "rail_steel_7",
+  "rail_steel_8",
+  "rail_steel_9",
+  "rail_steel_10",
+  "rail_steel_11",
+  "rail_steel_12",
+  "rail_steel_13",
+  "rail_steel_14",
+  "rail_steel_15",
+  "rail_steel_16",
+  "rail_steel_17",
+  "rail_steel_18",
+  "rail_steel_19",
+  "rail_steel_20",
+  "asphalt_2",
+  "road_line",
+  "wall_apt_1",
+  "window_glass",
+  "wall_apt_2",
+  "wall_tower",
+  "wall_shop_1",
+  "wall_shop_2",
+  "rail",
+  "rail_2",
+  "tunnel_dark",
+  "station_roof",
+  "rail_steel_21",
+  "rail_steel_22",
+  "rail_steel_23",
+  "pole",
+  "pole_2",
+  "pole_3",
+  "pole_4",
+  "pole_5",
+  "pole_6",
+  "pole_7",
+  "pole_8",
+  "wood",
+  "cloth",
+  "vest",
+  "skin",
+  "straw_hat",
+  "ox_hide",
+  "ox_nose",
+  "horn",
+  "horn_2",
+  "car_paint",
+  "headlight",
+  "headlight_2",
+  "tire",
+  "ktx_body",
+  "ktx_stripe"
+ ],
+ "materials_missing": [],
+ "object_upgrades": [
+  "bank_left: outline, role",
+  "bank_right: outline, role",
+  "riverbed: outline, role",
+  "river_water: outline",
+  "mountain_far_0: outline",
+  "mountain_far_1: outline",
+  "mountain_far_2: outline",
+  "mountain_far_3: outline",
+  "mountain_far_4: outline",
+  "road_dirt: outline",
+  "paddy: outline",
+  "paddy_rice: outline",
+  "road_modern: outline",
+  "road_bridge_left: outline",
+  "lamp_1: outline",
+  "lamp_2: outline",
+  "lamp_3: outline",
+  "lamp_4: outline"
+ ],
+ "camera": {
+  "frames": 300,
+  "type": "PERSP",
+  "fov_animated": false,
+  "ortho_animated": false,
+  "dof_fstop": null
+ },
+ "lights": [
+  "sun: DirectionalLight→SUN",
+  "sky_fill: 월드 환경광으로 흡수"
+ ],
+ "style": "toon",
+ "form_applied": [
+  "장소 studio · 디테일 none",
+  "재질 미세 디테일 제거(깨끗한 면) ×86"
+ ],
+ "form_seconds": 0.06,
+ "style_applied": [
+  "계단 음영 86개 재질",
+  "외곽선 209개 메시 (폭 0.03m)"
+ ],
+ "device": "GPU",
+ "engine": "BLENDER_EEVEE",
+ "view": "ACES 1.3",
+ "exposure": 0.7369655966758728,
+ "fx_layers": {
+  "overlay": "layers/overlay"
+ },
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "projections": {
+  "bridge": {
+   "0": {
+    "cx": 969.92,
+    "cy": 532.97,
+    "behind": false,
+    "x0": 725.3,
+    "y0": 439.6,
+    "x1": 1219.0,
+    "y1": 636.4
+   },
+   "30": {
+    "cx": 1071.45,
+    "cy": 602.38,
+    "behind": false,
+    "x0": 623.0,
+    "y0": 491.6,
+    "x1": 1537.6,
+    "y1": 737.3
+   },
+   "60": {
+    "cx": 1058.01,
+    "cy": 587.31,
+    "behind": false,
+    "x0": 638.0,
+    "y0": 476.0,
+    "x1": 1489.2,
+    "y1": 721.1
+   },
+   "105": {
+    "cx": 1363.19,
+    "cy": 449.12,
+    "behind": false,
+    "x0": 539.1,
+    "y0": 202.0,
+    "x1": 2428.1,
+    "y1": 804.7
+   },
+   "150": {
+    "cx": 2293.73,
+    "cy": 658.94,
+    "behind": false,
+    "x0": 1466.6,
+    "y0": 420.6,
+    "x1": 3451.8,
+    "y1": 971.7
+   },
+   "195": {
+    "cx": -1636.83,
+    "cy": 684.34,
+    "behind": false,
+    "x0": -7983.4,
+    "y0": -2.7,
+    "x1": 272.8,
+    "y1": 1287.7
+   },
+   "240": {
+    "cx": -2183.2,
+    "cy": 880.09,
+    "behind": false,
+    "x0": -6585.2,
+    "y0": 441.9,
+    "x1": -640.8,
+    "y1": 1163.1
+   },
+   "270": {
+    "cx": 961.16,
+    "cy": 517.45,
+    "behind": false,
+    "x0": 681.4,
+    "y0": 445.2,
+    "x1": 1240.0,
+    "y1": 592.9
+   },
+   "299": {
+    "cx": 960.04,
+    "cy": 517.68,
+    "behind": false,
+    "x0": 688.0,
+    "y0": 448.9,
+    "x1": 1232.0,
+    "y1": 589.1
+   }
+  },
+  "boat": {
+   "0": null,
+   "30": null,
+   "60": {
+    "cx": 755.53,
+    "cy": 716.8,
+    "behind": false,
+    "x0": 577.5,
+    "y0": 564.9,
+    "x1": 920.6,
+    "y1": 880.5
+   },
+   "105": {
+    "cx": 1289.22,
+    "cy": 650.59,
+    "behind": false,
+    "x0": 745.2,
+    "y0": 237.1,
+    "x1": 1952.4,
+    "y1": 1168.0
+   },
+   "150": {
+    "cx": 4040.2,
+    "cy": 1135.31,
+    "behind": false,
+    "x0": 3174.3,
+    "y0": 666.3,
+    "x1": 5288.3,
+    "y1": 1699.0
+   },
+   "195": {
+    "cx": 415491.8,
+    "cy": -40172.0,
+    "behind": true,
+    "x0": -110674.7,
+    "y0": -20903.2,
+    "x1": 37385.9,
+    "y1": 10899.9
+   },
+   "240": {
+    "cx": -3102.83,
+    "cy": 963.01,
+    "behind": false,
+    "x0": -6024.7,
+    "y0": 274.8,
+    "x1": -1727.9,
+    "y1": 1772.0
+   },
+   "270": {
+    "cx": 1064.55,
+    "cy": 676.56,
+    "behind": false,
+    "x0": 971.1,
+    "y0": 591.9,
+    "x1": 1164.9,
+    "y1": 761.2
+   },
+   "299": {
+    "cx": 1066.08,
+    "cy": 671.77,
+    "behind": false,
+    "x0": 975.6,
+    "y0": 593.0,
+    "x1": 1163.6,
+    "y1": 750.4
+   }
+  },
+  "oxcart": {
+   "0": null,
+   "30": null,
+   "60": {
+    "cx": -450.1,
+    "cy": 562.18,
+    "behind": false,
+    "x0": -667.7,
+    "y0": 443.6,
+    "x1": -244.3,
+    "y1": 690.3
+   },
+   "105": {
+    "cx": -1429.7,
+    "cy": 193.31,
+    "behind": false,
+    "x0": -2252.3,
+    "y0": -131.8,
+    "x1": -732.9,
+    "y1": 576.0
+   },
+   "150": {
+    "cx": 1285.72,
+    "cy": 653.35,
+    "behind": false,
+    "x0": 535.1,
+    "y0": 269.3,
+    "x1": 2218.3,
+    "y1": 1170.9
+   },
+   "195": {
+    "cx": 7278.79,
+    "cy": 775.27,
+    "behind": true,
+    "x0": 5745.3,
+    "y0": -76.2,
+    "x1": 10960.3,
+    "y1": 1776.6
+   },
+   "240": {
+    "cx": 30660.04,
+    "cy": 2592.3,
+    "behind": true,
+    "x0": -34591.9,
+    "y0": -2163.2,
+    "x1": 83845.0,
+    "y1": 11407.6
+   },
+   "270": {
+    "cx": 500.17,
+    "cy": 661.82,
+    "behind": false,
+    "x0": 328.3,
+    "y0": 576.8,
+    "x1": 657.7,
+    "y1": 748.7
+   },
+   "299": {
+    "cx": 518.44,
+    "cy": 663.88,
+    "behind": false,
+    "x0": 352.4,
+    "y0": 582.2,
+    "x1": 670.5,
+    "y1": 747.0
+   }
+  },
+  "car": {
+   "0": null,
+   "30": null,
+   "60": null,
+   "105": null,
+   "150": {
+    "cx": 1537.91,
+    "cy": 455.98,
+    "behind": false,
+    "x0": 1388.0,
+    "y0": 365.0,
+    "x1": 1706.4,
+    "y1": 554.9
+   },
+   "195": {
+    "cx": 901.0,
+    "cy": 589.68,
+    "behind": false,
+    "x0": 661.4,
+    "y0": 443.1,
+    "x1": 1156.7,
+    "y1": 743.6
+   },
+   "240": {
+    "cx": 719.95,
+    "cy": 891.02,
+    "behind": false,
+    "x0": 600.8,
+    "y0": 824.0,
+    "x1": 836.9,
+    "y1": 958.3
+   },
+   "270": {
+    "cx": 1754.98,
+    "cy": 487.89,
+    "behind": false,
+    "x0": 1691.6,
+    "y0": 450.0,
+    "x1": 1821.2,
+    "y1": 526.3
+   },
+   "299": {
+    "cx": 1728.72,
+    "cy": 483.0,
+    "behind": false,
+    "x0": 1667.6,
+    "y0": 446.6,
+    "x1": 1792.4,
+    "y1": 519.8
+   }
+  },
+  "ktx_1": {
+   "0": {
+    "cx": 1544.18,
+    "cy": 347.72,
+    "behind": false,
+    "x0": 1514.6,
+    "y0": 290.5,
+    "x1": 1571.6,
+    "y1": 410.2
+   },
+   "30": {
+    "cx": 1924.7,
+    "cy": 343.6,
+    "behind": false,
+    "x0": 1843.4,
+    "y0": 297.4,
+    "x1": 2022.8,
+    "y1": 398.4
+   },
+   "60": {
+    "cx": 1886.04,
+    "cy": 330.36,
+    "behind": false,
+    "x0": 1812.9,
+    "y0": 280.2,
+    "x1": 1973.6,
+    "y1": 389.2
+   },
+   "105": {
+    "cx": 2741.55,
+    "cy": 166.38,
+    "behind": false,
+    "x0": 2511.9,
+    "y0": 98.3,
+    "x1": 3054.5,
+    "y1": 255.9
+   },
+   "150": {
+    "cx": 3072.22,
+    "cy": 349.81,
+    "behind": false,
+    "x0": 2803.5,
+    "y0": 284.6,
+    "x1": 3424.2,
+    "y1": 433.2
+   },
+   "195": {
+    "cx": -4104.0,
+    "cy": 727.08,
+    "behind": true,
+    "x0": -3922325.9,
+    "y0": -38178.8,
+    "x1": -1676.1,
+    "y1": 26960.7
+   },
+   "240": {
+    "cx": 1111.61,
+    "cy": 544.6,
+    "behind": false,
+    "x0": 698.6,
+    "y0": 234.9,
+    "x1": 1785.2,
+    "y1": 703.3
+   },
+   "270": {
+    "cx": 1790.87,
+    "cy": 716.43,
+    "behind": false,
+    "x0": 1687.8,
+    "y0": 597.4,
+    "x1": 1915.7,
+    "y1": 855.0
+   },
+   "299": {
+    "cx": 1766.28,
+    "cy": 705.82,
+    "behind": false,
+    "x0": 1667.0,
+    "y0": 591.9,
+    "x1": 1885.4,
+    "y1": 837.4
+   }
+  }
+ },
+ "render_seconds": 4.38,
+ "seconds_per_frame": 1.46,
+ "out": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\toon\\blender\\form-check\\on",
+ "total_seconds": 6.57
+}

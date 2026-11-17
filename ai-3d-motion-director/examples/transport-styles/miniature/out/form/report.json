@@ -1,0 +1,36 @@
+{
+ "style": "miniature",
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "exposure": 0,
+ "scale": 50,
+ "samples": 24,
+ "off": {
+  "seconds": 8,
+  "secondsPerFrame": 1.183,
+  "form": [
+   "형태 다듬기 꺼짐(--no-form)"
+  ],
+  "formSeconds": 0
+ },
+ "on": {
+  "seconds": 9,
+  "secondsPerFrame": 1.537,
+  "form": [
+   "장소 studio · 디테일 low",
+   "재질 도색한 금속(모형) ×33",
+   "재질 레진 물 ×1",
+   "재질 붓 도색 ×40",
+   "재질 투명 플라스틱 ×1",
+   "재질 플록(정전기 풀·폼) ×10",
+   "베벨 219개 메시",
+   "scatter_old: 흩뿌림 flock 660, pebble 233",
+   "scatter_new: 흩뿌림 flock 1089"
+  ],
+  "formSeconds": 0.26
+ },
+ "renderTimeChange": 1.3
+}

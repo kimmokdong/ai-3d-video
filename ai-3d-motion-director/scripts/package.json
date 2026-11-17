@@ -1,0 +1,6 @@
+{
+  "name": "ai-3d-motion-director-scripts",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": { "playwright-core": "^1.49.0" }
+}

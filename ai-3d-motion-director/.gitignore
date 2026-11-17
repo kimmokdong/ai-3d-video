@@ -1,0 +1,14 @@
+node_modules/
+examples/*/blender/*/frames/
+examples/*/blender/*/calib/
+examples/*/export/layers/
+examples/*/out/compare/final_*/
+examples/*/out/check/t*.png
+# 스타일 데모(한 단계 더 깊음)
+examples/*/*/blender/*/frames/
+examples/*/*/blender/*/calib/
+examples/*/*/export/layers/
+examples/*/*/out/compare/final_*/
+examples/*/*/out/check/t*.png
+examples/*/*/out/sound/premix.wav
+examples/*/*.log

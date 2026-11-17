@@ -1,0 +1,37 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown",
+ "meta": {
+  "title": "스마트폰 분해",
+  "duration": 5,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#0d1015",
+  "exposure": 1,
+  "fov": 32,
+  "seed": 7,
+  "look": {
+   "environment": "studio-dark",
+   "quality": "semi",
+   "mood": "어두운 제품 스튜디오, 따뜻한 키 + 차가운 림",
+   "envIntensity": 0.45
+  }
+ },
+ "notes": [
+  "길이 5초 · 30fps · 1920×1080 · 장면 3개",
+  "결정성 통과 (t=2.65s 재렌더 차 0.00000)",
+  "오브젝트 19개 · 트랙 26개 · 삼각형 37,788 · 드로우콜 47"
+ ],
+ "issues": [],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t0_60.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t1_20.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t2_30.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t3_40.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t4_20.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\check\\t4_97.png"
+ ]
+}

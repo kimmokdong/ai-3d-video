@@ -1,0 +1,56 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso",
+ "meta": {
+  "title": "옛날과 오늘날의 교통수단",
+  "duration": 10,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#eaf1f6",
+  "exposure": 1,
+  "fov": 35,
+  "seed": 7,
+  "look": {
+   "environment": "studio-light",
+   "quality": "semi",
+   "mood": "밝은 도식, 그림자 짧은 정오 조명",
+   "envIntensity": 0.8
+  },
+  "style": "iso",
+  "camera": "ortho",
+  "orthoHeight": 19,
+  "dof": null,
+  "toon": {
+   "outline": 0.025,
+   "outlineColor": "#1f1a24"
+  },
+  "form": {
+   "detail": "none"
+  }
+ },
+ "notes": [
+  "길이 10초 · 30fps · 1920×1080 · 장면 4개",
+  "결정성 통과 (t=5.3s 재렌더 차 0.00000)",
+  "오브젝트 77개 · 트랙 80개 · 삼각형 20,358 · 드로우콜 232"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"ktx_1\" 중심이 화면 밖",
+   "at": "2.4~5.2s (29샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t1_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t2_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t3_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t5_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t6_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t9_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\transport-styles\\iso\\out\\check\\t9_97.png"
+ ]
+}

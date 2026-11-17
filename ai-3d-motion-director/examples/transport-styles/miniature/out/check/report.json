@@ -1,0 +1,64 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature",
+ "meta": {
+  "title": "옛날과 오늘날의 교통수단",
+  "duration": 10,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#2e2620",
+  "exposure": 1.05,
+  "fov": 26,
+  "seed": 7,
+  "look": {
+   "environment": "studio-dark",
+   "quality": "semi",
+   "mood": "따뜻한 작업실 조명 아래 나무 판 위의 강 마을 모형",
+   "envIntensity": 0.55
+  },
+  "style": "miniature",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": {
+   "fstop": 0.12,
+   "maxblur": 0.025
+  },
+  "toon": {
+   "outline": 0.025,
+   "outlineColor": "#1f1a24"
+  },
+  "form": {
+   "detail": "low"
+  }
+ },
+ "notes": [
+  "길이 10초 · 30fps · 1920×1080 · 장면 4개",
+  "결정성 통과 (t=5.3s 재렌더 차 0.00000)",
+  "오브젝트 73개 · 트랙 16개 · 삼각형 1 · 드로우콜 1"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"oxcart\" 중심이 화면 밖",
+   "at": "7.6~8.3s (8샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"ktx_1\" 중심이 화면 밖",
+   "at": "4.4~5.8s (12샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t1_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t2_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t3_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t5_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t6_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t9_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\miniature\\out\\check\\t9_97.png"
+ ]
+}

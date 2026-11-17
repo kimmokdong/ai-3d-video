@@ -1,0 +1,718 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island",
+ "title": "무인도 주변 환경",
+ "fps": 30,
+ "frames": 1200,
+ "duration": 40,
+ "referenceFrames": [
+  0,
+  75,
+  150,
+  240,
+  330,
+  420,
+  510,
+  623,
+  735,
+  818,
+  900,
+  960,
+  1020,
+  1110,
+  1199
+ ],
+ "tags": {
+  "restore_draft": {
+   "label": "Blender 복원(빠른)",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": -0.1730343997478485,
+   "autoEV": 0.09,
+   "nodesTotal": 344,
+   "nodesMissing": [],
+   "materials": 21,
+   "materialsMissing": [],
+   "lights": [
+    "sun: DirectionalLight→SUN (애니메이션: pos)"
+   ],
+   "objectUpgrades": [],
+   "secondsPerFrame": 2.589,
+   "renderSeconds": 18.12,
+   "perObject": {
+    "island": [
+     {
+      "frame": 0,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 75,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 150,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 330,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 420,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 510,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 623,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 735,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 818,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 900,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 960,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1020,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1110,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1199,
+      "visibility": "Blender 에서 안 보임"
+     }
+    ],
+    "cave_cliff": [
+     {
+      "frame": 0,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 75,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 150,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 330,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 420,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 510,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 623,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 735,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 818,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 900,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 960,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1020,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1110,
+      "visibility": "Blender 에서 안 보임"
+     },
+     {
+      "frame": 1199,
+      "visibility": "Blender 에서 안 보임"
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.569,
+     "blenderMean": null
+    },
+    "75": {
+     "threeMean": 0.543,
+     "blenderMean": null
+    },
+    "150": {
+     "threeMean": 0.546,
+     "blenderMean": null
+    },
+    "240": {
+     "threeMean": 0.575,
+     "blenderMean": 0.572
+    },
+    "330": {
+     "threeMean": 0.373,
+     "blenderMean": null
+    },
+    "420": {
+     "threeMean": 0.462,
+     "blenderMean": 0.43
+    },
+    "510": {
+     "threeMean": 0.341,
+     "blenderMean": null
+    },
+    "623": {
+     "threeMean": 0.326,
+     "blenderMean": null
+    },
+    "735": {
+     "threeMean": 0.295,
+     "blenderMean": null
+    },
+    "818": {
+     "threeMean": 0.245,
+     "blenderMean": null
+    },
+    "900": {
+     "threeMean": 0.361,
+     "blenderMean": null
+    },
+    "960": {
+     "threeMean": 0.398,
+     "blenderMean": null
+    },
+    "1020": {
+     "threeMean": 0.389,
+     "blenderMean": null
+    },
+    "1110": {
+     "threeMean": 0.356,
+     "blenderMean": null
+    },
+    "1199": {
+     "threeMean": 0.297,
+     "blenderMean": null
+    }
+   },
+   "centerErrMeanPx": 0,
+   "centerErrMaxPx": 0,
+   "visibilityMismatch": 26,
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\compare\\sheet_restore_draft.png"
+  },
+  "upgrade_semi": {
+   "label": "Blender EEVEE 업그레이드",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": -0.1340344101190567,
+   "autoEV": 0.129,
+   "nodesTotal": 344,
+   "nodesMissing": [],
+   "materials": 21,
+   "materialsMissing": [],
+   "lights": [
+    "sun: DirectionalLight→SUN (애니메이션: pos)"
+   ],
+   "objectUpgrades": [
+    "island: material, role",
+    "ocean: 물결 재현(지오메트리 노드, 같은 식)",
+    "ocean: material, role, waves",
+    "river: 흐름 재현(텍스처 1개)",
+    "river: material, role, flow",
+    "cave_tunnel: material, role",
+    "cave_cliff: material, role",
+    "palms_0_0: material",
+    "palms_0_1: material",
+    "palms_0_2: material",
+    "palms_0_3: material",
+    "palms_0_4: material",
+    "palms_0_5: material",
+    "palms_0_6: material",
+    "palms_0_7: material",
+    "palms_0_8: material",
+    "palms_0_9: material",
+    "palms_0_10: material",
+    "palms_0_11: material",
+    "palms_0_12: material",
+    "palms_1_0: material",
+    "palms_1_1: material",
+    "palms_1_2: material",
+    "palms_1_3: material",
+    "palms_1_4: material",
+    "palms_1_5: material",
+    "palms_1_6: material",
+    "palms_1_7: material",
+    "palms_1_8: material",
+    "palms_1_9: material",
+    "palms_2_0: material",
+    "palms_2_1: material",
+    "palms_2_2: material",
+    "palms_2_3: material",
+    "palms_2_4: material",
+    "palms_2_5: material",
+    "palms_2_6: material",
+    "palms_2_7: material",
+    "palms_2_8: material",
+    "palms_2_9: material",
+    "palms_2_10: material",
+    "jungle_trees_0_0: material",
+    "jungle_trees_0_1: material",
+    "jungle_trees_0_2: material",
+    "jungle_trees_0_3: material",
+    "jungle_trees_0_4: material",
+    "jungle_trees_0_5: material",
+    "jungle_trees_0_6: material",
+    "jungle_trees_0_7: material",
+    "jungle_trees_0_8: material",
+    "jungle_trees_0_9: material",
+    "jungle_trees_0_10: material",
+    "jungle_trees_0_11: material",
+    "jungle_trees_1_0: material",
+    "jungle_trees_1_1: material",
+    "jungle_trees_1_2: material",
+    "jungle_trees_1_3: material",
+    "jungle_trees_1_4: material",
+    "jungle_trees_1_5: material",
+    "jungle_trees_1_6: material",
+    "jungle_trees_1_7: material",
+    "jungle_trees_1_8: material",
+    "jungle_trees_1_9: material",
+    "jungle_trees_1_10: material",
+    "jungle_trees_2_0: material",
+    "jungle_trees_2_1: material",
+    "jungle_trees_2_2: material",
+    "jungle_trees_2_3: material",
+    "jungle_trees_2_4: material",
+    "jungle_trees_2_5: material",
+    "jungle_trees_2_6: material",
+    "jungle_trees_2_7: material",
+    "jungle_trees_2_8: material",
+    "jungle_trees_2_9: material",
+    "jungle_trees_2_10: material",
+    "jungle_trees_3_0: material",
+    "jungle_trees_3_1: material",
+    "jungle_trees_3_2: material",
+    "jungle_trees_3_3: material",
+    "jungle_trees_3_4: material",
+    "jungle_trees_3_5: material",
+    "jungle_trees_3_6: material",
+    "jungle_trees_3_7: material",
+    "jungle_trees_3_8: material",
+    "jungle_trees_3_9: material",
+    "jungle_trees_4_0: material",
+    "jungle_trees_4_1: material",
+    "jungle_trees_4_2: material",
+    "jungle_trees_4_3: material",
+    "jungle_trees_4_4: material",
+    "jungle_trees_4_5: material",
+    "jungle_trees_4_6: material",
+    "jungle_trees_4_7: material",
+    "jungle_trees_4_8: material",
+    "jungle_trees_4_9: material",
+    "jungle_trees_4_10: material",
+    "understory_0_0: material",
+    "understory_0_1: material",
+    "understory_0_2: material",
+    "understory_0_3: material",
+    "understory_0_4: material",
+    "understory_0_5: material",
+    "understory_0_6: material",
+    "understory_0_7: material",
+    "understory_0_8: material",
+    "understory_0_9: material",
+    "understory_0_10: material",
+    "understory_1_0: material",
+    "understory_1_1: material",
+    "understory_1_2: material",
+    "understory_1_3: material",
+    "understory_1_4: material",
+    "understory_1_5: material",
+    "understory_1_6: material",
+    "understory_1_7: material",
+    "understory_1_8: material",
+    "understory_1_9: material",
+    "understory_1_10: material",
+    "understory_2_0: material",
+    "understory_2_1: material",
+    "understory_2_2: material",
+    "understory_2_3: material",
+    "understory_2_4: material",
+    "understory_2_5: material",
+    "understory_2_6: material",
+    "understory_2_7: material",
+    "understory_2_8: material",
+    "understory_2_9: material",
+    "understory_2_10: material",
+    "understory_2_11: material",
+    "ferns_0: material",
+    "ferns_1: material",
+    "ferns_2: material",
+    "ferns_3: material",
+    "field_grass_0: material",
+    "field_grass_1: material",
+    "field_grass_2: material",
+    "field_grass_3: material",
+    "field_grass_4: material",
+    "field_grass_5: material",
+    "field_grass_6: material",
+    "field_grass_7: material",
+    "field_grass_8: material",
+    "field_trees_0: material",
+    "field_trees_1: material",
+    "shrubs_0_0: material",
+    "shrubs_0_1: material",
+    "shrubs_0_2: material",
+    "shrubs_0_3: material",
+    "shrubs_1_0: material",
+    "shrubs_1_1: material",
+    "shrubs_1_2: material",
+    "shrubs_1_3: material",
+    "shrubs_1_4: material",
+    "rocks_0_0: material",
+    "rocks_0_1: material",
+    "rocks_0_2: material",
+    "rocks_0_3: material",
+    "rocks_0_4: material",
+    "rocks_0_5: material",
+    "rocks_0_6: material",
+    "rocks_0_7: material",
+    "rocks_0_8: material",
+    "rocks_0_9: material",
+    "rocks_1_0: material",
+    "rocks_1_1: material",
+    "rocks_1_2: material",
+    "rocks_1_3: material",
+    "rocks_1_4: material",
+    "rocks_1_5: material",
+    "rocks_1_6: material",
+    "rocks_1_7: material",
+    "rocks_1_8: material",
+    "rocks_1_9: material",
+    "rocks_2_0: material",
+    "rocks_2_1: material",
+    "rocks_2_2: material",
+    "rocks_2_3: material",
+    "rocks_2_4: material",
+    "rocks_2_5: material",
+    "rocks_2_6: material",
+    "rocks_2_7: material",
+    "rocks_2_8: material",
+    "rocks_3_0: material",
+    "rocks_3_1: material",
+    "rocks_3_2: material",
+    "rocks_3_3: material",
+    "rocks_3_4: material",
+    "rocks_3_5: material",
+    "rocks_3_6: material",
+    "rocks_3_7: material",
+    "cave_rock_0: material",
+    "cave_rock_1: material",
+    "cave_rock_2: material",
+    "palm_hero_00_trunk: material",
+    "palm_hero_00_crown: material",
+    "palm_hero_01_trunk: material",
+    "palm_hero_01_crown: material",
+    "palm_hero_02_trunk: material",
+    "palm_hero_02_crown: material",
+    "palm_hero_03_trunk: material",
+    "palm_hero_03_crown: material",
+    "palm_hero_04_trunk: material",
+    "palm_hero_04_crown: material",
+    "palm_hero_05_trunk: material",
+    "palm_hero_05_crown: material",
+    "palm_hero_06_trunk: material",
+    "palm_hero_06_crown: material",
+    "palm_hero_07_trunk: material",
+    "palm_hero_07_crown: material",
+    "palm_hero_08_trunk: material",
+    "palm_hero_08_crown: material",
+    "palm_hero_09_trunk: material",
+    "palm_hero_09_crown: material",
+    "palm_hero_10_trunk: material",
+    "palm_hero_10_crown: material",
+    "palm_hero_11_trunk: material",
+    "palm_hero_11_crown: material",
+    "palm_hero_12_trunk: material",
+    "palm_hero_12_crown: material",
+    "palm_hero_13_trunk: material",
+    "palm_hero_13_crown: material",
+    "palm_hero_14_trunk: material",
+    "palm_hero_14_crown: material",
+    "palm_hero_15_trunk: material",
+    "palm_hero_15_crown: material",
+    "driftwood: material",
+    "crate: material, bevel"
+   ],
+   "secondsPerFrame": 6.982,
+   "renderSeconds": 8378.75,
+   "perObject": {
+    "island": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 75,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 330,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 420,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 510,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 623,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 735,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 818,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 900,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 960,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 1020,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 1110,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 1199,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ],
+    "cave_cliff": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 75,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 150,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 240,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 330,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 420,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 510,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 623,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 735,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 818,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 900,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 960,
+      "centerErrPx": 0.01,
+      "iou": 1
+     },
+     {
+      "frame": 1020,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 1110,
+      "centerErrPx": 0,
+      "iou": 1
+     },
+     {
+      "frame": 1199,
+      "centerErrPx": 0,
+      "iou": 1
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.569,
+     "blenderMean": 0.588
+    },
+    "75": {
+     "threeMean": 0.543,
+     "blenderMean": 0.543
+    },
+    "150": {
+     "threeMean": 0.546,
+     "blenderMean": 0.528
+    },
+    "240": {
+     "threeMean": 0.575,
+     "blenderMean": 0.579
+    },
+    "330": {
+     "threeMean": 0.373,
+     "blenderMean": 0.355
+    },
+    "420": {
+     "threeMean": 0.462,
+     "blenderMean": 0.387
+    },
+    "510": {
+     "threeMean": 0.341,
+     "blenderMean": 0.312
+    },
+    "623": {
+     "threeMean": 0.326,
+     "blenderMean": 0.322
+    },
+    "735": {
+     "threeMean": 0.295,
+     "blenderMean": 0.29
+    },
+    "818": {
+     "threeMean": 0.245,
+     "blenderMean": 0.253
+    },
+    "900": {
+     "threeMean": 0.361,
+     "blenderMean": 0.364
+    },
+    "960": {
+     "threeMean": 0.398,
+     "blenderMean": 0.394
+    },
+    "1020": {
+     "threeMean": 0.389,
+     "blenderMean": 0.402
+    },
+    "1110": {
+     "threeMean": 0.356,
+     "blenderMean": 0.37
+    },
+    "1199": {
+     "threeMean": 0.297,
+     "blenderMean": 0.317
+    }
+   },
+   "centerErrMeanPx": 0,
+   "centerErrMaxPx": 0.01,
+   "visibilityMismatch": 0,
+   "video": {
+    "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\blender-upgrade_semi.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 1200,
+    "duration": 40,
+    "expectedFrames": 1200,
+    "expectedDuration": 40,
+    "timingOk": true
+   },
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\deserted-island\\out\\compare\\sheet_upgrade_semi.png"
+  }
+ }
+}

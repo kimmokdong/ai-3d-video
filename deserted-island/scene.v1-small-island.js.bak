@@ -1,0 +1,424 @@
+// 무인도 주변 환경 — 20초 분위기 감상 영상(글자 없음)
+// 흐름: 먼바다에서 섬으로 접근 → 서쪽 해변을 따라 옆으로 → 야자수 위로 떠올라 바위 봉우리를 넘음 → 높이 물러나 섬 전체 조망
+// 계약: <스킬>/references/scene-contract.md — 화면은 renderAt(t) 의 순수 함수. 무작위는 ctx.rng 와 정수 해시만.
+import { mat } from './runtime/kit/materials.js';
+import { sky } from './runtime/kit/env.js';
+import { EASE } from './runtime/kit/ease.js';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------------------------------------------------------------- 결정적 노이즈
+function hash2(ix, iz, s = 0) {
+  let h = Math.imul(ix | 0, 374761393) ^ Math.imul(iz | 0, 668265263) ^ Math.imul(s | 0, 2246822519);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+const fade = (u) => u * u * (3 - 2 * u);
+function vnoise(x, z, s = 0) {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = fade(x - ix), fz = fade(z - iz);
+  const a = hash2(ix, iz, s), b = hash2(ix + 1, iz, s), c = hash2(ix, iz + 1, s), d = hash2(ix + 1, iz + 1, s);
+  return a + (b - a) * fx + (c - a) * fz + (a - b - c + d) * fx * fz;
+}
+function fbm(x, z, s = 0, oct = 4) {
+  let v = 0, amp = 0.5, f = 1, n = 0;
+  for (let i = 0; i < oct; i++) { v += amp * vnoise(x * f, z * f, s + i * 17); n += amp; amp *= 0.5; f *= 2.03; }
+  return v / n;
+}
+function vnoise3(x, y, z, s) { // 3D 값 노이즈(바위 표면)
+  const iy = Math.floor(y), fy = fade(y - iy);
+  const a = vnoise(x, z, s + iy * 31), b = vnoise(x, z, s + (iy + 1) * 31);
+  return a + (b - a) * fy;
+}
+const smooth = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+
+// ---------------------------------------------------------------- 섬 높이 함수(바다 색·배치에도 쓴다)
+const R = 28;
+const PEAK = [6, -5];
+function island(x, z) {
+  const r = Math.hypot(x * 0.92, z * 1.12);
+  const d = r / R + (fbm(x * 0.05, z * 0.05, 3) - 0.5) * 0.38;
+  const e = 1 - smooth(0.55, 1.05, d);
+  const inland = 1 - smooth(0.25, 0.72, d);
+  let h = -3.2 + e * 4.0;
+  h += inland * (fbm(x * 0.09, z * 0.09, 11) - 0.35) * 2.6;
+  const pk = Math.exp(-((x - PEAK[0]) ** 2 + (z - PEAK[1]) ** 2) / (2 * 5.5 * 5.5));
+  h += inland * pk * (7.2 + (fbm(x * 0.35, z * 0.35, 23) - 0.5) * 2.4);
+  if (d > 1.05) h -= (d - 1.05) * 9;
+  return h;
+}
+
+// ---------------------------------------------------------------- 바다 물결(높이·기울기를 함께)
+const WAVES = [
+  { A: 0.16, L: 38, dir: 0.6 }, { A: 0.11, L: 23, dir: 1.3 }, { A: 0.06, L: 13, dir: -0.4 }, { A: 0.035, L: 7, dir: 2.2 },
+].map((w, i) => { const k = (2 * Math.PI) / w.L; return { ...w, k, dx: Math.cos(w.dir), dz: Math.sin(w.dir), w: Math.sqrt(9.8 * k), ph: i * 1.7 }; });
+
+let refs = null;
+
+export default {
+  meta: {
+    title: '무인도 주변 환경', duration: 20, fps: 30, aspect: '16:9', background: '#9cc6e4', fov: 40, exposure: 0.5,
+    look: { environment: 'outdoor', mood: '따뜻한 오후 햇빛, 맑은 하늘, 청록색 얕은 바다' },
+  },
+  scenes: [
+    { id: 's1', label: '바다 건너 섬으로', start: 0, end: 5 },
+    { id: 's2', label: '해변을 따라', start: 5, end: 10 },
+    { id: 's3', label: '숲 위로', start: 10, end: 15 },
+    { id: 's4', label: '섬 전체', start: 15, end: 20 },
+  ],
+
+  async build(ctx) {
+    const { THREE } = ctx;
+    const rng = ctx.rng;
+    const SUN_EL = 30, SUN_AZ = 300;
+    const { sun } = await sky(ctx, { elevation: SUN_EL, azimuth: SUN_AZ, turbidity: 1.8, rayleigh: 3.2, mie: 0.0025, mieG: 0.8, intensity: 1.1, gain: 0.5, saturation: 2.4 });
+    ctx.camera.far = 6000;
+
+    // 해: 따뜻한 주광 + 그림자
+    const sunLight = new THREE.DirectionalLight('#ffe2b8', 2.6);
+    sunLight.position.copy(sun).multiplyScalar(120);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(4096, 4096);
+    Object.assign(sunLight.shadow.camera, { left: -42, right: 42, top: 42, bottom: -42, near: 1, far: 260 });
+    sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.04;
+    ctx.light('sun', sunLight);
+    sunLight.target.position.set(0, 0, 0);
+
+    // 먼 수평선의 대기(바다 끝이 보이지 않게)
+    ctx.scene.fog = new THREE.Fog(new THREE.Color().setRGB(0.47, 0.48, 0.50, THREE.LinearSRGBColorSpace), 220, 2300);
+
+    // ---------- 섬 지형
+    const TS = 130, TN = 260;
+    const tgeo = new THREE.PlaneGeometry(TS, TS, TN, TN);
+    tgeo.rotateX(-Math.PI / 2);
+    const tp = tgeo.attributes.position;
+    for (let i = 0; i < tp.count; i++) tp.setY(i, island(tp.getX(i), tp.getZ(i)));
+    tgeo.computeVertexNormals();
+    const tn = tgeo.attributes.normal;
+    const tc = new Float32Array(tp.count * 3);
+    const C = (h) => new THREE.Color(h);
+    const wet = C('#bfa477'), sand = C('#e9d8a8'), dune = C('#d9c58f'), grass = C('#7d9a45'), forest = C('#3d6a2c'), forest2 = C('#4f7a33'), rock = C('#857b70'), rockD = C('#625a52');
+    const col = new THREE.Color();
+    for (let i = 0; i < tp.count; i++) {
+      const x = tp.getX(i), y = tp.getY(i), z = tp.getZ(i), ny = tn.getY(i);
+      const v = fbm(x * 0.22, z * 0.22, 41);
+      if (y < 0.15) col.copy(wet).lerp(sand, smooth(-0.6, 0.15, y));
+      else if (y < 1.0) col.copy(sand).lerp(dune, smooth(0.5, 1.0, y) * 0.6);
+      else col.copy(dune).lerp(grass, smooth(1.0, 1.5, y));
+      if (y > 1.5) col.lerp(forest.clone().lerp(forest2, v), smooth(1.5, 2.3, y));
+      const rocky = Math.max(smooth(0.86, 0.68, ny) * smooth(1.6, 2.6, y), smooth(6.0, 8.0, y));
+      if (rocky > 0) col.lerp(rock.clone().lerp(rockD, v), rocky);
+      col.multiplyScalar(0.92 + v * 0.16);
+      tc[i * 3] = col.r; tc[i * 3 + 1] = col.g; tc[i * 3 + 2] = col.b;
+    }
+    tgeo.setAttribute('color', new THREE.BufferAttribute(tc, 3));
+    const terrain = new THREE.Mesh(tgeo, mat(ctx, 'soil', { color: '#ffffff', vertexColors: true, roughness: 0.94, name: 'island_mat' }));
+    terrain.castShadow = true; terrain.receiveShadow = true;
+    ctx.add('island', terrain, { important: true, label: '무인도', upgrade: { material: 'soil', role: 'terrain' } });
+
+    // ---------- 바다: 중심은 촘촘하고 멀수록 성긴 격자 하나(이음매 없음)
+    const ON = 300, OS = 2500, K = 5.6, SK = Math.sinh(K);
+    const ogeo = new THREE.PlaneGeometry(2, 2, ON, ON);
+    ogeo.rotateX(-Math.PI / 2);
+    const op = ogeo.attributes.position;
+    const warp = (u) => (OS * Math.sinh(K * u)) / SK;
+    for (let i = 0; i < op.count; i++) { op.setX(i, warp(op.getX(i))); op.setZ(i, warp(op.getZ(i))); }
+    const oc = new Float32Array(op.count * 3);
+    const shallow = C('#86e6d8'), lagoon = C('#2cc3c6'), mid = C('#1690b4'), deep = C('#0b4c7c'), foam = C('#d9f6ee');
+    const ofall = new Float32Array(op.count);
+    for (let i = 0; i < op.count; i++) {
+      const x = op.getX(i), z = op.getZ(i);
+      const depth = -island(x, z);
+      if (depth < 0.6) col.copy(foam).lerp(shallow, smooth(0.05, 0.6, depth));
+      else if (depth < 2) col.copy(shallow).lerp(lagoon, smooth(0.6, 2, depth));
+      else if (depth < 5) col.copy(lagoon).lerp(mid, smooth(2, 5, depth));
+      else col.copy(mid).lerp(deep, smooth(5, 16, depth));
+      oc[i * 3] = col.r; oc[i * 3 + 1] = col.g; oc[i * 3 + 2] = col.b;
+      ofall[i] = 1 - smooth(250, 900, Math.hypot(x, z));
+    }
+    ogeo.setAttribute('color', new THREE.BufferAttribute(oc, 3));
+    const ocean = new THREE.Mesh(ogeo, mat(ctx, 'water', { color: '#ffffff', vertexColors: true, transmission: 0, thickness: 0, roughness: 0.09, specularIntensity: 1, name: 'ocean_mat' }));
+    ocean.receiveShadow = false; // 탁 트인 바다에 야자수 그림자가 찍히면 어색하다
+    ctx.add('ocean', ocean, { label: '바다', upgrade: { material: 'water', role: 'water', waves: WAVES.map(({ A, L, dir }) => ({ A, L, dir })) } });
+
+    // ---------- 야자수
+    const woodMat = mat(ctx, 'wood', { color: '#8d7152', roughness: 0.85, name: 'palm_trunk_mat' });
+    const leafMat = mat(ctx, 'foliage', { color: '#4e8a30', roughness: 0.62, side: THREE.DoubleSide, name: 'palm_leaf_mat' });
+    const nutMat = mat(ctx, 'wood', { color: '#5f5a2c', roughness: 0.55, name: 'coconut_mat' });
+    function trunkGeo(curve, len, r0) {
+      const seg = 28, rad = 10;
+      const g = new THREE.TubeGeometry(curve, seg, 1, rad, false);
+      const p = g.attributes.position, c = new THREE.Vector3(), v = new THREE.Vector3();
+      for (let i = 0; i <= seg; i++) {
+        const u = i / seg;
+        curve.getPointAt(u, c);
+        const ring = 1 + 0.07 * Math.pow(Math.abs(Math.sin(u * len * 3.4)), 8);
+        const rr = r0 * (1.35 - 0.5 * u + 0.25 * Math.exp(-u * 18)) * ring;
+        for (let j = 0; j <= rad; j++) {
+          const k = i * (rad + 1) + j;
+          v.fromBufferAttribute(p, k).sub(c).multiplyScalar(rr).add(c);
+          p.setXYZ(k, v.x, v.y, v.z);
+        }
+      }
+      g.computeVertexNormals();
+      return g;
+    }
+    function frondGeo(L, pitch, droop) {
+      const N = 30, pos = [], idx = [];
+      for (let i = 0; i <= N; i++) {
+        const s = i / N;
+        const x = L * s, y = L * (pitch * s - droop * s * s);
+        const w = L * 0.17 * Math.pow(Math.sin(Math.PI * Math.min(1, s * 1.08 + 0.04)), 0.8) * (i % 2 ? 0.32 : 1);
+        pos.push(x, y, 0, x + w * 0.15, y - w * 0.45, w, x + w * 0.15, y - w * 0.45, -w);
+        if (i < N) { const a = i * 3, b = a + 3; idx.push(a, b, a + 1, b, b + 1, a + 1, a, a + 2, b, b, a + 2, b + 2); }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setIndex(idx);
+      g.computeVertexNormals();
+      return g;
+    }
+    function crownGeo() {
+      const parts = [];
+      const n = 9 + Math.floor(rng() * 3);
+      for (let k = 0; k < n; k++) {
+        const L = 3.0 + rng() * 1.2;
+        const g = frondGeo(L, 0.32 + rng() * 0.25, 0.62 + rng() * 0.3);
+        g.rotateX((rng() - 0.5) * 0.5);
+        g.rotateY((k / n) * Math.PI * 2 + rng() * 0.4);
+        parts.push(g);
+      }
+      for (let k = 0; k < 4; k++) { // 위로 선 어린 잎
+        const g = frondGeo(1.6 + rng() * 0.6, 0.95, 0.55);
+        g.rotateY((k / 4) * Math.PI * 2 + 0.6);
+        parts.push(g);
+      }
+      return mergeGeometries(parts);
+    }
+    function nutsGeo() {
+      const parts = [];
+      for (let k = 0; k < 4; k++) {
+        const g = new THREE.SphereGeometry(0.17, 14, 10);
+        const a = (k / 4) * Math.PI * 2 + rng();
+        g.translate(Math.cos(a) * 0.22, -0.18 - rng() * 0.12, Math.sin(a) * 0.22);
+        parts.push(g);
+      }
+      return mergeGeometries(parts);
+    }
+    // 배치: 해안선 바로 안쪽(높이 0.45~1.5) + 섬 안쪽 몇 그루
+    const spots = [];
+    const free = (x, z, dmin) => spots.every((s) => Math.hypot(s[0] - x, s[1] - z) > dmin);
+    for (let tries = 0; spots.length < 22 && tries < 5000; tries++) {
+      const a = rng() * Math.PI * 2, rr = 8 + rng() * 18;
+      const x = Math.cos(a) * rr, z = Math.sin(a) * rr, h = island(x, z);
+      const coast = h > 0.45 && h < 1.5, inner = spots.length >= 16 && h > 1.5 && h < 3.2;
+      if ((coast || inner) && free(x, z, 3.2) && Math.hypot(x - PEAK[0], z - PEAK[1]) > 7) spots.push([x, z, h]);
+    }
+    const palms = [];
+    spots.forEach(([x, z, h], i) => {
+      const id = `palm_${String(i).padStart(2, '0')}`;
+      const g = new THREE.Group();
+      g.position.set(x, h - 0.15, z);
+      const out = new THREE.Vector2(x, z).normalize();
+      const len = 5.5 + rng() * 2.8, lean = 1.0 + rng() * 1.8;
+      const top = new THREE.Vector3(out.x * lean, len, out.y * lean);
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(out.x * lean * 0.25, len * 0.35, out.y * lean * 0.25),
+        new THREE.Vector3(out.x * lean * 0.7, len * 0.72, out.y * lean * 0.7),
+        top,
+      ]);
+      ctx.add(id, g, { label: '야자수' });
+      const trunk = new THREE.Mesh(trunkGeo(curve, len, 0.16 + rng() * 0.04), woodMat);
+      trunk.castShadow = true; trunk.receiveShadow = true;
+      ctx.add(id + '_trunk', trunk, { parent: id, upgrade: { material: 'wood' } });
+      const crown = new THREE.Mesh(crownGeo(), leafMat);
+      crown.position.copy(top);
+      crown.castShadow = true; crown.receiveShadow = true;
+      ctx.add(id + '_crown', crown, { parent: id, upgrade: { material: 'foliage' } });
+      const nuts = new THREE.Mesh(nutsGeo(), nutMat);
+      nuts.castShadow = true;
+      crown.add(nuts);
+      ctx.add(id + '_nuts', nuts, { parent: id + '_crown' });
+      palms.push({ crown, ph: rng() * 6.28, ph2: rng() * 6.28, amp: 0.035 + rng() * 0.025 });
+    });
+
+    // ---------- 덤불(한 덩어리)
+    const bushParts = [];
+    for (let tries = 0, n = 0; n < 150 && tries < 8000; tries++) {
+      const x = (rng() - 0.5) * 50, z = (rng() - 0.5) * 50, h = island(x, z);
+      if (h < 1.25 || h > 7.5) continue;
+      const s0 = 0.35 + rng() * 0.55, lumps = 2 + Math.floor(rng() * 3);
+      const cc = new THREE.Color().setHSL(0.22 + rng() * 0.08, 0.4 + rng() * 0.2, 0.17 + rng() * 0.09);
+      for (let l = 0; l < lumps; l++) {
+        const g = mergeVertices(new THREE.IcosahedronGeometry(1, 3).deleteAttribute('normal').deleteAttribute('uv'));
+        const p = g.attributes.position, s = s0 * (0.6 + rng() * 0.5), seed = n * 7 + l * 3;
+        const ca = new Float32Array(p.count * 3);
+        for (let i = 0; i < p.count; i++) {
+          const vx = p.getX(i), vy = p.getY(i), vz = p.getZ(i);
+          const k = 0.62 + 0.55 * vnoise3(vx * 2.6, vy * 2.6, vz * 2.6, seed) + 0.25 * vnoise3(vx * 7, vy * 7, vz * 7, seed + 1);
+          p.setXYZ(i, vx * k * s * 1.25, Math.max(-0.25, vy) * k * s * 0.95, vz * k * s * 1.25);
+          const shade = 0.55 + 0.45 * smooth(-0.6, 0.9, vy) * (0.75 + 0.5 * vnoise3(vx * 5, vy * 5, vz * 5, seed + 2));
+          ca[i * 3] = cc.r * shade; ca[i * 3 + 1] = cc.g * shade; ca[i * 3 + 2] = cc.b * shade;
+        }
+        const a = rng() * 6.28, off = l ? s0 * 0.7 : 0;
+        g.translate(x + Math.cos(a) * off, island(x + Math.cos(a) * off, z + Math.sin(a) * off) + 0.3 * s, z + Math.sin(a) * off);
+        g.setAttribute('color', new THREE.BufferAttribute(ca, 3));
+        bushParts.push(g);
+      }
+      n++;
+    }
+    const bushGeo = mergeGeometries(bushParts); bushGeo.computeVertexNormals();
+    const bushes = new THREE.Mesh(bushGeo, mat(ctx, 'foliage', { color: '#ffffff', vertexColors: true, roughness: 0.75, name: 'bush_mat' }));
+    bushes.castShadow = true; bushes.receiveShadow = true;
+    ctx.add('bushes', bushes, { label: '덤불', upgrade: { material: 'foliage' } });
+
+    // ---------- 바위
+    const rockMat = mat(ctx, 'rock', { color: '#8f8578', roughness: 0.95, name: 'rock_mat' });
+    function rockGeo(seed) {
+      const g = mergeVertices(new THREE.IcosahedronGeometry(1, 2).deleteAttribute('normal').deleteAttribute('uv'));
+      const p = g.attributes.position;
+      // 무작위 평면 몇 개로 깎아 각진 면을 만든다
+      const cuts = [];
+      for (let c = 0; c < 7; c++) {
+        const n = new THREE.Vector3(hash2(seed, c, 1) - 0.5, hash2(seed, c, 2) * 0.8 - 0.1, hash2(seed, c, 3) - 0.5).normalize();
+        cuts.push([n, 0.62 + hash2(seed, c, 4) * 0.25]);
+      }
+      const v = new THREE.Vector3();
+      for (let i = 0; i < p.count; i++) {
+        v.fromBufferAttribute(p, i);
+        const k = 0.85 + 0.3 * vnoise3(v.x * 1.3 + 5, v.y * 1.3, v.z * 1.3, seed) + 0.12 * vnoise3(v.x * 5, v.y * 5, v.z * 5, seed + 3);
+        v.multiplyScalar(k);
+        for (const [n, d] of cuts) { const e = v.dot(n) - d; if (e > 0) v.addScaledVector(n, -e * 0.9); }
+        if (v.y < -0.25) v.y = -0.25 + (v.y + 0.25) * 0.25;
+        p.setXYZ(i, v.x, v.y, v.z);
+      }
+      const f = g.toNonIndexed();
+      f.computeVertexNormals();
+      return f;
+    }
+    const rockSpots = [
+      [24, 6, 1.6], [26, 2, 1.1], [22.5, 9.5, 0.8], [-6, 21, 1.2], [-3, 22.5, 0.7], [5.5, -6.5, 1.9], [3.5, -3.5, 1.4], [8.5, -3, 1.3],
+      [-21, -6.5, 0.9], [-19.5, -9, 0.55], [15, -17, 1.3], [17.5, -15.5, 0.8], [30, 4.5, 0.7], [-24.5, 9.5, 0.6],
+    ];
+    rockSpots.forEach(([x, z, s], i) => {
+      const m = new THREE.Mesh(rockGeo(100 + i * 13), rockMat);
+      const h = island(x, z);
+      m.scale.set(s * (1 + rng() * 0.6), s * (0.6 + rng() * 0.5), s * (1 + rng() * 0.5));
+      m.position.set(x, Math.max(h, -0.6) + s * 0.1, z);
+      m.rotation.y = rng() * 6.28;
+      m.castShadow = true; m.receiveShadow = true;
+      ctx.add(`rock_${String(i).padStart(2, '0')}`, m, { label: '바위', upgrade: { material: 'rock' } });
+    });
+
+    // ---------- 해변의 흔적: 떠밀려 온 통나무와 나무 상자(서쪽 해변)
+    const logPos = [-18.6, 3.2];
+    const log = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 4.2, 18, 6), mat(ctx, 'wood', { color: '#a8977f', roughness: 0.9, name: 'driftwood_mat' }));
+    { const p = log.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); const k = 1 + 0.08 * Math.sin(y * 3.1) + 0.05 * vnoise(y * 2, Math.atan2(p.getZ(i), p.getX(i)) * 2, 9); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } log.geometry.computeVertexNormals(); }
+    log.rotation.set(0, 0.7, Math.PI / 2);
+    log.position.set(logPos[0], island(logPos[0], logPos[1]) + 0.22, logPos[1]);
+    log.castShadow = true; log.receiveShadow = true;
+    ctx.add('driftwood', log, { label: '통나무', upgrade: { material: 'wood' } });
+    const cratePos = [-17.2, -1.6];
+    const crate = new THREE.Group();
+    const boardMat = mat(ctx, 'wood', { color: '#8b6a45', roughness: 0.8, name: 'crate_mat' });
+    for (let k = 0; k < 4; k++) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.3, 1.1), boardMat);
+      b.position.y = 0.17 + k * 0.32; b.castShadow = true; b.receiveShadow = true; crate.add(b);
+    }
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.32, 0.12), boardMat);
+      b.position.set(sx * 0.63, 0.66, sz * 0.53); b.castShadow = true; crate.add(b);
+    }
+    crate.position.set(cratePos[0], island(cratePos[0], cratePos[1]) - 0.25, cratePos[1]);
+    crate.rotation.set(0.08, 0.5, -0.12);
+    ctx.add('crate', crate, { label: '나무 상자', upgrade: { material: 'wood', bevel: 0.02 } });
+
+    // ---------- 갈매기 3마리
+    const gullMat = mat(ctx, 'matte', { color: '#f3f2ee', roughness: 0.7, side: THREE.DoubleSide, name: 'gull_mat' });
+    const tipMat = mat(ctx, 'matte', { color: '#3b3d40', roughness: 0.7, side: THREE.DoubleSide, name: 'gull_tip_mat' });
+    const wingShape = new THREE.Shape();
+    wingShape.moveTo(0, 0.12); wingShape.lineTo(0.55, 0.06); wingShape.lineTo(0.95, -0.08); wingShape.lineTo(0.5, -0.12); wingShape.lineTo(0, -0.14);
+    const wingGeo = new THREE.ShapeGeometry(wingShape); wingGeo.rotateX(-Math.PI / 2);
+    const gulls = [];
+    for (let i = 0; i < 3; i++) {
+      const id = `gull_${i}`;
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), gullMat);
+      body.scale.set(0.11, 0.1, 0.36); body.castShadow = true; g.add(body);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 8), gullMat);
+      head.position.set(0, 0.04, 0.33); g.add(head);
+      const wings = [];
+      for (const side of [1, -1]) {
+        const w = new THREE.Mesh(wingGeo, gullMat);
+        w.material = gullMat;
+        w.scale.set(side, 1, 1);
+        const tip = new THREE.Mesh(wingGeo, tipMat);
+        tip.scale.set(0.35, 1, 0.9); tip.position.set(0.62, 0.002, 0);
+        w.add(tip);
+        const pivot = new THREE.Group(); pivot.add(w);
+        g.add(pivot); wings.push({ pivot, side });
+      }
+      g.scale.setScalar(2.2);
+      ctx.add(id, g, { label: '갈매기' });
+      wings.forEach((w, k) => ctx.add(`${id}_wing_${k ? 'r' : 'l'}`, w.pivot, { parent: id }));
+      gulls.push({ g, wings, r: 15 + i * 2.5, y: 12 + i * 1.4, ph: i * 2.1, sp: 0.32 + i * 0.04, fp: rng() * 6.28 });
+    }
+
+    refs = { ocean, op, ofall, palms, gulls };
+  },
+
+  timeline(tl, ctx) {
+    const { THREE } = ctx;
+    // 카메라: 2.5초마다 지나는 점 하나의 연속 곡선(장면을 이어 붙이지 않는다). 시간 진행은 inOutSine 한 번.
+    const P = [[-92, 6, -92], [-57, 4.5, -57], [-28, 3.2, -26], [-31.5, 2.6, -9], [-31, 3.1, 7.5], [-14, 10, 12], [-2, 19, 17], [22, 27, 25], [52.6, 40, 32.9]];
+    const T = [[0, 3, 0], [0, 2.8, 0], [-14, 1.8, -6], [-19.5, 1.2, 1.5], [-15, 1.6, 10], [5, 6.5, -4], [4, 4, -3], [0, 2.5, 0], [0, 1.5, 0]];
+    const cp = new THREE.CatmullRomCurve3(P.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+    const ct = new THREE.CatmullRomCurve3(T.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+    const D = ctx.meta.duration, pos = [], tgt = [];
+    for (let i = 0; i <= D * 15; i++) {
+      const t = i / 15, u = EASE.inOutSine(t / D) * 0.12 + (t / D) * 0.88; // 거의 일정한 비행 속도, 시작·끝만 부드럽게
+      pos.push([t, cp.getPoint(u).toArray(), 'linear']);
+      tgt.push([t, ct.getPoint(u).toArray(), 'linear']);
+    }
+    tl.camera({ position: pos, target: tgt });
+  },
+
+  update(t) {
+    if (!refs) return;
+    // 바다 물결
+    const { op, ocean, ofall } = refs;
+    const nrm = ocean.geometry.attributes.normal;
+    for (let i = 0; i < op.count; i++) {
+      const x = op.getX(i), z = op.getZ(i), f = ofall[i];
+      let h = 0, gx = 0, gz = 0;
+      if (f > 0) {
+        for (const w of WAVES) {
+          const a = w.k * (w.dx * x + w.dz * z) - w.w * t + w.ph;
+          h += w.A * Math.sin(a);
+          const c = w.A * w.k * Math.cos(a);
+          gx += c * w.dx; gz += c * w.dz;
+        }
+      }
+      op.setY(i, h * f);
+      const il = 1 / Math.hypot(gx * f, 1, gz * f);
+      nrm.setXYZ(i, -gx * f * il, il, -gz * f * il);
+    }
+    op.needsUpdate = true; nrm.needsUpdate = true;
+    ocean.geometry.computeBoundingSphere();
+    // 야자수 잎 흔들림
+    for (const p of refs.palms) {
+      p.crown.rotation.z = p.amp * Math.sin(t * 1.25 + p.ph);
+      p.crown.rotation.x = p.amp * 0.8 * Math.sin(t * 0.97 + p.ph2);
+      p.crown.rotation.y = 0.02 * Math.sin(t * 0.6 + p.ph);
+    }
+    // 갈매기: 섬 위를 크게 돈다(날갯짓 + 활공)
+    for (const g of refs.gulls) {
+      const a = g.ph + t * g.sp;
+      g.g.position.set(2 + Math.cos(a) * g.r, g.y + Math.sin(t * 0.7 + g.ph) * 0.8, -2 + Math.sin(a) * g.r);
+      g.g.rotation.set(0, -a, 0, 'YXZ');
+      g.g.rotation.z = 0.32; // 안쪽으로 기울여 선회
+      const glide = 0.5 + 0.5 * Math.sin(t * 0.9 + g.fp);
+      const flap = Math.sin(t * 7.5 + g.fp) * 0.55 * smooth(0.35, 0.75, glide);
+      for (const w of g.wings) w.pivot.rotation.z = w.side * (flap + 0.12);
+    }
+  },
+};

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>옛날과 오늘날의 교통수단 (toon)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./runtime/player.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { boot } from './runtime/director.js';
+import scene from './scene.js';
+boot(scene).catch((e) => {
+  console.error(e);
+  const pre = document.createElement('pre');
+  pre.style.cssText = 'position:fixed;inset:20px;color:#ff8a80;background:#1a0d0d;padding:20px;white-space:pre-wrap;font:14px monospace;z-index:9';
+  pre.textContent = '장면 오류: ' + (e.stack || e);
+  document.body.appendChild(pre);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 스타일 갤러리</title>
+<style>
+:root { --bg:#f5f3ef; --fg:#1d1f24; --muted:#5d636e; --card:#fff; --line:#e2ddd3; --accent:#c8553d; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14161a; --fg:#eceef2; --muted:#9aa2ae; --card:#1d2026; --line:#2b3039; --accent:#ff8a65; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif; line-height:1.55; }
+main { max-width:1200px; margin:0 auto; padding:32px 16px 48px; }
+h1 { font-size:28px; margin:0 0 6px; letter-spacing:-0.01em; }
+p.lead { color:var(--muted); margin:0 0 24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr)); gap:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.card img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#000; }
+.thumbs { display:grid; grid-template-columns:repeat(1,1fr); gap:2px; }
+.body { padding:14px 16px 16px; }
+.body h2 { margin:0 0 4px; font-size:20px; }
+.body h2 small { font-size:13px; color:var(--muted); font-weight:500; margin-left:6px; }
+.body p { margin:0 0 10px; color:var(--muted); }
+.links a { color:var(--accent); margin-right:14px; font-weight:600; text-decoration:none; }
+.ai { margin-top:18px; padding:14px 16px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); }
+</style></head><body><main>
+<h1>3D 스타일 고르기</h1>
+<p class="lead">같은 내용(초3 사회 "옛날과 오늘날의 교통수단")을 네 가지 스타일로 만든 10초 데모입니다. 위쪽 큰 그림은 6.5초, 작은 그림은 3.5초 장면입니다.</p>
+<div class="grid">
+<section class="card">
+  <img src="semi_2.jpg" alt="세미리얼 스타일 6.5초 장면">
+  <div class="thumbs"><img src="semi_1.jpg" alt="세미리얼 3.5초 장면"></div>
+  <div class="body"><h2>세미리얼<small>semi · Blender EEVEE</small></h2><p>실제에 가까운 재질과 빛, 낮고 느린 다큐멘터리 카메라</p>
+  <div class="links"><a href="../examples/transport-styles/semi/out/threejs-preview.mp4">미리보기 영상</a><a href="../examples/transport-styles/semi/out/blender-upgrade_semi.mp4">Blender 영상</a></div></div>
+</section>
+<section class="card">
+  <img src="toon_2.jpg" alt="애니메이션풍 스타일 6.5초 장면">
+  <div class="thumbs"><img src="toon_1.jpg" alt="애니메이션풍 3.5초 장면"></div>
+  <div class="body"><h2>애니메이션풍<small>toon · Blender EEVEE</small></h2><p>선명한 색과 외곽선, 통통 튀는 등장과 말풍선</p>
+  <div class="links"><a href="../examples/transport-styles/toon/out/threejs-preview.mp4">미리보기 영상</a><a href="../examples/transport-styles/toon/out/blender-upgrade_semi.mp4">Blender 영상</a></div></div>
+</section>
+<section class="card">
+  <img src="miniature_2.jpg" alt="미니어처 모형 스타일 6.5초 장면">
+  <div class="thumbs"><img src="miniature_1.jpg" alt="미니어처 모형 3.5초 장면"></div>
+  <div class="body"><h2>미니어처 모형<small>miniature · Blender EEVEE</small></h2><p>내려다보는 모형, 앞뒤가 흐린 틸트시프트</p>
+  <div class="links"><a href="../examples/transport-styles/miniature/out/threejs-preview.mp4">미리보기 영상</a><a href="../examples/transport-styles/miniature/out/blender-upgrade_semi.mp4">Blender 영상</a></div></div>
+</section>
+<section class="card">
+  <img src="iso_2.jpg" alt="아이소메트릭 스타일 6.5초 장면">
+  <div class="thumbs"><img src="iso_1.jpg" alt="아이소메트릭 3.5초 장면"></div>
+  <div class="body"><h2>아이소메트릭<small>iso · Blender EEVEE</small></h2><p>원근 없는 고정 각도 도식, 구역 강조와 이름표</p>
+  <div class="links"><a href="../examples/transport-styles/iso/out/threejs-preview.mp4">미리보기 영상</a><a href="../examples/transport-styles/iso/out/blender-upgrade_semi.mp4">Blender 영상</a></div></div>
+</section>
+</div>
+<div class="ai"><b>AI 추천</b> — 주제·대상·목적에 맞춰 AI 가 고릅니다(제품·과학 실물 → 세미리얼, 저학년·이야기 → 애니메이션풍, 마을·장소 전경 → 미니어처, 구조·배치·비교 → 아이소메트릭).</div>
+</main></body></html>

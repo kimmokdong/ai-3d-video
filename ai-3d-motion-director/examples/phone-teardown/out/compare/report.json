@@ -1,0 +1,666 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown",
+ "title": "스마트폰 분해",
+ "fps": 30,
+ "frames": 150,
+ "duration": 5,
+ "referenceFrames": [
+  0,
+  18,
+  36,
+  69,
+  102,
+  126,
+  149
+ ],
+ "tags": {
+  "restore_draft": {
+   "label": "Blender 복원(빠른)",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": 1.1529655456542969,
+   "autoEV": 0.416,
+   "nodesTotal": 28,
+   "nodesMissing": [],
+   "materials": 13,
+   "materialsMissing": [],
+   "lights": [
+    "key_light: DirectionalLight→SUN (애니메이션: intensity)",
+    "fill_light: DirectionalLight→SUN",
+    "rim_light: SpotLight→SPOT (애니메이션: color, intensity)"
+   ],
+   "objectUpgrades": [
+    "ground: 바닥"
+   ],
+   "secondsPerFrame": 0.676,
+   "renderSeconds": 4.73,
+   "perObject": {
+    "battery": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.982
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.99
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.995
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.996
+     }
+    ],
+    "board": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.06,
+      "iou": 0.991
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.01,
+      "iou": 0.995
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.998
+     }
+    ],
+    "camera_module": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.04,
+      "iou": 0.956
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.02,
+      "iou": 0.978
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.983
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.985
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.988
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.991
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.99
+     }
+    ],
+    "display": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.999
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.174,
+     "blenderMean": 0.173
+    },
+    "18": {
+     "threeMean": 0.205,
+     "blenderMean": 0.206
+    },
+    "36": {
+     "threeMean": 0.215,
+     "blenderMean": 0.215
+    },
+    "69": {
+     "threeMean": 0.237,
+     "blenderMean": 0.238
+    },
+    "102": {
+     "threeMean": 0.206,
+     "blenderMean": 0.21
+    },
+    "126": {
+     "threeMean": 0.211,
+     "blenderMean": 0.214
+    },
+    "149": {
+     "threeMean": 0.213,
+     "blenderMean": 0.216
+    }
+   },
+   "centerErrMeanPx": 0,
+   "centerErrMaxPx": 0.06,
+   "visibilityMismatch": 0,
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\compare\\sheet_restore_draft.png"
+  },
+  "upgrade_real": {
+   "label": "Blender Cycles 업그레이드",
+   "engine": "CYCLES",
+   "device": "HIP",
+   "exposure": 0.7089655995368958,
+   "autoEV": -0.028,
+   "nodesTotal": 28,
+   "nodesMissing": [],
+   "materials": 13,
+   "materialsMissing": [],
+   "lights": [
+    "key_light: DirectionalLight→SUN (애니메이션: intensity)",
+    "fill_light: DirectionalLight→SUN",
+    "rim_light: SpotLight→SPOT (애니메이션: color, intensity)"
+   ],
+   "objectUpgrades": [
+    "ground: 바닥",
+    "back_glass: material, bevel",
+    "battery: bevel",
+    "frame: material",
+    "display: material",
+    "cover_glass: material"
+   ],
+   "secondsPerFrame": 14.417,
+   "renderSeconds": 2162.56,
+   "perObject": {
+    "battery": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.982
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.99
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.995
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.996
+     }
+    ],
+    "board": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.06,
+      "iou": 0.991
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.01,
+      "iou": 0.995
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.998
+     }
+    ],
+    "camera_module": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.04,
+      "iou": 0.956
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.02,
+      "iou": 0.978
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.983
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.985
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.988
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.991
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.99
+     }
+    ],
+    "display": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.999
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.174,
+     "blenderMean": 0.165
+    },
+    "18": {
+     "threeMean": 0.205,
+     "blenderMean": 0.194
+    },
+    "36": {
+     "threeMean": 0.215,
+     "blenderMean": 0.207
+    },
+    "69": {
+     "threeMean": 0.237,
+     "blenderMean": 0.221
+    },
+    "102": {
+     "threeMean": 0.206,
+     "blenderMean": 0.17
+    },
+    "126": {
+     "threeMean": 0.211,
+     "blenderMean": 0.178
+    },
+    "149": {
+     "threeMean": 0.213,
+     "blenderMean": 0.18
+    }
+   },
+   "centerErrMeanPx": 0,
+   "centerErrMaxPx": 0.06,
+   "visibilityMismatch": 0,
+   "video": {
+    "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\blender-upgrade_real.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 150,
+    "duration": 5,
+    "expectedFrames": 150,
+    "expectedDuration": 5,
+    "timingOk": true
+   },
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\compare\\sheet_upgrade_real.png"
+  },
+  "upgrade_semi": {
+   "label": "Blender EEVEE 업그레이드",
+   "engine": "BLENDER_EEVEE",
+   "device": "GPU",
+   "exposure": 1.1399656534194946,
+   "autoEV": 0.403,
+   "nodesTotal": 28,
+   "nodesMissing": [],
+   "materials": 13,
+   "materialsMissing": [],
+   "lights": [
+    "key_light: DirectionalLight→SUN (애니메이션: intensity)",
+    "fill_light: DirectionalLight→SUN",
+    "rim_light: SpotLight→SPOT (애니메이션: color, intensity)"
+   ],
+   "objectUpgrades": [
+    "ground: 바닥",
+    "back_glass: material, bevel",
+    "battery: bevel",
+    "frame: material",
+    "display: material",
+    "cover_glass: material"
+   ],
+   "secondsPerFrame": 3.531,
+   "renderSeconds": 529.59,
+   "perObject": {
+    "battery": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.982
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.99
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.993
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.995
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.996
+     }
+    ],
+    "board": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.06,
+      "iou": 0.991
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.01,
+      "iou": 0.995
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.996
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.998
+     }
+    ],
+    "camera_module": [
+     {
+      "frame": 0,
+      "centerErrPx": 0.04,
+      "iou": 0.956
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0.02,
+      "iou": 0.978
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.983
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.985
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.988
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.991
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.99
+     }
+    ],
+    "display": [
+     {
+      "frame": 0,
+      "centerErrPx": 0,
+      "iou": 0.994
+     },
+     {
+      "frame": 18,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 36,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 69,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 102,
+      "centerErrPx": 0,
+      "iou": 0.998
+     },
+     {
+      "frame": 126,
+      "centerErrPx": 0,
+      "iou": 0.997
+     },
+     {
+      "frame": 149,
+      "centerErrPx": 0,
+      "iou": 0.999
+     }
+    ]
+   },
+   "frames": {
+    "0": {
+     "threeMean": 0.174,
+     "blenderMean": 0.174
+    },
+    "18": {
+     "threeMean": 0.205,
+     "blenderMean": 0.207
+    },
+    "36": {
+     "threeMean": 0.215,
+     "blenderMean": 0.217
+    },
+    "69": {
+     "threeMean": 0.237,
+     "blenderMean": 0.239
+    },
+    "102": {
+     "threeMean": 0.206,
+     "blenderMean": 0.21
+    },
+    "126": {
+     "threeMean": 0.211,
+     "blenderMean": 0.215
+    },
+    "149": {
+     "threeMean": 0.213,
+     "blenderMean": 0.216
+    }
+   },
+   "centerErrMeanPx": 0,
+   "centerErrMaxPx": 0.06,
+   "visibilityMismatch": 0,
+   "video": {
+    "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\blender-upgrade_semi.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 150,
+    "duration": 5,
+    "expectedFrames": 150,
+    "expectedDuration": 5,
+    "timingOk": true
+   },
+   "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\compare\\sheet_upgrade_semi.png"
+  }
+ },
+ "finalSheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director\\examples\\phone-teardown\\out\\compare\\sheet_final.png"
+}

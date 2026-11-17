@@ -1,0 +1,410 @@
+{
+ "mode": "music-sfx",
+ "modeName": "음악·효과음만",
+ "duration": 10,
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "mix": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\sound\\mix.wav",
+  "lufs": -16.1,
+  "lra": 3.3,
+  "truePeak": -4.9,
+  "mono": {
+   "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\sound\\mix.wav",
+   "lufs": -16.1,
+   "lra": 3.3,
+   "truePeak": -4.9
+  }
+ },
+ "issues": [],
+ "warnings": [],
+ "cues": [
+  {
+   "k": 0,
+   "t": 0.1,
+   "at": 0.1,
+   "dur": 0.243,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 1",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 1,
+   "t": 0.4,
+   "at": 0.4,
+   "dur": 0.116,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 2",
+   "ref": "sfx:kit/pop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 2,
+   "t": 0.7,
+   "at": 0.7,
+   "dur": 0.243,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 3",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 3,
+   "t": 1,
+   "at": 1,
+   "dur": 0.116,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 4",
+   "ref": "sfx:kit/pop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 4,
+   "t": 1.3,
+   "at": 1.3,
+   "dur": 0.243,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 5",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 5,
+   "t": 1.6,
+   "at": 1.6,
+   "dur": 0.116,
+   "type": "appear",
+   "desc": "블록이 솟아 조립 6",
+   "ref": "sfx:kit/pop.ogg",
+   "gain": -13,
+   "scene": ""
+  },
+  {
+   "k": 6,
+   "t": 2,
+   "at": 1.933,
+   "dur": 0.426,
+   "type": "movement",
+   "desc": "왼쪽(옛날 구역)으로 이동",
+   "ref": "sfx:kit/whoosh.ogg",
+   "gain": -18,
+   "scene": ""
+  },
+  {
+   "k": 7,
+   "t": 2.05,
+   "at": 2.05,
+   "dur": 2.6,
+   "type": "oar",
+   "desc": "나룻배 노 젓는 물소리",
+   "ref": "../_shared/sound/oar.wav",
+   "gain": -3,
+   "scene": ""
+  },
+  {
+   "k": 8,
+   "t": 2.3,
+   "at": 2.3,
+   "dur": 2.6,
+   "type": "cart",
+   "desc": "소달구지 바퀴 삐걱",
+   "ref": "../_shared/sound/cart.wav",
+   "gain": -5,
+   "scene": ""
+  },
+  {
+   "k": 9,
+   "t": 2.5,
+   "at": 2.5,
+   "dur": 0.02,
+   "type": "hover_or_small_ui",
+   "desc": "이름표 나룻배",
+   "ref": "sfx:kit/tick.ogg",
+   "gain": -10,
+   "scene": ""
+  },
+  {
+   "k": 10,
+   "t": 2.8,
+   "at": 2.8,
+   "dur": 0.02,
+   "type": "hover_or_small_ui",
+   "desc": "이름표 소달구지",
+   "ref": "sfx:kit/tick.ogg",
+   "gain": -10,
+   "scene": ""
+  },
+  {
+   "k": 11,
+   "t": 4.95,
+   "at": 4.883,
+   "dur": 0.426,
+   "type": "movement",
+   "desc": "오른쪽(오늘날 구역)으로 이동",
+   "ref": "sfx:kit/whoosh.ogg",
+   "gain": -18,
+   "scene": ""
+  },
+  {
+   "k": 12,
+   "t": 5.15,
+   "at": 5.15,
+   "dur": 2.4,
+   "type": "car",
+   "desc": "자동차가 다리를 지나감",
+   "ref": "../_shared/sound/car.wav",
+   "gain": -3,
+   "scene": ""
+  },
+  {
+   "k": 13,
+   "t": 5.45,
+   "at": 5.45,
+   "dur": 2.5,
+   "type": "train",
+   "desc": "KTX 도착",
+   "ref": "../_shared/sound/train.wav",
+   "gain": -2,
+   "scene": ""
+  },
+  {
+   "k": 14,
+   "t": 5.5,
+   "at": 5.5,
+   "dur": 0.02,
+   "type": "hover_or_small_ui",
+   "desc": "이름표 자동차",
+   "ref": "sfx:kit/tick.ogg",
+   "gain": -10,
+   "scene": ""
+  },
+  {
+   "k": 15,
+   "t": 5.9,
+   "at": 5.9,
+   "dur": 0.02,
+   "type": "hover_or_small_ui",
+   "desc": "이름표 KTX",
+   "ref": "sfx:kit/tick.ogg",
+   "gain": -10,
+   "scene": ""
+  },
+  {
+   "k": 16,
+   "t": 8.2,
+   "at": 8.2,
+   "dur": 0.695,
+   "type": "success",
+   "desc": "정리 문장 등장",
+   "ref": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "gain": -12,
+   "scene": ""
+  }
+ ],
+ "used": [
+  {
+   "role": "음악",
+   "ref": "../_shared/sound/music_carefree_excerpt.mp3",
+   "title": "Carefree",
+   "creator": "Kevin MacLeod",
+   "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3",
+   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+   "credit": "\"Carefree\" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+   "role": "환경음",
+   "ref": "../_shared/sound/river_ambience.wav",
+   "title": "강물·새소리 환경음",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용, 스킬에 번들하지 않음",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "title": "fs-447910-plop.ogg",
+   "creator": "Breviceps via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Breviceps/sounds/447910/",
+   "license": "CC0 1.0",
+   "credit": "Breviceps via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/pop.ogg",
+   "title": "POP SFX Neutral",
+   "creator": "ethernel0",
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "license": "CC0 1.0",
+   "credit": "\"POP SFX Neutral\" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "title": "fs-447910-plop.ogg",
+   "creator": "Breviceps via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Breviceps/sounds/447910/",
+   "license": "CC0 1.0",
+   "credit": "Breviceps via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/pop.ogg",
+   "title": "POP SFX Neutral",
+   "creator": "ethernel0",
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "license": "CC0 1.0",
+   "credit": "\"POP SFX Neutral\" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:pop/fs-447910-plop.ogg",
+   "title": "fs-447910-plop.ogg",
+   "creator": "Breviceps via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/Breviceps/sounds/447910/",
+   "license": "CC0 1.0",
+   "credit": "Breviceps via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/pop.ogg",
+   "title": "POP SFX Neutral",
+   "creator": "ethernel0",
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "license": "CC0 1.0",
+   "credit": "\"POP SFX Neutral\" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/whoosh.ogg",
+   "title": "Whoosh",
+   "creator": "qubodup",
+   "source": "https://freesound.org/people/qubodup/sounds/60013/",
+   "license": "CC0 1.0",
+   "credit": "\"Whoosh\" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/oar.wav",
+   "title": "노 젓는 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/cart.wav",
+   "title": "달구지 바퀴 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/tick.ogg",
+   "title": "Click / Tick",
+   "creator": "Squirrel_404",
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "license": "CC0 1.0",
+   "credit": "\"Click / Tick\" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/tick.ogg",
+   "title": "Click / Tick",
+   "creator": "Squirrel_404",
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "license": "CC0 1.0",
+   "credit": "\"Click / Tick\" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/whoosh.ogg",
+   "title": "Whoosh",
+   "creator": "qubodup",
+   "source": "https://freesound.org/people/qubodup/sounds/60013/",
+   "license": "CC0 1.0",
+   "credit": "\"Whoosh\" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/car.wav",
+   "title": "자동차 지나가는 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/train.wav",
+   "title": "고속열차 소리",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 데모 안에서만 사용",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/tick.ogg",
+   "title": "Click / Tick",
+   "creator": "Squirrel_404",
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "license": "CC0 1.0",
+   "credit": "\"Click / Tick\" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/tick.ogg",
+   "title": "Click / Tick",
+   "creator": "Squirrel_404",
+   "source": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+   "license": "CC0 1.0",
+   "credit": "\"Click / Tick\" by Squirrel_404 (https://freesound.org/people/Squirrel_404/sounds/683048/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "title": "fs-571513-soft-notifications-bell-ding-d.ogg",
+   "creator": "LegitCheese via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/LegitCheese/sounds/571513/",
+   "license": "CC0 1.0",
+   "credit": "LegitCheese via Freesound (CC0; credit optional)"
+  }
+ ],
+ "risky": [
+  {
+   "t": 5.45,
+   "why": "KTX 도착 (train.wav, -2dB, 2.5s)"
+  },
+  {
+   "t": 2.05,
+   "why": "나룻배 노 젓는 물소리 (oar.wav, -3dB, 2.6s)"
+  },
+  {
+   "t": 5.15,
+   "why": "자동차가 다리를 지나감 (car.wav, -3dB, 2.4s)"
+  },
+  {
+   "t": 2.3,
+   "why": "소달구지 바퀴 삐걱 (cart.wav, -5dB, 2.6s)"
+  },
+  {
+   "t": 2.5,
+   "why": "이름표 나룻배 (tick.ogg, -10dB, 0.02s)"
+  }
+ ],
+ "mixFile": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\sound\\mix.wav",
+ "waveform": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\iso\\out\\sound\\waveform.png"
+}

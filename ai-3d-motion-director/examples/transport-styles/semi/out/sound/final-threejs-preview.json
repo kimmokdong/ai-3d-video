@@ -1,0 +1,19 @@
+{
+ "video": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\threejs-preview.mp4",
+ "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\threejs-preview.mp4",
+ "lufs": -16.4,
+ "lra": 3.9,
+ "truePeak": -4.5,
+ "mono": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\threejs-preview.mp4",
+  "lufs": -16.4,
+  "lra": 3.9,
+  "truePeak": -4.5
+ },
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "issues": []
+}

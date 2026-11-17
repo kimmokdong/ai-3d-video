@@ -1,0 +1,16 @@
+소리 출처 (영상 설명란에 붙여 넣을 수 있음)
+
+- [음악] "Carefree" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/ — https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- [환경음] "강물·새소리 환경음" by Agent Audio(Stable Audio 3 Medium) 생성 — AI 생성(이 프로젝트용) · AI 생성 — 이 데모 안에서만 사용, 스킬에 번들하지 않음
+- [효과음] Breviceps via Freesound (CC0; credit optional) — https://freesound.org/people/Breviceps/sounds/447910/ · CC0 1.0
+- [효과음] "POP SFX Neutral" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0 · CC0 1.0
+- [효과음] Sadiquecat via Freesound (CC0; credit optional) — https://freesound.org/people/Sadiquecat/sounds/824189/ · CC0 1.0
+- [효과음] "노 젓는 소리" by Agent Audio 생성 — AI 생성(이 프로젝트용) · AI 생성 — 이 데모 안에서만 사용
+- [효과음] "달구지 바퀴 소리" by Agent Audio 생성 — AI 생성(이 프로젝트용) · AI 생성 — 이 데모 안에서만 사용
+- [효과음] jcallison via Freesound (CC0; credit optional) — https://freesound.org/people/jcallison/sounds/258269/ · CC0 1.0
+- [효과음] "Whoosh" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0 · CC0 1.0
+- [효과음] "자동차 지나가는 소리" by Agent Audio 생성 — AI 생성(이 프로젝트용) · AI 생성 — 이 데모 안에서만 사용
+- [효과음] "고속열차 소리" by Agent Audio 생성 — AI 생성(이 프로젝트용) · AI 생성 — 이 데모 안에서만 사용
+- [효과음] LegitCheese via Freesound (CC0; credit optional) — https://freesound.org/people/LegitCheese/sounds/571513/ · CC0 1.0
+
+CC0 소리는 출처 표기가 필요 없지만 출처 증빙으로 남깁니다. CC BY 음악은 위 표기를 영상 설명에 꼭 넣어야 합니다.

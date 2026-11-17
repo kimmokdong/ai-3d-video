@@ -1,0 +1,52 @@
+{
+ "style": "semi",
+ "frames": [
+  60,
+  150,
+  299
+ ],
+ "exposure": 0,
+ "scale": 50,
+ "samples": 24,
+ "off": {
+  "seconds": 9,
+  "secondsPerFrame": 1.621,
+  "form": [
+   "형태 다듬기 꺼짐(--no-form)"
+  ],
+  "formSeconds": 0
+ },
+ "on": {
+  "seconds": 10,
+  "secondsPerFrame": 1.717,
+  "form": [
+   "장소 outdoor · 디테일 high",
+   "재질 asphalt ×1",
+   "재질 ceramic ×2",
+   "재질 concrete ×1",
+   "재질 fabric ×8",
+   "재질 foliage ×5",
+   "재질 glass ×1",
+   "재질 metal ×33",
+   "재질 organic ×2",
+   "재질 paint ×3",
+   "재질 plank(판자 틈) ×1",
+   "재질 plaster ×6",
+   "재질 plastic ×1",
+   "재질 rubber ×1",
+   "재질 sand ×1",
+   "재질 soil ×2",
+   "재질 stone ×1",
+   "재질 straw ×1",
+   "재질 terrain ×3",
+   "재질 water ×1",
+   "재질 wood ×7",
+   "베벨 80개 메시",
+   "지형 실제 변위 3개(아래로만)",
+   "scatter_old: 흩뿌림 grass 915, pebble 343",
+   "scatter_new: 흩뿌림 grass 1962"
+  ],
+  "formSeconds": 0.4
+ },
+ "renderTimeChange": 1.06
+}

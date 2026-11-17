@@ -1,0 +1,17 @@
+# 다시 만들 수 있는 것(설치·렌더 중간 파일)
+node_modules/
+__pycache__/
+*.pyc
+*.blend1
+**/blender/*/frames/
+**/blender/*/calib/
+**/export/layers/
+**/out/compare/final_*/
+**/out/check/t*.png
+
+# 이 저장소에 넣지 않는 폴더
+# - 참고용 BangMotion 스킬: 이미 GitHub 에 있음(kimmokdong/bangmotion-visual-director)
+_ref_bangmotion-visual-director/
+# - 합치기 전 백업·작업본(내용은 ai-3d-motion-director 에 합쳐짐)
+ai-3d-motion-director-next/
+ai-3d-motion-director-backup-1118/

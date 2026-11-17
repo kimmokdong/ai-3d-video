@@ -1,0 +1,85 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi",
+ "meta": {
+  "title": "옛날과 오늘날의 교통수단",
+  "duration": 10,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#101318",
+  "exposure": 1,
+  "fov": 30,
+  "seed": 7,
+  "look": {
+   "environment": "outdoor",
+   "quality": "semi",
+   "mood": "맑은 늦은 오후, 강 위 낮은 시점의 다큐멘터리",
+   "envIntensity": 0.65,
+   "skyCamera": true
+  },
+  "style": "semi",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": {
+   "fstop": 1.4,
+   "maxblur": 0.012
+  },
+  "toon": {
+   "outline": 0.025,
+   "outlineColor": "#1f1a24"
+  },
+  "form": {
+   "detail": "high"
+  }
+ },
+ "notes": [
+  "길이 10초 · 30fps · 1920×1080 · 장면 4개",
+  "결정성 통과 (t=5.3s 재렌더 차 0.00000)",
+  "오브젝트 76개 · 트랙 15개 · 삼각형 1 · 드로우콜 1"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"bridge\" 중심이 화면 밖",
+   "at": "4.4~8.8s (35샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"boat\" 중심이 화면 밖",
+   "at": "3.9~8.8s (42샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"oxcart\" 중심이 화면 밖",
+   "at": "0~9.6s (76샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"oxcart\" 가 카메라 뒤",
+   "at": "7.3~8.1s (9샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"car\" 중심이 화면 밖",
+   "at": "9.9~9.9s (1샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"ktx_1\" 중심이 화면 밖",
+   "at": "0.5~9.9s (65샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t1_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t2_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t3_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t5_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t6_50.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t9_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\ai-3d-motion-director-next\\examples\\transport-styles\\semi\\out\\check\\t9_97.png"
+ ]
+}

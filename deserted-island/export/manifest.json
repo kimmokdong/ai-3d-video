@@ -1,0 +1,5393 @@
+{
+ "format": "ai3d-director/1",
+ "runtime": "1.0.0",
+ "title": "무인도 주변 환경",
+ "duration": 40,
+ "fps": 30,
+ "frames": 1200,
+ "width": 1920,
+ "height": 1080,
+ "coordinate": "three-y-up",
+ "unit": "meter",
+ "look": {
+  "environment": "outdoor",
+  "quality": "semi",
+  "mood": "따뜻한 오후 햇빛, 맑은 하늘, 청록색 얕은 바다, 울창한 정글",
+  "envIntensity": 1.1,
+  "skyCamera": true,
+  "environmentMap": "environment.hdr"
+ },
+ "background": "#9cc6e4",
+ "exposure": 0.5,
+ "toneMapping": "ACESFilmic",
+ "fog": {
+  "type": "linear",
+  "color": "#b6b8bc",
+  "near": 1100,
+  "far": 6500
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "label": "바다에서 섬으로",
+   "start": 0,
+   "end": 5,
+   "note": ""
+  },
+  {
+   "id": "s2",
+   "label": "해변",
+   "start": 5,
+   "end": 11,
+   "note": ""
+  },
+  {
+   "id": "s3",
+   "label": "들판",
+   "start": 11,
+   "end": 17,
+   "note": ""
+  },
+  {
+   "id": "s4",
+   "label": "강과 정글",
+   "start": 17,
+   "end": 24.5,
+   "note": ""
+  },
+  {
+   "id": "s5",
+   "label": "동굴 입구",
+   "start": 24.5,
+   "end": 30,
+   "note": ""
+  },
+  {
+   "id": "s6",
+   "label": "산 위로",
+   "start": 30,
+   "end": 34,
+   "note": ""
+  },
+  {
+   "id": "s7",
+   "label": "섬 전체",
+   "start": 34,
+   "end": 40,
+   "note": ""
+  }
+ ],
+ "objects": [
+  {
+   "id": "island",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": true,
+   "label": "무인도 지형",
+   "upgrade": {
+    "material": "soil",
+    "role": "terrain"
+   },
+   "materials": [
+    "island_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ocean",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바다",
+   "upgrade": {
+    "material": "water",
+    "role": "water",
+    "waves": [
+     {
+      "A": 0.22,
+      "L": 52,
+      "dir": 0.6
+     },
+     {
+      "A": 0.15,
+      "L": 29,
+      "dir": 1.3
+     },
+     {
+      "A": 0.08,
+      "L": 15,
+      "dir": -0.4
+     },
+     {
+      "A": 0.045,
+      "L": 8,
+      "dir": 2.2
+     }
+    ]
+   },
+   "materials": [
+    "ocean_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "river",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "강",
+   "upgrade": {
+    "material": "water",
+    "role": "river",
+    "flow": {
+     "v": -0.22
+    }
+   },
+   "materials": [
+    "river_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "cave_tunnel",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "동굴",
+   "upgrade": {
+    "material": "rock",
+    "role": "cave"
+   },
+   "materials": [
+    "cave_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "cave_cliff",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": true,
+   "label": "동굴 바위 언덕",
+   "upgrade": {
+    "material": "rock",
+    "role": "cliff"
+   },
+   "materials": [
+    "cliff_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_11",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_0_12",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_1_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palms_2_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "야자수",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_0_11",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_1_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_2_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_3_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "jungle_trees_4_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_0_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_1_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_10",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "understory_2_11",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "정글 덤불",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "ferns_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "고사리",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "fern_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "ferns_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "고사리",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "fern_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "ferns_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "고사리",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "fern_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "ferns_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "고사리",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "fern_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "field_grass_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 풀",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "grass_mat"
+   ],
+   "fx": null,
+   "customShader": true
+  },
+  {
+   "id": "flowers_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_0"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_0"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_0"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_0"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_0_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_0"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_1"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_1"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_1"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_1"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_1"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_2_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_2_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_2_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_2_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "flowers_2_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들꽃",
+   "upgrade": null,
+   "materials": [
+    "flower_mat_2"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "field_trees_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "field_trees_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "들판 나무",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "jungle_tree_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "shrubs_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "관목",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "shrub_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_0_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_1_9",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_2_8",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_3",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_4",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_5",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_6",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "rocks_3_7",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cave_rock_0",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "동굴 입구 바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cave_rock_1",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "동굴 입구 바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "cave_rock_2",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "동굴 입구 바위",
+   "upgrade": {
+    "material": "rock"
+   },
+   "materials": [
+    "rock_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_00",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_00_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_00",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_00_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_00",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_00_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_00_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_01",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_01_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_01",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_01_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_01",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_01_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_01_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_02",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_02_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_02",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_02_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_02",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_02_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_02_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_03",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_03_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_03",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_03_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_03",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_03_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_03_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_04",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_04_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_04",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_04_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_04",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_04_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_04_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_05",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_05_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_05",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_05_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_05",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_05_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_05_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_06",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_06_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_06",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_06_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_06",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_06_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_06_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_07",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_07_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_07",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_07_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_07",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_07_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_07_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_08",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_08_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_08",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_08_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_08",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_08_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_08_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_09",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_09_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_09",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_09_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_09",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_09_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_09_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_10",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_10_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_10",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_10_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_10",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_10_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_10_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_11",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_11_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_11",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_11_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_11",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_11_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_11_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_12",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_12_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_12",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_12_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_12",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_12_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_12_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_13",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_13_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_13",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_13_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_13",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_13_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_13_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_14",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_14_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_14",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_14_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_14",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_14_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_14_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_15",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "해변 야자수",
+   "upgrade": null,
+   "materials": [
+    "palm_trunk_mat",
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_15_trunk",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_15",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "palm_trunk_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_15_crown",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_15",
+   "important": false,
+   "label": "",
+   "upgrade": {
+    "material": "foliage"
+   },
+   "materials": [
+    "palm_leaf_mat",
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "palm_hero_15_nuts",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": "palm_hero_15_crown",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "coconut_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "driftwood",
+   "kind": "object",
+   "type": "Mesh",
+   "parent": null,
+   "important": false,
+   "label": "통나무",
+   "upgrade": {
+    "material": "wood"
+   },
+   "materials": [
+    "driftwood_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "crate",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "나무 상자",
+   "upgrade": {
+    "material": "wood",
+    "bevel": 0.02
+   },
+   "materials": [
+    "crate_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_0",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_0_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_0",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_0_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_0",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_1_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_1",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_1_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_1",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_2_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_2",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_2_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_2",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_3",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_3_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_3",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_0_3_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_0_3",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_0",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_0_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_0",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_0_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_0",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_1",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_1_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_1",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_1_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_1",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_2",
+   "kind": "object",
+   "type": "Group",
+   "parent": null,
+   "important": false,
+   "label": "갈매기",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_2_wing_l",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_2",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  },
+  {
+   "id": "gull_1_2_wing_r",
+   "kind": "object",
+   "type": "Group",
+   "parent": "gull_1_2",
+   "important": false,
+   "label": "",
+   "upgrade": null,
+   "materials": [
+    "gull_mat",
+    "gull_tip_mat"
+   ],
+   "fx": null,
+   "customShader": false
+  }
+ ],
+ "materials": {
+  "island_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.976,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "soil"
+   }
+  },
+  "ocean_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.09,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.33,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "water"
+   }
+  },
+  "river_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.08,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": true,
+   "ior": 1.33,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "water"
+   }
+  },
+  "cave_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 1,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rock"
+   }
+  },
+  "cliff_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.99,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rock"
+   }
+  },
+  "palm_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.66,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "jungle_tree_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.78,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "fern_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "grass_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.85,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "flower_mat_0": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.9046611743890203,
+    0.8796223968851662,
+    0.7912979403281551
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.6,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "flower_mat_1": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8879231178794776,
+    0.623960391667596,
+    0.06847816983662762
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.6,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "flower_mat_2": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.6724431569510133,
+    0.10224173307914941,
+    0.3231432091022285
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.6,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "shrub_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.8,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "rock_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.181164244239483,
+    0.1499597898006365,
+    0.11953842797895521
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.99,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "rock"
+   }
+  },
+  "palm_trunk_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.2663556047920505,
+    0.16513219449147767,
+    0.08437621153575764
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.874,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "palm_leaf_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.07618538147321911,
+    0.2541520943200296,
+    0.02955683443236377
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.62,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "foliage"
+   }
+  },
+  "coconut_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.11443537381770343,
+    0.10224173307914941,
+    0.025186859622305935
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.5740000000000001,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "driftwood_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.3915724777393922,
+    0.3094689228067428,
+    0.21223075740342198
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.924,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "crate_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.25818285291079235,
+    0.14412847084818123,
+    0.059511238155621766
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.8240000000000001,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 0,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "wood"
+   }
+  },
+  "gull_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.8962693533719567,
+    0.8879231178794776,
+    0.85499260812105
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  },
+  "gull_tip_mat": {
+   "type": "MeshPhysicalMaterial",
+   "color": [
+    0.04373502925049377,
+    0.04666508633021928,
+    0.05126945836711539
+   ],
+   "emissive": [
+    0,
+    0,
+    0
+   ],
+   "emissiveIntensity": 1,
+   "opacity": 1,
+   "roughness": 0.7,
+   "metalness": 0,
+   "transmission": 0,
+   "transparent": false,
+   "side": 2,
+   "map": false,
+   "normalMap": false,
+   "ior": 1.5,
+   "thickness": 0,
+   "clearcoat": 0,
+   "upgrade": {
+    "material": "matte"
+   }
+  }
+ },
+ "lights": [
+  {
+   "id": "sun",
+   "type": "DirectionalLight",
+   "castShadow": true,
+   "upgrade": null
+  }
+ ],
+ "overlays": [],
+ "fx": [],
+ "layers": {
+  "fxAdd": false,
+  "fxAlpha": false,
+  "overlay": false
+ },
+ "warnings": [
+  "ocean: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "river: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "cave_tunnel: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "ferns_0: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "ferns_1: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "ferns_2: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "ferns_3: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_0: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_1: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_2: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_3: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_4: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_5: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_6: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_7: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "field_grass_8: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요."
+ ],
+ "referenceFrames": [
+  0,
+  75,
+  150,
+  240,
+  330,
+  420,
+  510,
+  623,
+  735,
+  818,
+  900,
+  960,
+  1020,
+  1110,
+  1199
+ ],
+ "exportFps": 30,
+ "layerDirs": {},
+ "errors": []
+}

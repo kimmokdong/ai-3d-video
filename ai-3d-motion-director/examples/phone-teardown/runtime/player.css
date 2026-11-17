@@ -1,0 +1,43 @@
+/* AI 3D Motion Director — 미리보기 플레이어 */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0d10; color: #e8ecf2;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+#app { position: absolute; inset: 0; }
+.d3-stage { position: absolute; overflow: hidden; background: #000; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+.d3-stage canvas { display: block; }
+.d3-overlay { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; }
+.d3-ov { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity; }
+
+/* 캡처·렌더 모드: UI 없음, 그림자 없음 */
+html.clean .d3-stage { box-shadow: none; }
+html[data-layer="overlay"], html[data-layer="overlay"] body, html[data-layer="fx-alpha"], html[data-layer="fx-alpha"] body,
+html[data-layer="overlay"] .d3-stage, html[data-layer="fx-alpha"] .d3-stage { background: transparent !important; }
+
+/* 오버레이 글자 기본 스타일 (1920×1080 논리 좌표 기준 크기) */
+.ov-title { font-size: 84px; font-weight: 700; letter-spacing: -0.02em; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.45); }
+.ov-caption { font-size: 44px; font-weight: 600; color: #fff; padding: 14px 28px; border-radius: 18px; background: rgba(10,14,20,.55); backdrop-filter: blur(8px); }
+.ov-label { font-size: 34px; font-weight: 600; color: #fff; padding: 8px 18px; border-radius: 999px; background: rgba(12,16,22,.62); border: 1px solid rgba(255,255,255,.18); }
+
+/* 하단 플레이어 바 */
+.d3-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 14px 10px; background: #12161c; border-top: 1px solid #222a35; user-select: none; }
+.d3-row { display: flex; align-items: center; gap: 10px; }
+.d3-btn { background: #1d2430; color: #e8ecf2; border: 1px solid #2c3646; border-radius: 8px; height: 32px; min-width: 36px; font-size: 14px; cursor: pointer; }
+.d3-btn:hover { background: #263042; }
+.d3-play { min-width: 48px; font-weight: 700; }
+.d3-time { font-variant-numeric: tabular-nums; font-size: 14px; color: #9aa6b8; min-width: 112px; }
+.d3-time b { color: #fff; font-weight: 600; }
+.d3-track { position: relative; flex: 1; height: 32px; }
+.d3-segs { position: absolute; left: 0; right: 0; top: 13px; height: 6px; }
+.d3-seg { position: absolute; top: 0; height: 6px; border-radius: 3px; background: #2b3647; box-shadow: inset -2px 0 0 #12161c; }
+.d3-seg:nth-child(even) { background: #34425a; }
+.d3-range { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+.d3-range::-webkit-slider-runnable-track { height: 32px; background: transparent; }
+.d3-range::-webkit-slider-thumb { -webkit-appearance: none; width: 4px; height: 30px; margin-top: 1px; background: #ffb347; border-radius: 2px; }
+.d3-speed { background: #1d2430; color: #e8ecf2; border: 1px solid #2c3646; border-radius: 8px; height: 32px; }
+.d3-loop { font-size: 13px; color: #9aa6b8; display: flex; gap: 4px; align-items: center; }
+.d3-scenes { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.d3-chip { background: #171d26; color: #c6cfdc; border: 1px solid #263042; border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 13px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.d3-chip span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #263042; font-size: 11px; font-weight: 700; }
+.d3-chip em { font-style: normal; color: #6f7c90; font-size: 12px; }
+.d3-chip.on { border-color: #ffb347; color: #fff; }
+.d3-chip.on span { background: #ffb347; color: #111; }
+html.clean .d3-bar { display: none; }
