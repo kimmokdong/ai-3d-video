@@ -1,0 +1,108 @@
+{
+ "project": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro",
+ "meta": {
+  "title": "바이브코딩으로 수업 자료 만들기",
+  "duration": 30,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#fff3df",
+  "exposure": 1,
+  "fov": 36,
+  "seed": 7,
+  "look": {
+   "environment": "studio-light",
+   "quality": "semi",
+   "setting": "interior",
+   "mood": "따뜻한 교실 책상 위에서 말이 수업 자료로 튀어나온다",
+   "envIntensity": 0.4
+  },
+  "style": "toon",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": null,
+  "toon": {
+   "outline": 0.022,
+   "outlineColor": "#29283c"
+  },
+  "form": {
+   "detail": "none"
+  }
+ },
+ "notes": [
+  "길이 30초 · 30fps · 1920×1080 · 장면 5개",
+  "결정성 통과 (t=15.9s 재렌더 차 0.00000)",
+  "오브젝트 134개 · 트랙 31개 · 삼각형 131,366 · 드로우콜 130"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "5.20→5.30s",
+   "step": 1.953
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "5.30→5.40s",
+   "step": 1.953
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "12.70→12.80s",
+   "step": 2.359
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "12.80→12.90s",
+   "step": 2.359
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "20.20→20.30s",
+   "step": 1.738
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "20.30→20.40s",
+   "step": 1.738
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "26.70→26.80s",
+   "step": 1.652
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "26.80→26.90s",
+   "step": 2.761
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "26.90→27.00s",
+   "step": 1.652
+  }
+ ],
+ "sheet": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t0_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t2_50.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t5_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t8_75.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t12_50.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t16_25.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t20_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t23_25.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t26_50.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t28_25.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\check\\t29_97.png"
+ ]
+}

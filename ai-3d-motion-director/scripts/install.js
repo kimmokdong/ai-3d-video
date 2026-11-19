@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 const { spawnSync } = require('node:child_process');
+const { copyDir } = require('./lib');
 
 const NAME = 'ai-3d-motion-director';
 const SRC = path.resolve(__dirname, '..');
@@ -25,7 +26,7 @@ for (const key of chosen) {
   const dest = TARGETS[key];
   if (path.resolve(dest) === SRC) { console.log(`[건너뜀] ${key}: 이미 그 위치에서 실행 중`); continue; }
   fs.mkdirSync(dest, { recursive: true });
-  fs.cpSync(SRC, dest, { recursive: true, force: true, filter: (p) => !SKIP_NAMES.has(path.basename(p)) && !SKIP_IN_EXAMPLES.test(p) });
+  copyDir(SRC, dest, { filter: (p) => !SKIP_NAMES.has(path.basename(p)) && !SKIP_IN_EXAMPLES.test(p) });
   const npm = spawnSync('npm install --silent --no-fund --no-audit', { cwd: path.join(dest, 'scripts'), stdio: 'inherit', shell: true });
   console.log(`[설치] ${key} → ${dest}${npm.status === 0 ? '' : '  (npm install 실패: scripts/ 에서 직접 실행하세요)'}`);
 }

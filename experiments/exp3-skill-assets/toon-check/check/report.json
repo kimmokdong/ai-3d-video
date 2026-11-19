@@ -1,0 +1,162 @@
+{
+ "project": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\ai-3d-motion-director\\examples\\transport-styles\\toon",
+ "meta": {
+  "title": "옛날과 오늘날의 교통수단",
+  "duration": 10,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#9edcff",
+  "exposure": 1,
+  "fov": 34,
+  "seed": 7,
+  "look": {
+   "environment": "studio-light",
+   "quality": "semi",
+   "mood": "맑은 한낮 만화, 선명한 원색과 굵은 외곽선"
+  },
+  "style": "toon",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": null,
+  "toon": {
+   "outline": 0.03,
+   "outlineColor": "#26203a"
+  },
+  "form": {
+   "detail": "none"
+  }
+ },
+ "notes": [
+  "길이 10초 · 30fps · 1920×1080 · 장면 4개",
+  "결정성 통과 (t=5.3s 재렌더 차 0.00000)",
+  "오브젝트 78개 · 트랙 68개 · 삼각형 269,360 · 드로우콜 439"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"bridge\" 중심이 화면 밖",
+   "at": "3.6~8.2s (40샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"boat\" 중심이 화면 밖",
+   "at": "3.6~8.2s (43샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"boat\" 가 카메라 뒤",
+   "at": "6.2~6.5s (4샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"oxcart\" 중심이 화면 밖",
+   "at": "1.9~8.3s (31샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"oxcart\" 가 카메라 뒤",
+   "at": "5.3~8s (18샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"car\" 중심이 화면 밖",
+   "at": "5.2~6.3s (12샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"ktx_1\" 중심이 화면 밖",
+   "at": "0.8~6.6s (42샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"ktx_1\" 가 카메라 뒤",
+   "at": "6.2~6.5s (4샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "0.00→0.10s",
+   "step": 3.296
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "0.10→0.20s",
+   "step": 2.733
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "0.20→0.30s",
+   "step": 2.218
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "2.00→2.10s",
+   "step": 3.666
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "2.10→2.20s",
+   "step": 2.223
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "3.50→3.60s",
+   "step": 3.418
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "5.10→5.20s",
+   "step": 3.473
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "6.50→6.60s",
+   "step": 4.05
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "6.60→6.70s",
+   "step": 2.075
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "8.10→8.20s",
+   "step": 2.719
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "8.20→8.30s",
+   "step": 5.778
+  },
+  {
+   "level": "warn",
+   "what": "카메라 순간이동(튐) 의심",
+   "at": "8.30→8.40s",
+   "step": 4.217
+  }
+ ],
+ "sheet": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t0_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t1_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t2_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t3_50.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t5_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t6_50.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t8_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t9_00.png",
+  "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\experiments\\exp3-skill-assets\\toon-check\\check\\t9_97.png"
+ ]
+}

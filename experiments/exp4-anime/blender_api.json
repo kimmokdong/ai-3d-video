@@ -1,0 +1,683 @@
+{
+  "version": "5.2.2 LTS",
+  "노드": {
+    "CompositorNodeRLayers": {
+      "inputs": [],
+      "outputs": [
+        "Image",
+        "Alpha"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max",
+        "scene",
+        "layer"
+      ]
+    },
+    "CompositorNodeComposite": "Error: Node type CompositorNodeComposite undefined\n",
+    "NodeGroupOutput": {
+      "inputs": [
+        [
+          "",
+          "__extend__"
+        ]
+      ],
+      "outputs": [],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max",
+        "is_active_output"
+      ]
+    },
+    "CompositorNodeKuwahara": {
+      "inputs": [
+        [
+          "Image",
+          "Image"
+        ],
+        [
+          "Size",
+          "Size"
+        ],
+        [
+          "Type",
+          "Type"
+        ],
+        [
+          "Uniformity",
+          "Uniformity"
+        ],
+        [
+          "Sharpness",
+          "Sharpness"
+        ],
+        [
+          "Eccentricity",
+          "Eccentricity"
+        ],
+        [
+          "High Precision",
+          "High Precision"
+        ]
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max"
+      ]
+    },
+    "CompositorNodeGlare": {
+      "inputs": [
+        [
+          "Image",
+          "Image"
+        ],
+        [
+          "Type",
+          "Type"
+        ],
+        [
+          "Quality",
+          "Quality"
+        ],
+        [
+          "Threshold",
+          "Highlights Threshold"
+        ],
+        [
+          "Smoothness",
+          "Highlights Smoothness"
+        ],
+        [
+          "Clamp",
+          "Clamp Highlights"
+        ],
+        [
+          "Maximum",
+          "Maximum Highlights"
+        ],
+        [
+          "Strength",
+          "Strength"
+        ],
+        [
+          "Saturation",
+          "Saturation"
+        ],
+        [
+          "Tint",
+          "Tint"
+        ],
+        [
+          "Size",
+          "Size"
+        ],
+        [
+          "Streaks",
+          "Streaks"
+        ],
+        [
+          "Streaks Angle",
+          "Streaks Angle"
+        ],
+        [
+          "Iterations",
+          "Iterations"
+        ],
+        [
+          "Fade",
+          "Fade"
+        ],
+        [
+          "Color Modulation",
+          "Color Modulation"
+        ],
+        [
+          "Diagonal",
+          "Diagonal Star"
+        ],
+        [
+          "Sun Position",
+          "Sun Position"
+        ],
+        [
+          "Jitter",
+          "Jitter"
+        ],
+        [
+          "Kernel Data Type",
+          "Kernel Data Type"
+        ],
+        [
+          "Kernel",
+          "Float Kernel"
+        ],
+        [
+          "Kernel",
+          "Color Kernel"
+        ]
+      ],
+      "outputs": [
+        "Image",
+        "Glare",
+        "Highlights"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max"
+      ]
+    },
+    "CompositorNodeBlur": {
+      "inputs": [
+        [
+          "Image",
+          "Image"
+        ],
+        [
+          "Size",
+          "Size"
+        ],
+        [
+          "Type",
+          "Type"
+        ],
+        [
+          "Extend Bounds",
+          "Extend Bounds"
+        ],
+        [
+          "Separable",
+          "Separable"
+        ]
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max"
+      ]
+    },
+    "CompositorNodeSunBeams": "Error: Node type CompositorNodeSunBeams undefined\n",
+    "CompositorNodeEllipseMask": {
+      "inputs": [
+        [
+          "Operation",
+          "Operation"
+        ],
+        [
+          "Mask",
+          "Mask"
+        ],
+        [
+          "Value",
+          "Value"
+        ],
+        [
+          "Position",
+          "Position"
+        ],
+        [
+          "Size",
+          "Size"
+        ],
+        [
+          "Rotation",
+          "Rotation"
+        ]
+      ],
+      "outputs": [
+        "Mask"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max"
+      ]
+    },
+    "CompositorNodeMixRGB": "Error: Node type CompositorNodeMixRGB undefined\n",
+    "CompositorNodeTexture": "Error: Node type CompositorNodeTexture undefined\n",
+    "CompositorNodeColorBalance": {
+      "inputs": [
+        [
+          "Image",
+          "Image"
+        ],
+        [
+          "Factor",
+          "Fac"
+        ],
+        [
+          "Type",
+          "Type"
+        ],
+        [
+          "Lift",
+          "Base Lift"
+        ],
+        [
+          "Lift",
+          "Color Lift"
+        ],
+        [
+          "Gamma",
+          "Base Gamma"
+        ],
+        [
+          "Gamma",
+          "Color Gamma"
+        ],
+        [
+          "Gain",
+          "Base Gain"
+        ],
+        [
+          "Gain",
+          "Color Gain"
+        ],
+        [
+          "Offset",
+          "Base Offset"
+        ],
+        [
+          "Offset",
+          "Color Offset"
+        ],
+        [
+          "Power",
+          "Base Power"
+        ],
+        [
+          "Power",
+          "Color Power"
+        ],
+        [
+          "Slope",
+          "Base Slope"
+        ],
+        [
+          "Slope",
+          "Color Slope"
+        ],
+        [
+          "Temperature",
+          "Input Temperature"
+        ],
+        [
+          "Tint",
+          "Input Tint"
+        ],
+        [
+          "Temperature",
+          "Output Temperature"
+        ],
+        [
+          "Tint",
+          "Output Tint"
+        ]
+      ],
+      "outputs": [
+        "Image"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max",
+        "input_whitepoint",
+        "output_whitepoint"
+      ]
+    },
+    "CompositorNodeIDMask": {
+      "inputs": [
+        [
+          "ID value",
+          "ID value"
+        ],
+        [
+          "Index",
+          "Index"
+        ],
+        [
+          "Anti-Alias",
+          "Anti-Alias"
+        ]
+      ],
+      "outputs": [
+        "Alpha"
+      ],
+      "properties": [
+        "rna_type",
+        "type",
+        "location",
+        "location_absolute",
+        "width",
+        "height",
+        "dimensions",
+        "name",
+        "label",
+        "inputs",
+        "outputs",
+        "panel_states",
+        "internal_links",
+        "parent",
+        "warning_propagation",
+        "use_custom_color",
+        "color",
+        "color_tag",
+        "select",
+        "show_options",
+        "show_preview",
+        "hide",
+        "mute",
+        "show_texture",
+        "bl_idname",
+        "bl_label",
+        "bl_description",
+        "bl_icon",
+        "bl_static_type",
+        "bl_width_default",
+        "bl_width_min",
+        "bl_width_max",
+        "bl_height_default",
+        "bl_height_min",
+        "bl_height_max"
+      ]
+    }
+  },
+  "scene": [
+    "compositing_node_group",
+    "use_nodes"
+  ],
+  "eevee": [
+    "rna_type",
+    "gi_diffuse_bounces",
+    "gi_cubemap_resolution",
+    "gi_visibility_resolution",
+    "gi_glossy_clamp",
+    "gi_irradiance_pool_size",
+    "taa_samples",
+    "taa_render_samples",
+    "use_taa_reprojection",
+    "ray_tracing_method",
+    "use_shadow_jitter_viewport",
+    "clamp_surface_direct",
+    "clamp_surface_indirect",
+    "clamp_volume_direct",
+    "clamp_volume_indirect",
+    "direct_light_intensity",
+    "indirect_light_intensity",
+    "volumetric_start",
+    "volumetric_end",
+    "volumetric_tile_size",
+    "volumetric_samples",
+    "volumetric_sample_distribution",
+    "volumetric_ray_depth",
+    "volumetric_light_clamp",
+    "use_volumetric_shadows",
+    "volumetric_shadow_samples",
+    "use_volume_custom_range",
+    "use_fast_gi",
+    "fast_gi_thickness_near",
+    "fast_gi_quality",
+    "fast_gi_step_count",
+    "fast_gi_ray_count",
+    "fast_gi_method",
+    "fast_gi_distance",
+    "fast_gi_bias",
+    "fast_gi_resolution",
+    "bokeh_max_size",
+    "bokeh_threshold",
+    "bokeh_neighbor_max",
+    "use_bokeh_jittered",
+    "bokeh_overblur",
+    "motion_blur_depth_scale",
+    "motion_blur_max",
+    "motion_blur_steps",
+    "use_shadows",
+    "shadow_pool_size",
+    "shadow_ray_count",
+    "shadow_step_count",
+    "light_threshold",
+    "use_overscan",
+    "overscan_size",
+    "ray_tracing_options",
+    "use_raytracing",
+    "shadow_resolution_scale"
+  ],
+  "material": [
+    "surface_render_method",
+    "preview_render_type"
+  ],
+  "freestyle": true
+}

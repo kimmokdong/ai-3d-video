@@ -26,6 +26,7 @@
 ai-3d-motion-director/
 ├── SKILL.md
 ├── references/          대화·연출·계약·품질·검증·수정·이전·라이브러리·설치 문서 + BangMotion 기법(복사)
+├── assets/              GLB 보관함·asset.json·preview.png·_src/ 제작기·_tex/ 제작 입력·textures/ 표면 묶음
 ├── runtime/             director.js · player.js/.css · kit/(ease, materials, env, camera, motion, fx, style, form)
 ├── sound/               번들 CC0 효과음(sfx/ + manifest) · LICENSES · TOP-PICKS · MUSIC(Mixkit 링크만) — sound-effects 스킬에서 복사
 ├── gallery/             styles.html · styles.png · 스타일별 미리보기 그림(scripts/style-gallery.js 로 생성)

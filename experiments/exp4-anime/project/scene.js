@@ -1,0 +1,42 @@
+// 장면 정의 — 계약: <스킬>/references/scene-contract.md
+// build(ctx): 한 번 실행. 오브젝트·조명·효과·글자를 id 로 등록한다(무작위는 ctx.rng 만).
+// timeline(tl, ctx): 키프레임. [시간(초), 값, 이징]
+// update(t, ctx): (선택) t 의 순수 함수로 절차적 움직임.
+// 2층 설계: 내용 뼈대(장면·자막·이동 시점·내용 소리)는 상수로 분리해 두면 스타일을 바꿀 때 (나) 층만 고치면 된다(examples/transport-styles).
+import { mat } from './runtime/kit/materials.js';
+import { studio, ground, threePoint } from './runtime/kit/env.js';
+import { orbit } from './runtime/kit/camera.js';
+import { fadeOverlay } from './runtime/kit/motion.js';
+
+export default {
+  meta: {
+    title: '해 질 녘 전철', duration: 5, fps: 30, aspect: '16:9', background: '#0f1216', fov: 35,
+    style: 'semi', // semi 세미리얼 | toon 애니메이션풍 | miniature 미니어처 모형 | iso 아이소메트릭 (references/styles.md)
+    // 형태 다듬기(references/form-refinement.md): 모양은 runtime/kit/form.js 의 formKit(ctx, style) 로, 표면·흩뿌림 수준은 form.detail, 장소는 look.setting
+    // form: { detail: 'high' }, look: { setting: 'outdoor' },
+    // dof: { fstop: 2 },   // 피사계 심도(세미리얼 근접·미니어처 0.1~0.3). iso 는 직교 카메라: camera: 'ortho', orthoHeight: 12
+    look: { environment: 'studio-dark', mood: '어두운 스튜디오, 따뜻한 키 라이트' },
+  },
+  scenes: [
+    { id: 's1', label: '등장', start: 0, end: 5 },
+  ],
+  build(ctx) {
+    const { THREE } = ctx;
+    studio(ctx, { intensity: 0.5 });
+    ground(ctx, { color: '#16191e' });
+    threePoint(ctx, { target: [0, 0.8, 0] });
+    const hero = new THREE.Mesh(new THREE.SphereGeometry(0.8, 96, 64), mat(ctx, 'ceramic', { color: '#e9e4da', name: 'hero_mat' }));
+    hero.position.set(0, 0.8, 0);
+    hero.castShadow = true;
+    ctx.add('hero', hero, { important: true, label: '주인공', upgrade: { subdivide: 0 } });
+    ctx.overlay('title', { html: '해 질 녘 전철', className: 'ov-title', x: 960, y: 900 });
+  },
+  timeline(tl, ctx) {
+    const D = ctx.meta.duration;
+    tl.camera({
+      position: orbit({ center: [0, 0.8, 0], radius: 6, radiusTo: 4.5, height: 1.4, heightTo: 0.9, from: 25, to: 45, t0: 0, t1: D }),
+      target: [[0, [0, 0.8, 0]]],
+    });
+    fadeOverlay(tl, 'title', { t0: 0.3, t1: D - 0.2 });
+  },
+};

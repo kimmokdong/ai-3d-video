@@ -7,15 +7,29 @@ const path = require('node:path');
 const os = require('node:os');
 const http = require('node:http');
 const { spawn, spawnSync } = require('node:child_process');
-const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..');
+
+/** Node 24의 한글 경로 cpSync 충돌을 피하는 동기 디렉터리 복사. */
+function copyDir(src, dest, { filter } = {}) {
+  if (filter && !filter(src, dest)) return;
+  const stat = fsSync.lstatSync(src);
+  if (stat.isSymbolicLink()) throw new Error(`심볼릭 링크는 복사하지 않습니다: ${src}`);
+  if (stat.isDirectory()) {
+    fsSync.mkdirSync(dest, { recursive: true });
+    for (const name of fsSync.readdirSync(src)) copyDir(path.join(src, name), path.join(dest, name), { filter });
+  } else if (stat.isFile()) {
+    fsSync.mkdirSync(path.dirname(dest), { recursive: true });
+    fsSync.copyFileSync(src, dest);
+  } else throw new Error(`일반 파일이나 폴더가 아닙니다: ${src}`);
+}
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.gif': 'image/gif', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json',
   '.hdr': 'application/octet-stream', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8' };
 
 async function launchBrowser({ quiet = false } = {}) {
+  const { chromium } = require('playwright-core');
   const failures = [];
   const base = ['--ignore-gpu-blocklist', '--enable-gpu', '--disable-gpu-sandbox'];
   const modes = [
@@ -267,5 +281,5 @@ async function imageStats(browser, buffers) {
 
 function main(fn) { fn().catch((e) => { console.error(`[오류] ${e.message}`); process.exitCode = 1; }); }
 
-module.exports = { ROOT, launchBrowser, startServer, inside, projectPaths, openProject, captureAt, setLayer, hasFFmpeg, runFFmpeg, probe,
+module.exports = { ROOT, copyDir, launchBrowser, startServer, inside, projectPaths, openProject, captureAt, setLayer, hasFFmpeg, runFFmpeg, probe,
   findBlender, runBlender, parseArgs, writeJSON, readJSON, contactSheet, imageStats, main };

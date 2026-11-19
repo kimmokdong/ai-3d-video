@@ -15,3 +15,12 @@ _ref_bangmotion-visual-director/
 # - 합치기 전 백업·작업본(내용은 ai-3d-motion-director 에 합쳐짐)
 ai-3d-motion-director-next/
 ai-3d-motion-director-backup-1118/
+
+# 실험 폴더: 결과 문서·비교 그림·비교 영상·코드만 올린다
+experiments/**/runtime/
+experiments/**/vendor/
+experiments/**/out/
+experiments/**/assets/
+experiments/**/.tmp/
+experiments/**/*.mp4
+!experiments/**/compare_*.mp4

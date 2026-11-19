@@ -40,6 +40,7 @@ node scripts/install.js --all      # Claude Code + Codex + Antigravity
 
 ## 스크립트
 ```bash
+node scripts/assets.js list                                      # 에셋 목록(add·build·verify 지원)
 node scripts/new-project.js <폴더> --title "제목" --duration 20   # 새 영상 프로젝트
 node scripts/serve.js <프로젝트> --open                            # 브라우저 미리보기(장면 칩·시간 이동)
 node scripts/check.js <프로젝트>                                   # 자동 검사 + Contact Sheet

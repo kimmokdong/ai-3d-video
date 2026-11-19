@@ -4,7 +4,7 @@
 //        [--frames all|ref] [--samples N] [--scale 100] [--exposure auto|EV] [--view "ACES 1.3"]
 //        [--no-composite] [--estimate] [--no-sound] [--no-form]
 // 엔진은 EEVEE 만 쓴다(semi=고품질 완성본, draft=빠른 확인). Cycles 는 이 스킬에서 지원하지 않는다.
-// 순서: (export 가 없거나 scene.js 보다 오래됐으면) 내보내기 → 노출 자동 보정(저해상도 3프레임) → 본 렌더 → 효과·글자 레이어 합성 → MP4
+// 순서: (export 가 없거나 장면 코드·소리·에셋보다 오래됐으면) 내보내기 → 노출 자동 보정 → 본 렌더 → 합성 → MP4
 // 결과: blender/scene_<모드>_<품질>.blend, blender/<모드>_<품질>/frames/*.png, summary.json, out/blender-<모드>_<품질>.mp4
 const fs = require('node:fs/promises');
 const fsSync = require('node:fs');
@@ -17,9 +17,20 @@ const BUILD = path.join(ROOT, 'blender', 'ai3d_build.py');
 
 async function ensureExport(paths, force) {
   const glb = path.join(paths.exportDir, 'scene.glb');
-  const sceneJs = path.join(paths.project, 'scene.js');
+  const inputs = fsSync.readdirSync(paths.project)
+    .filter((name) => name.endsWith('.js') || name === 'sound.json')
+    .map((name) => path.join(paths.project, name));
+  function assetFiles(dir) {
+    if (!fsSync.existsSync(dir)) return;
+    for (const entry of fsSync.readdirSync(dir, { withFileTypes: true })) {
+      const file = path.join(dir, entry.name);
+      if (entry.isDirectory()) assetFiles(file);
+      else if (entry.isFile()) inputs.push(file);
+    }
+  }
+  assetFiles(path.join(paths.project, 'assets'));
   const stale = !fsSync.existsSync(glb) || !fsSync.existsSync(path.join(paths.exportDir, 'manifest.json')) ||
-    fsSync.statSync(sceneJs).mtimeMs > fsSync.statSync(glb).mtimeMs;
+    inputs.some((file) => fsSync.statSync(file).mtimeMs > fsSync.statSync(glb).mtimeMs);
   if (stale || force) {
     console.log('[진행] Three.js 장면 내보내기(GLB + 채널 + 레이어)');
     await exportProject(paths.project, {});

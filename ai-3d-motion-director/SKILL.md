@@ -39,6 +39,15 @@ description: 별칭 "3D영상". AI 3D 영상감독. 사용자가 만들고 싶�
 `references/directing-system.md` 의 8단계로 설계하고, 프로젝트 폴더의 `director.md`(연출 설계서)에 **(가) 내용 뼈대 표**(장면·메시지·시간·글자·내레이션/대사·효과음·음악) → **(나) 스타일 연출 표**(`references/styles.md` §2 규칙으로 카메라·움직임·전환·강조) → 품질 시트 → 소리를 쓴다. 필요하면 `references/bangmotion-directing-library.md`(BangMotion 검증 기법)와 `library/`(이 스킬의 3D 연출 라이브러리)를 참고한다. **목록에 없는 연출은 직접 설계해 구현한다.** 사용자에게 연출 기법을 고르게 하지 않는다.
 설계서는 사용자에게 3~6줄 요약(장면 흐름과 길이)만 보여 주고 바로 제작한다.
 
+### 2.5 에셋 준비
+`references/assets.md`를 읽고 설계서의 물체 목록에 화면 크기·에셋 등급·구할 곳을 적는다.
+사실풍에서 화면 높이 15% 이상인 물체는 등급 2 이상, 한 화면의 큰 물체는 같은 수준으로 맞춘다.
+순서표로 보관함 → 작은 코드 도형 → 표면 묶음 → Blender 직접 제작 중 처음 맞는 곳을 고른다. 외부 모델 검색·사용자 제공 에셋은 사용자가 따로 요청할 때만 쓴다.
+**사실풍 콘티에는 사람·동물을 넣지 않는다**(사용자가 리깅된 에셋을 준 경우만 예외). 2단계 연출 설계에서부터 사람·동물 없이 전달되게 짠다.
+`node <스킬>/scripts/assets.js list`로 목록·실측 크기·한계를 확인한다.
+프로젝트 생성 후 `node <스킬>/scripts/assets.js add <프로젝트> <id...>`로 필요한 모델·표면의 사본을 넣는다.
+새 형태만 Blender로 제작하고 미리보기를 직접 연다. Blender가 없으면 기존 보관함을 쓴다.
+
 ### 3. Three.js 제작
 ```
 node <스킬>/scripts/new-project.js <작업폴더>/<영상-슬러그> --title "제목" --duration 20
@@ -47,7 +56,7 @@ node <스킬>/scripts/new-project.js <작업폴더>/<영상-슬러그> --title "
 - 모든 오브젝트·조명·효과·글자는 **고유 id** 로 등록(`ctx.add / ctx.light / ctx.fx / ctx.overlay`).
 - 움직임은 `timeline(tl)` 키프레임 또는 `update(t)` 순수 함수. 무작위는 `ctx.rng` 만. 화면 = `renderAt(t)` 의 순수 함수.
 - 재질은 `runtime/kit/materials.js` 프리셋(`mat(ctx, 'aluminum')` 등) — 이름이 Blender 업그레이드 프리셋과 짝이다.
-- 단순 도형 배치로 끝내지 않는다: 둥근 모서리·층 구조·디테일 부품·접촉 그림자·반사 환경(`studio()`), 필요하면 GLB 에셋·절차적 모델링. 품질 기준은 `references/quality-3d.md`.
+- 단순 도형 배치로 끝내지 않는다: 둥근 모서리·층 구조·디테일 부품·접촉 그림자·반사 환경(`studio()`), 필요하면 `runtime/kit/assets.js`의 `loadAsset`으로 완성 GLB를 배치하거나 절차적 모델링을 쓴다. 품질 기준은 `references/quality-3d.md`.
 - `meta.style` 로 스타일을 정한다(`semi` 기본 · `toon` · `miniature` · `iso`). toon 외곽선·3단 음영, 피사계 심도(`meta.dof`), 직교 카메라(`meta.camera:'ortho'`)는 런타임이 처리하고 Blender 로 이어진다. 스타일 헬퍼 `runtime/kit/style.js`.
 - **형태 다듬기**(`references/form-refinement.md`): 모양·실루엣 수준(둥근 정도·비례·받침·소품·반복 무늬)은 `runtime/kit/form.js` 로 scene.js 에서 만든다(미리보기에서 보이고 고칠 수 있게). 표면·미세 디테일은 미리보기에 가볍게(노멀맵·성긴 흩뿌림), Blender 에서 완전하게(실제 변위·촘촘한 흩뿌림) — 오브젝트마다 `upgrade: { role, detail }` 힌트.
 - 2층 구조를 코드에도: 내용 뼈대(장면·자막·이동 시점·내용 소리)를 상수/`content.js` 로 분리하고 scene.js 는 스타일 층만(예: `examples/transport-styles/`).
@@ -100,6 +109,8 @@ node <스킬>/scripts/render-preview.js <프로젝트>     # out/threejs-preview
 |---|---|
 | `references/director-dialogue.md` | 요청을 받으면 먼저. 판단 항목·질문 규칙·기본값·질문 예시 |
 | `references/directing-system.md` | 연출 설계. 설계 8단계, 3D 연출 구성요소와 구현 레시피, BangMotion 기법 대응표 |
+| `references/assets.md` | 물체별 에셋 등급·구할 곳·보관함 사용·Blender 제작·라이선스 |
+| `assets/` | GLB·미리보기·실측 메타데이터·제작 스크립트·CC0 표면 텍스처 |
 | `references/scene-contract.md` | scene.js 를 쓸 때(런타임 API, kit 모듈, 금지 사항) |
 | `references/quality-3d.md` | 세미리얼 3D 품질 기준(형태·재질·조명·카메라·렌더), 품질 시트 |
 | `references/verification.md` | 검증 체크리스트(기술·연출·Blender 이전), 수정 횟수와 종료 조건 |

@@ -1,0 +1,20 @@
+{
+ "video": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\threejs-preview.mp4",
+ "file": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\threejs-preview.tmp-audio.mp4",
+ "lufs": -17,
+ "lra": 1.9,
+ "truePeak": -5.3,
+ "peakTrimDb": 0.9,
+ "mono": {
+  "file": "C:\\Users\\user\\Desktop\\02. 개발 및 프로젝트\\ai-3d-video-main\\vibe-coding-intro\\out\\threejs-preview.mp4",
+  "lufs": -17,
+  "lra": 1.9,
+  "truePeak": -5.3
+ },
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "issues": []
+}

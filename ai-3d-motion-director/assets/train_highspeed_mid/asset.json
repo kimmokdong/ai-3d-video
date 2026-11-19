@@ -1,0 +1,37 @@
+{
+  "id": "train_highspeed_mid",
+  "name": "고속열차 중간 객차",
+  "kind": "vehicle",
+  "tags": [
+    "train",
+    "outdoor"
+  ],
+  "styles": [
+    "semi"
+  ],
+  "grade": 2,
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "바닥 중심",
+  "animation": "none",
+  "source": {
+    "type": "blender-script",
+    "script": "_src/make_ktx.py",
+    "args": "--seed 1",
+    "blender": "5.2.2 LTS"
+  },
+  "textures": [],
+  "license": "CC0 1.0 (스크립트 생성물, 텍스처 CC0)",
+  "version": 1,
+  "limits": "실내가 없고 바퀴 애니메이션이 없다.",
+  "size": {
+    "x": 2.9610002040863037,
+    "y": 3.889000177383423,
+    "z": 24.079999923706055
+  },
+  "triangles": 18448,
+  "materials": 5,
+  "fileBytes": 565016,
+  "alpha": "none",
+  "sha256": "dcc71a9b0b2a9c28b2de1375380eba13e33e85caf2f60626cdd0840520103b00"
+}

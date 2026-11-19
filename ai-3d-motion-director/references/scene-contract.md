@@ -68,6 +68,7 @@ kit 헬퍼: `orbit({center, radius, radiusTo, height, heightTo, from, to, t0, t1
 - 키프레임 트랙이 먼저 적용되고 update 가 그 뒤에 실행된다(트랙 값을 덮어쓸 수 있다).
 
 ## 5. 재질·환경 kit
+- `runtime/kit/assets.js`: `await loadAsset(ctx, id, { fit, rotateY })`, `await loadSurface(ctx, name, { repeat })`. 프로젝트의 에셋 사본 사용, 완성 모델은 `ctx.add(id, obj, { upgrade: { detail: 'none' } })`로 등록(`assets.md`).
 - `mat(ctx, preset, overrides)` 프리셋: aluminum steel chrome gold copper plastic-gloss plastic-matte rubber glass glass-tinted ceramic paint rock sand soil wood fabric skin tissue foliage water ice lava emissive screen pcb matte. `name` 을 주면 재질 이름(Blender 재질 이름). 재질에 `userData.upgrade.material` 이 붙어 Blender 업그레이드 프리셋으로 이어진다.
 - Blender 전용 프리셋 이름(예: `glass-back`)은 `ctx.add(..., { upgrade: { material: 'glass-back' } })` 처럼 오브젝트 힌트로 준다.
 - `upgrade` 힌트: `{ material, bevel: 폭(m), subdivide: 단계, role, detail, scatter, asset }`. `role` = 'ground'(스튜디오 바닥) 또는 형태 다듬기 역할(terrain·soil·sand·stone·concrete·plaster·asphalt·wood·plank·straw·metal·metal-panel·paint·plastic·fabric·glass·water·foliage·organic…, `form-refinement.md` §3), `detail: 'none'|'low'|'high'`(이 물체만 형태 다듬기 수준), `scatter` 는 `F.scatter` 가 넣는다, `asset` = CC0 에셋 교체(실험적).
@@ -84,4 +85,4 @@ kit 헬퍼: `orbit({center, radius, radiusTo, height, heightTo, from, to, t0, t1
 프로젝트의 `sound.json` → `scripts/sound.js` → `out/sound/mix.wav`. 플레이어는 이 파일을 화면 시간 t 에 맞춰 재생한다(🔊 단추·M 키). 형식: `references/sound-guide.md` §3.
 
 ## 7. 성능 목표(실시간 미리보기)
-삼각형 30만 이하, 드로우콜 300 이하, 그림자 맵 2048, 조명 그림자 1~2개. `check.js` 가 수치를 보여 준다. 무거우면 InstancedMesh·LOD·텍스처 크기부터 줄인다.
+삼각형 30만·드로우콜 300은 권장값이며, 에셋을 쓰는 사실풍 장면은 100만·600까지 허용한다(`assets.md`). 그림자 맵 2048, 조명 그림자 1~2개. `check.js` 가 수치를 보여 준다. 무거우면 InstancedMesh·LOD·텍스처 크기부터 줄인다.

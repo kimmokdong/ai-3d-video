@@ -3,7 +3,7 @@
 // 기존 프로젝트의 runtime/vendor 만 최신으로:  node scripts/new-project.js <폴더> --update-runtime
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, parseArgs, main } = require('./lib');
+const { ROOT, copyDir, parseArgs, main } = require('./lib');
 
 main(async () => {
   const o = parseArgs(process.argv.slice(2), { values: ['title', 'duration'], flags: ['update-runtime', 'force'] });
@@ -13,9 +13,9 @@ main(async () => {
   const exists = fs.existsSync(path.join(dest, 'index.html'));
   const copyRuntime = () => {
     fs.rmSync(path.join(dest, 'runtime'), { recursive: true, force: true });
-    fs.cpSync(path.join(ROOT, 'runtime'), path.join(dest, 'runtime'), { recursive: true });
+    copyDir(path.join(ROOT, 'runtime'), path.join(dest, 'runtime'));
     if (!fs.existsSync(path.join(dest, 'vendor', 'three')) || o['update-runtime']) {
-      fs.cpSync(path.join(ROOT, 'vendor', 'three'), path.join(dest, 'vendor', 'three'), { recursive: true, force: true });
+      copyDir(path.join(ROOT, 'vendor', 'three'), path.join(dest, 'vendor', 'three'));
     }
   };
   if (o['update-runtime']) {

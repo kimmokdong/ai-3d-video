@@ -1,0 +1,44 @@
+{
+  "id": "viaduct_pier",
+  "name": "고가 교각",
+  "kind": "structure",
+  "tags": [
+    "railway",
+    "outdoor"
+  ],
+  "styles": [
+    "semi"
+  ],
+  "grade": 2,
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "바닥 중심",
+  "animation": "none",
+  "source": {
+    "type": "blender-script",
+    "script": "_src/make_viaduct.py",
+    "args": "--seed 1",
+    "blender": "5.2.2 LTS"
+  },
+  "textures": [
+    {
+      "name": "Concrete049",
+      "from": "ambientCG",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/a/Concrete049"
+    }
+  ],
+  "license": "CC0 1.0 (스크립트 생성물, 텍스처 CC0)",
+  "version": 1,
+  "limits": "교각 단품이며 구조 안전 계산용 모델이 아니다. +Z는 상판 진행 방향이다.",
+  "size": {
+    "x": 2.5999999046325684,
+    "y": 4.110000133514404,
+    "z": 1.600000023841858
+  },
+  "triangles": 908,
+  "materials": 1,
+  "fileBytes": 1000900,
+  "alpha": "none",
+  "sha256": "3b7771af5f7c4e3b33f4a1abdc19ed967badcc5546bf2b6fbf9804c737c5686f"
+}
