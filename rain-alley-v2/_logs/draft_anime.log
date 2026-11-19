@@ -1,0 +1,35 @@
+[정보] Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+[진행] Three.js 장면 내보내기(GLB + 채널 + 레이어)
+[브라우저] chrome / d3d11 / ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[레이어] fx-add 360프레임
+[레이어] overlay 360프레임
+[완료] C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\anime\export
+  scene.glb 10371KB · 노드 247 · 재질 171 · 조명 25 · 360프레임@30
+  합성 레이어: fx-add, overlay · 기준 프레임 0, 45, 90, 143, 195, 240, 285, 323, 359
+
+[진행] upgrade_draft — EEVEE 빠른 확인
+[정보] 일본 애니메이션풍: 노출 자동 보정 생략(애니 마감이 하늘·해·색을 새로 정한다)
+  [진행] GLB 가져옴: 오브젝트 247개
+  [진행] 애니메이션 채널 적용: 노드 247개 중 움직이는 것 2개, 누락 0개
+  [진행] 형태 다듬기: 장소 urban · 디테일 high
+  [진행] 형태 다듬기: 재질 asphalt ×2
+  [진행] 형태 다듬기: 재질 ceramic ×6
+  [진행] 형태 다듬기: 재질 concrete+아래쪽 때 ×20
+  [진행] 형태 다듬기: 재질 fabric ×2
+  [진행] 형태 다듬기: 재질 glass ×9
+  [진행] 형태 다듬기: 재질 metal+아래쪽 때 ×38
+  [진행] 형태 다듬기: 재질 metal-panel(판 이음)+아래쪽 때 ×2
+  [진행] 형태 다듬기: 재질 paint+아래쪽 때 ×10
+  [진행] 형태 다듬기: 재질 plaster+아래쪽 때 ×6
+  [진행] 형태 다듬기: 재질 plastic ×27
+  [진행] 형태 다듬기: 재질 wood+아래쪽 때 ×8
+  [진행] 사실감 보강: weathered, wet
+  [진행] 애니 마감: trees_swapped 0, leaf_mats 3, water 0
+  [진행] 저장: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\anime\blender\scene_upgrade_draft.blend
+  [진행] 렌더 1/9 (프레임 0) · 경과 29.9s · 프레임당 29.87s
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 9/9 (프레임 359) · 경과 61.2s · 프레임당 6.80s
+  [완료] 요약: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\anime\blender\upgrade_draft\summary.json
+[결과] upgrade_draft: 69초 (프레임당 6.803s, GPU) · (영상 없음) · C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\anime\blender\scene_upgrade_draft.blend
+[다음] 비교 보고서: node "C:\Users\hyunseung\Desktop\3d video\ai-3d-motion-director\scripts\compare.js" "C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\anime"

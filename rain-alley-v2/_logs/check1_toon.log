@@ -1,0 +1,10 @@
+[브라우저] chrome / d3d11 / ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[정보] 길이 12초 · 30fps · 1920×1080 · 장면 4개
+[정보] 결정성 통과 (t=6.36s 재렌더 차 0.00000)
+[정보] 스타일 사각지대: 화면 밝기의 최대 0% (@0s, 그려 넣은 질감 0% 별도)
+[정보] 스타일 사각지대 그림: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\out\check\style_blind.png (자홍 = 형태 처리가 안 닿는 빛나는/빛 안 받는 요소, 노랑 = 그려 넣은 질감)
+[정보] 형태별로 따로 만들었다고 표시된 재질(styleAware) 52개: near_shop_ceiling_light, near_shop_sign, near_sign_0, near_sign_1, near_sign_2, kitchen_ceiling_light, lamp_bulb_glow, sign_alley_bar_alley_bar_sign, bld_1_sign_0, bld_2_shop_ceiling_light, bld_2_shop_fridge_light, bld_2_shop_sign … — 실제로 형태마다 다르게 그렸는지 확인
+[정보] 오브젝트 134개 · 트랙 16개 · 삼각형 262,868 · 드로우콜 511
+[경고] 글자 "밤새 비래요!" 가 화면 가장자리(3%) 밖 @ 8s
+[완료] Contact Sheet: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\out\check\sheet.png
+[결과] 자동 검사 통과(경고 1건). Contact Sheet 를 눈으로 확인하세요.

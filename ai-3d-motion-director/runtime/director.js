@@ -14,8 +14,9 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EASE } from './kit/ease.js';
+import { createAnimeState, convertSceneToAnime, updateAnime } from './kit/anime.js';
 
-export const VERSION = '1.1.0'; // 1.1: meta.style(semi|toon|miniature|iso), 직교 카메라, 피사계 심도(meta.dof)
+export const VERSION = '1.3.0'; // 1.1: meta.style(semi|toon|miniature|iso), 직교 카메라, 피사계 심도(meta.dof) · 1.2: anime(일본 애니메이션 배경풍) · 1.3: anime 내보내기 = 원래 재질(Blender 실사 업그레이드 + 애니 마감)
 const ID_RE = /^[a-z][a-z0-9_]{0,47}$/;
 const MATERIAL_PROPS = ['color', 'emissive', 'emissiveIntensity', 'opacity', 'roughness', 'metalness', 'transmission'];
 const LAYERS = ['beauty', 'base', 'fx-add', 'fx-alpha', 'overlay'];
@@ -85,7 +86,8 @@ export async function boot(def, options = {}) {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // 애니메이션 배경풍은 색면이 탁해지지 않게 중립 톤매핑(ACES 는 채도·색상을 바꾼다)
+  renderer.toneMapping = meta.style === 'anime' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = meta.exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -110,16 +112,37 @@ export async function boot(def, options = {}) {
   // 피사계 심도(meta.dof = { fstop, maxblur }) — 원근 카메라 beauty 레이어에만. 흐림량은 Blender 카메라 조리개(f-stop)와 같은 렌즈 식으로 계산한다.
   // (base/fx/overlay 레이어와 비교 기준 프레임은 흐림 없이 그린다)
   let dof = null;
-  if (meta.dof && !ortho) {
-    const [{ EffectComposer }, { RenderPass }, { BokehPass }, { OutputPass }] = await Promise.all([
+  // 합성 단계: 피사계 심도(meta.dof) · 애니메이션풍 마감(빛 번짐·확산·채도·색 나눔·비네트). beauty 레이어에만.
+  const anime = meta.style === 'anime';
+  if ((meta.dof && !ortho) || anime) {
+    const [{ EffectComposer }, { RenderPass }, { BokehPass }, { OutputPass }, { UnrealBloomPass }, { ShaderPass }] = await Promise.all([
       import('three/addons/postprocessing/EffectComposer.js'), import('three/addons/postprocessing/RenderPass.js'),
-      import('three/addons/postprocessing/BokehPass.js'), import('three/addons/postprocessing/OutputPass.js')]);
+      import('three/addons/postprocessing/BokehPass.js'), import('three/addons/postprocessing/OutputPass.js'),
+      import('three/addons/postprocessing/UnrealBloomPass.js'), import('three/addons/postprocessing/ShaderPass.js')]);
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0, maxblur: meta.dof.maxblur });
-    composer.addPass(bokeh);
+    let bokeh = null;
+    if (meta.dof && !ortho) { bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0, maxblur: meta.dof.maxblur }); composer.addPass(bokeh); }
+    if (anime) {
+      const A = meta.anime;
+      const size = new THREE.Vector2(meta.width, meta.height);
+      if (A.diffusion > 0) composer.addPass(new UnrealBloomPass(size, A.diffusion, 0.9, 0.55)); // 화면 전체의 옅은 확산(밝은 곳이 부드럽게 번짐)
+      if (A.bloom > 0) composer.addPass(new UnrealBloomPass(size, A.bloom, 0.45, 0.92));       // 해·창문·등불의 빛 번짐
+      composer.addPass(new ShaderPass({
+        uniforms: { tDiffuse: { value: null }, sat: { value: A.saturation }, vig: { value: A.vignette }, aspect: { value: meta.width / meta.height },
+          warm: { value: new THREE.Color(A.gradeWarm) }, cool: { value: new THREE.Color(A.gradeCool) } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `uniform sampler2D tDiffuse; uniform float sat, vig, aspect; uniform vec3 warm, cool; varying vec2 vUv;
+          void main(){ vec4 c = texture2D(tDiffuse, vUv); float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+            c.rgb = max(vec3(0.0), mix(vec3(l), c.rgb, sat));
+            c.rgb *= mix(cool, warm, smoothstep(0.05, 0.7, l));
+            vec2 d = (vUv - 0.5) * vec2(aspect, 1.0); c.rgb *= 1.0 - smoothstep(0.55, 1.3, length(d)) * vig;
+            gl_FragColor = c; }`,
+      }));
+    }
     composer.addPass(new OutputPass());
     dof = { composer, bokeh };
+    renderer.info.autoReset = false;
   }
 
   // 레지스트리: id → 항목
@@ -215,8 +238,10 @@ export async function boot(def, options = {}) {
     },
   };
 
+  if (anime) ctx.anime = createAnimeState(meta);
   await def.build(ctx);
   if (meta.style === 'toon') applyToon();
+  if (anime) applyAnime();
   if (def.timeline) def.timeline(tl, ctx);
   if (def.update) procedural.push(def.update);
 
@@ -284,7 +309,7 @@ export async function boot(def, options = {}) {
     scene.updateMatrixWorld(true);
     applyLayer();
     if (draw) {
-      if (dof && layer === 'beauty') renderDOF();
+      if (dof && layer === 'beauty') renderComposed();
       else renderer.render(scene, camera);
       drawOverlays();
     }
@@ -297,7 +322,12 @@ export async function boot(def, options = {}) {
   }
 
   // -------------------------------------------------------------- 피사계 심도
-  function renderDOF() {
+  function renderComposed() {
+    if (dof.bokeh) setBokeh();
+    renderer.info.reset(); // 합성 단계마다 자동 초기화되면 마지막 화면 사각형만 세게 된다 → 한 프레임 전체를 센다
+    dof.composer.render();
+  }
+  function setBokeh() {
     // 렌즈: 세로 센서 24mm 기준 초점거리 f(m), 초점 거리 s(m), 조리개 N.
     // 착란원(센서 위) c = f²·|d−s| / (N·(s−f)·d). BokehShader 의 x 방향 최대 오프셋 = 0.4·aperture·|d−s| (화면 폭 비율)
     // → c/2 ÷ 센서 폭 과 같게: aperture = f² / (N·(s−f)·s) / (0.8·센서 폭)
@@ -308,7 +338,6 @@ export async function boot(def, options = {}) {
     u.focus.value = s;
     u.aperture.value = (f * f) / (meta.dof.fstop * (s - f) * s) / (0.8 * sensorW);
     u.maxblur.value = meta.dof.maxblur;
-    dof.composer.render();
   }
 
   // -------------------------------------------------------------- 애니메이션풍(toon)
@@ -320,21 +349,27 @@ export async function boot(def, options = {}) {
     const toToon = (m) => {
       if (!m || !m.isMeshStandardMaterial || m.userData.noToon || (m.transmission || 0) > 0.05) return m;
       if (conv.has(m)) return conv.get(m);
-      const t = new THREE.MeshToonMaterial({ color: m.color.clone(), emissive: m.emissive.clone(), emissiveIntensity: m.emissiveIntensity, map: m.map,
+      const t = new THREE.MeshToonMaterial({ color: m.color.clone(), emissive: m.emissive.clone(), emissiveIntensity: m.emissiveIntensity, map: m.map, emissiveMap: m.emissiveMap, vertexColors: m.vertexColors, alphaMap: m.alphaMap, alphaTest: m.alphaTest,
         transparent: m.transparent, opacity: m.opacity, side: m.side, gradientMap: ramp, name: m.name, depthWrite: m.depthWrite });
       t.userData = { ...m.userData };
       conv.set(m, t);
       return t;
     };
-    const ink = new THREE.MeshBasicMaterial({ color: meta.toon.outlineColor, side: THREE.BackSide, name: 'toon_outline' });
+    addOutlines((e) => e.upgrade?.outline !== false && e.upgrade?.role !== 'ground', meta.toon.outline, meta.toon.outlineColor,
+      (o) => { o.material = Array.isArray(o.material) ? o.material.map(toToon) : toToon(o.material); });
+  }
+
+  // 외곽선 = 바깥으로 부풀린 뒤집힌 껍질. pick(entry) 로 고른 등록 물체에만. prep(mesh) 는 껍질을 만들기 전에 할 일(재질 변환 등)
+  function addOutlines(pick, width, color, prep = () => {}) {
+    const ink = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide, name: 'toon_outline' });
     const hull = new Map();
     for (const e of registry.values()) {
-      if (e.kind !== 'object' || !e.object || e.upgrade?.outline === false || e.upgrade?.role === 'ground') continue;
+      if (e.kind !== 'object' || !e.object || !pick(e)) continue;
       e.object.updateMatrixWorld(true);
       e.object.traverse((o) => {
         if (!o.isMesh || o.userData.outline === false || o.userData.export === false || o.userData.hasOutline) return;
         o.userData.hasOutline = true;
-        o.material = Array.isArray(o.material) ? o.material.map(toToon) : toToon(o.material);
+        prep(o);
         const mats = Array.isArray(o.material) ? o.material : [o.material];
         if (mats.some((m) => m.transparent && m.opacity < 0.99)) return;
         let g = hull.get(o.geometry);
@@ -347,7 +382,7 @@ export async function boot(def, options = {}) {
           hull.set(o.geometry, g);
         }
         const sc = o.getWorldScale(new THREE.Vector3());
-        const w = meta.toon.outline / Math.max(1e-4, (Math.abs(sc.x) + Math.abs(sc.y) + Math.abs(sc.z)) / 3);
+        const w = width / Math.max(1e-4, (Math.abs(sc.x) + Math.abs(sc.y) + Math.abs(sc.z)) / 3);
         const pos = g.getAttribute('position'), nor = g.getAttribute('normal');
         const shell = new THREE.BufferGeometry();
         const arr = new Float32Array(pos.count * 3);
@@ -361,6 +396,20 @@ export async function boot(def, options = {}) {
         o.add(m);
       });
     }
+  }
+
+  // -------------------------------------------------------------- 애니메이션 배경풍(anime)
+  // 재질 → 2단 칠(kit/anime.js animeMaterial). 선은 meta.anime.outline > 0 일 때 upgrade.outline:true 인 물체에만(배경화는 대부분 선이 없다).
+  function applyAnime() {
+    const st = ctx.anime;
+    if (!st.key) { // animeSky 를 안 쓴 장면: 가장 밝은 주광을 그림자 판정 기준으로
+      let best = null;
+      scene.traverse((o) => { if (o.isDirectionalLight && (!best || o.intensity > best.intensity)) best = o; });
+      st.key = best;
+    }
+    convertSceneToAnime(st, scene);
+    if (meta.anime.outline > 0) addOutlines((e) => e.upgrade?.outline === true, meta.anime.outline, meta.anime.outlineColor);
+    procedural.unshift((t) => updateAnime(st, t));
   }
 
   // -------------------------------------------------------------- 레이어
@@ -496,10 +545,16 @@ export async function boot(def, options = {}) {
     // 미리보기용 표면 노멀맵(kit/form.js surface)은 내보내지 않는다 — Blender 가 같은 레시피로 완전한 디테일을 만든다
     const strip = [];
     scene.traverse((o) => { if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.normalMap?.userData?.previewDetail) { strip.push([m, m.normalMap]); m.normalMap = null; } });
+    // anime: 2단 칠(MeshToonMaterial)은 Blender 로 옮기지 않는다 — 원래(사실풍) 재질을 내보내고 Blender 가 실사 업그레이드 + 애니 마감(ai3d_shinkai)을 한다
+    const unconv = animeOriginals();
+    const swappedBack = [];
+    if (unconv.size) scene.traverse((o) => { if (!o.isMesh || !o.material) return; const arr = Array.isArray(o.material); const ms = arr ? o.material : [o.material];
+      if (ms.some((m) => unconv.has(m))) { swappedBack.push([o, o.material]); const back = ms.map((m) => unconv.get(m) || m); o.material = arr ? back : back[0]; } });
     const exporter = new GLTFExporter();
     const glb = await exporter.parseAsync(scene, { binary: true, onlyVisible: true, embedImages: true, maxTextureSize: 4096, includeCustomExtensions: false });
     for (const [o, v] of saved) o.visible = v;
     for (const [m, t] of strip) m.normalMap = t;
+    for (const [o, m] of swappedBack) o.material = m;
     renderAt(t0);
     return new Uint8Array(glb);
   }
@@ -516,12 +571,19 @@ export async function boot(def, options = {}) {
     return nodes;
   }
 
+  function animeOriginals() { // 변환된 애니 재질 → 원래 재질
+    const r = new Map();
+    if (ctx.anime?.materials) for (const [orig, conv] of ctx.anime.materials) r.set(conv, orig);
+    return r;
+  }
+
   function allMaterials() {
+    const unconv = animeOriginals();
     const set = new Map();
     for (const n of exportNodes()) {
       const o = n.object;
       if (!o.material) continue;
-      for (const m of Array.isArray(o.material) ? o.material : [o.material]) set.set(m.name, m);
+      for (const m0 of Array.isArray(o.material) ? o.material : [o.material]) { const m = unconv.get(m0) || m0; set.set(m.name, m); }
     }
     return set;
   }
@@ -541,7 +603,7 @@ export async function boot(def, options = {}) {
     const frames = Math.round(meta.duration * fps);
     const nodes = exportNodes();
     const materials = allMaterials();
-    const out = { fps, frames, duration: meta.duration, nodes: {}, materials: {}, camera: { type: ortho ? 'ortho' : 'perspective', matrixWorld: [], fov: [], near: camera.near, far: camera.far, focus: [], orthoHeight: [], fstop: dof ? meta.dof.fstop : null }, lights: {}, projections: {} };
+    const out = { fps, frames, duration: meta.duration, nodes: {}, materials: {}, camera: { type: ortho ? 'ortho' : 'perspective', matrixWorld: [], fov: [], near: camera.near, far: camera.far, focus: [], orthoHeight: [], fstop: dof?.bokeh ? meta.dof.fstop : null }, lights: {}, projections: {} };
     for (const n of nodes) out.nodes[n.name] = { parent: n.parent, loc: [], quat: [], scale: [], vis: [] };
     for (const [name] of materials) out.materials[name] = {};
     const lights = [...registry.values()].filter((e) => e.kind === 'light');
@@ -667,7 +729,7 @@ export async function boot(def, options = {}) {
       o.traverse((m) => { if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mats.add(x.name)); });
       objects.push({ id: e.id, kind: e.kind, type: o.type, parent: o.parent && o.parent !== scene ? o.parent.name : null, important: e.important, label: e.label,
         upgrade: e.upgrade, materials: [...mats], fx: e.kind === 'fx' ? { mode: e.opts.mode, blend: e.opts.blend, recipe: e.opts.recipe || null, params: e.opts.params || null } : null,
-        customShader: hasCustomShader(o) });
+        customShader: o.userData.export !== false && hasCustomShader(o) });
     }
     const materials = {};
     for (const [name, m] of allMaterials()) {
@@ -678,11 +740,11 @@ export async function boot(def, options = {}) {
     const fx = objects.filter((o) => o.kind === 'fx');
     const toonOutline = {};
     if (meta.style === 'toon') scene.traverse((o) => { if (o.isMesh && o.userData.outlineLocal) toonOutline[o.name] = o.userData.outlineLocal; });
-    for (const o of objects) if (o.customShader) warnings.push(`${o.id}: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.`);
+    if (!anime) for (const o of objects) if (o.customShader) warnings.push(`${o.id}: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.`);
     return {
       format: 'ai3d-director/1', runtime: VERSION, title: meta.title, duration: meta.duration, fps: meta.fps,
       frames: Math.round(meta.duration * meta.fps), width: meta.width, height: meta.height, coordinate: 'three-y-up', unit: 'meter',
-      look: { ...meta.look, style: meta.style }, style: meta.style, camera: { type: ortho ? 'ortho' : 'perspective', orthoHeight: ortho ? meta.orthoHeight : null }, dof: dof ? { ...meta.dof } : null, toon: meta.style === 'toon' ? { ...meta.toon } : null, toonOutline, form: { ...meta.form }, background: sceneBackground && sceneBackground.isColor ? '#' + sceneBackground.getHexString() : meta.background, exposure: meta.exposure, toneMapping: 'ACESFilmic',
+      look: { ...meta.look, style: meta.style }, style: meta.style, camera: { type: ortho ? 'ortho' : 'perspective', orthoHeight: ortho ? meta.orthoHeight : null }, dof: dof?.bokeh ? { ...meta.dof } : null, toon: meta.style === 'toon' ? { ...meta.toon } : null, toonOutline, anime: anime ? { time: meta.anime.time, brush: meta.anime.brush ?? 0.7, grass: meta.anime.blenderGrass !== false, mist: meta.anime.mist || null, glow: meta.anime.glow ?? null } : null, form: { ...meta.form }, background: sceneBackground && sceneBackground.isColor ? '#' + sceneBackground.getHexString() : meta.background, exposure: meta.exposure, toneMapping: 'ACESFilmic',
       fog: scene.fog ? { type: scene.fog.isFogExp2 ? 'exp2' : 'linear', color: '#' + scene.fog.color.getHexString(), near: scene.fog.near, far: scene.fog.far, density: scene.fog.density } : null,
       scenes, objects, materials, lights, overlays, fx: fx.map((o) => o.id),
       layers: { fxAdd: fxEntries().some((e) => e.opts.mode === 'composite' && (e.opts.blend || 'add') === 'add'), fxAlpha: fxEntries().some((e) => e.opts.mode === 'composite' && e.opts.blend === 'normal'), overlay: overlays.length > 0 },
@@ -693,6 +755,73 @@ export async function boot(def, options = {}) {
     let found = false;
     o.traverse((m) => { if (!m.material) return; for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x.isShaderMaterial || (x.onBeforeCompile && x.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile)) found = true; });
     return found;
+  }
+
+  // -------------------------------------------------------------- 스타일 사각지대 검사(references/verification.md §스타일 사각지대)
+  // 형태 처리(카툰 계단 음영·외곽선 / 실사 풍화·반사 / 애니 색 마감)는 '빛을 받는 표면의 모양·재질 값'에만 작용한다.
+  // 스스로 빛나는 그림(간판·실내 그림), 빛을 안 받는 재질(하늘 돔·선·점), 그려 넣은 질감은 세 형태가 같은 이미지를 그대로 쓴다 →
+  // 화면에서 그런 요소가 밝고 넓으면 형태를 바꿔도 인상이 같다(2026-11-19 rain-neon: 가게 안 그림·간판). 설계자가 형태별로 따로 만든 것은
+  // material.userData.styleAware = true 로 표시한다.
+  function styleBlindReason(m) {
+    if (!m || m.userData?.styleAware) return null;
+    if (m.isShaderMaterial && !m.userData?.animeConverted) return 'unlit-shader';
+    if (m.isMeshBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial || m.isLineBasicMaterial) return 'unlit';
+    if (m.emissiveMap) return 'self-lit-picture';
+    if (m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) / 3 * (m.emissiveIntensity ?? 1) > 0.35) return 'self-lit';
+    if (m.map && (m.map.isCanvasTexture || m.map.image)) return 'picture';
+    return null;
+  }
+  function styleAudit(t, w = 480, { image = false } = {}) {
+    const h = Math.round(w * meta.height / meta.width);
+    renderAt(t, { draw: false });
+    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType });
+    const hidden = [];
+    scene.traverse((o) => { if (o.visible && (o.userData.export === false || o.userData.outline === false && o.isMesh && o.material?.side === THREE.BackSide)) { hidden.push(o); o.visible = false; } });
+    for (const e of registry.values()) if (e.kind === 'fx' && e.object.visible) { hidden.push(e.object); e.object.visible = false; }
+    const read = () => { const px = new Uint8Array(w * h * 4); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.readRenderTargetPixels(rt, 0, 0, w, h, px); renderer.setRenderTarget(null); return px; };
+    const tm = renderer.toneMapping; const lum0 = read();
+    const ids = new Map(), swapped = [], list = [{ name: null }];
+    // Blender 가 통째로 바꾸는 물체는 사각지대가 아니다: anime 의 하늘(role sky·grass-blades → Blender 하늘·실제 풀, ai3d_shinkai)
+    const replaced = new Set();
+    if (meta.style === 'anime') for (const e of registry.values()) if (['sky', 'grass-blades'].includes(e.upgrade?.role) && e.object?.isObject3D) e.object.traverse((x) => replaced.add(x));
+    scene.traverse((o) => {
+      if (!o.material || !o.visible) return;
+      const one = (m) => { const r = replaced.has(o) ? null : styleBlindReason(m); if (!r) return new THREE.MeshBasicMaterial({ color: 0x000000, side: m.side }); if (!ids.has(m)) { ids.set(m, list.length); list.push({ name: m.name || m.type, reason: r }); } const k = ids.get(m); return new THREE.MeshBasicMaterial({ color: new THREE.Color(((k >> 16) & 255) / 255, ((k >> 8) & 255) / 255, (k & 255) / 255), side: m.side, toneMapped: false }); };
+      swapped.push([o, o.material]); o.material = Array.isArray(o.material) ? o.material.map(one) : one(o.material);
+    });
+    const bg = scene.background, fog = scene.fog; scene.background = new THREE.Color(0); scene.fog = null;
+    renderer.toneMapping = THREE.NoToneMapping; const outCS = renderer.outputColorSpace; renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    const idpx = read();
+    renderer.toneMapping = tm; renderer.outputColorSpace = outCS; scene.background = bg; scene.fog = fog;
+    for (const [o, m] of swapped) { if (Array.isArray(o.material)) o.material.forEach((x) => x.dispose()); else o.material.dispose(); o.material = m; }
+    for (const o of hidden) o.visible = true;
+    rt.dispose();
+    let totalL = 0; const acc = list.map(() => ({ px: 0, lum: 0 }));
+    for (let i = 0; i < w * h; i++) {
+      const L = (0.2126 * lum0[i * 4] + 0.7152 * lum0[i * 4 + 1] + 0.0722 * lum0[i * 4 + 2]) / 255; totalL += L;
+      const k = (idpx[i * 4] << 16) | (idpx[i * 4 + 1] << 8) | idpx[i * 4 + 2];
+      if (k > 0 && k < acc.length) { acc[k].px++; acc[k].lum += L; }
+    }
+    renderAt(t);
+    let img = null;
+    if (image) {   // 사각지대 표시 그림: 보통 화면을 어둡게 + 사각지대(자홍) · 그려 넣은 질감(노랑)
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const g2 = cv.getContext('2d'); const id = g2.createImageData(w, h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = (h - 1 - y) * w + x, o = (y * w + x) * 4, k = (idpx[i * 4] << 16) | (idpx[i * 4 + 1] << 8) | idpx[i * 4 + 2];
+        const R = lum0[i * 4], G = lum0[i * 4 + 1], B = lum0[i * 4 + 2], L = 0.3 * R + 0.59 * G + 0.11 * B;
+        const it = k > 0 && k < list.length ? list[k] : null;
+        if (!it) { id.data[o] = R * 0.35; id.data[o + 1] = G * 0.35; id.data[o + 2] = B * 0.35; }
+        else if (it.reason === 'picture') { id.data[o] = 90 + L * 0.6; id.data[o + 1] = 80 + L * 0.55; id.data[o + 2] = 10; }
+        else { id.data[o] = 140 + L * 0.45; id.data[o + 1] = 10 + L * 0.2; id.data[o + 2] = 120 + L * 0.5; }
+        id.data[o + 3] = 255;
+      }
+      g2.putImageData(id, 0, 0); img = cv.toDataURL('image/png');
+    }
+    const aware = [];
+    scene.traverse((o) => { if (!o.material || !o.visible) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m.userData?.styleAware && !aware.includes(m.name || m.type)) aware.push(m.name || m.type); });
+    const N = w * h, items = list.slice(1).map((x, i) => ({ ...x, area: acc[i + 1].px / N, light: totalL > 0 ? acc[i + 1].lum / totalL : 0 })).filter((x) => x.area > 0.0005).sort((a, b) => b.light - a.light);
+    const sum = (f) => items.filter(f).reduce((s, x) => s + x.light, 0);
+    return { t, style: meta.style, blindLight: sum((x) => x.reason !== 'picture'), pictureLight: sum((x) => x.reason === 'picture'), blindArea: items.filter((x) => x.reason !== 'picture').reduce((s, x) => s + x.area, 0), items: items.slice(0, 12), styleAware: aware, image: img };
   }
 
   // -------------------------------------------------------------- 재생 상태·API
@@ -708,7 +837,8 @@ export async function boot(def, options = {}) {
     playScene(id) { const s = scenes.find((x) => x.id === id); if (!s) return; state.range = s; renderAt(s.start); state.playing = true; last = performance.now(); emit(); },
     setSpeed(x) { state.speed = x; emit(); }, setLoop(b) { state.loop = b; emit(); },
     setLayer(name) { if (!LAYERS.includes(name)) throw new Error('알 수 없는 레이어 ' + name); layer = name; renderAt(state.time); },
-    exportGLB, bake, manifest,
+    exportGLB, bake, manifest, styleAudit,
+    get scene() { return scene; },   // 읽기 전용 검사용(scripts/style-diff.js)
     exportEnvironment(width) { const e = exportEnvironment(width); renderAt(state.time); return e; },
     project: (id) => projectBox(getObject(id), new THREE.Box3()),
     ids: () => [...registry.keys()],
@@ -764,14 +894,18 @@ function normalizeMeta(m) {
     title: m.title || 'untitled', duration: m.duration || 5, fps: m.fps || 30, aspect, width: m.width || w, height: m.height || h,
     background: m.background || '#101318', exposure: m.exposure ?? 1, fov: m.fov || 35, seed: m.seed ?? 7,
     look: { environment: 'studio-dark', quality: 'semi', ...(m.look || {}) },
-    // 스타일(references/styles.md): semi 세미리얼(기본) · toon 애니메이션풍 · miniature 미니어처 모형 · iso 아이소메트릭
-    style: ['semi', 'toon', 'miniature', 'iso'].includes(m.style) ? m.style : (m.style ? (() => { throw new Error(`알 수 없는 style: ${m.style}`); })() : 'semi'),
+    // 스타일(references/styles.md): semi 세미리얼(기본) · anime 일본 애니메이션풍 · toon 3D 카툰 · miniature 미니어처 모형 · iso 아이소메트릭
+    style: ['semi', 'toon', 'miniature', 'iso', 'anime'].includes(m.style) ? m.style : (m.style ? (() => { throw new Error(`알 수 없는 style: ${m.style}`); })() : 'semi'),
     camera: m.camera === 'ortho' || m.style === 'iso' && m.camera !== 'perspective' ? 'ortho' : 'perspective',
     orthoHeight: m.orthoHeight || 10,
     dof: m.dof ? { fstop: 2.8, maxblur: 0.02, ...m.dof } : null,
     toon: { outline: 0.025, outlineColor: '#1f1a24', ...(m.toon || {}) },
+    // 애니메이션 배경풍(kit/anime.js): time 팔레트(day|sunset|night), threshold·soft = 밝은/그림자 면 경계, paint = 붓 얼룩,
+    // outline = 선 굵기(m, 0 이면 없음 — upgrade.outline:true 인 가까운 물체에만), 마감 bloom·diffusion·saturation·vignette·gradeWarm/Cool
+    anime: { time: 'day', threshold: 0.32, soft: 0.03, paint: 0.07, outline: 0, outlineColor: '#2c3352', bloom: 0.35, diffusion: 0.12, saturation: 1.08, vignette: 0.22,
+      gradeWarm: '#fff6ea', gradeCool: '#e8eeff', ...(m.anime || {}) },
     // 형태 다듬기(references/form-refinement.md): Blender 업그레이드의 표면·미세 디테일 수준. 기본은 스타일별(semi high · miniature low · toon/iso none)
-    form: { detail: m.form?.detail || ({ semi: 'high', miniature: 'low', toon: 'none', iso: 'none' }[m.style || 'semi'] || 'high'), ...(m.form || {}) },
+    form: { detail: m.form?.detail || ({ semi: 'high', miniature: 'low', toon: 'none', iso: 'none', anime: 'high' }[m.style || 'semi'] || 'high'), ...(m.form || {}) },
   };
 }
 function normalizeScenes(list, duration) {

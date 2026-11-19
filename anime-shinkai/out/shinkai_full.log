@@ -1,0 +1,738 @@
+00:02.218  blend            | Read blend: "C:\Users\hyunseung\Desktop\3d video\anime-shinkai\blender\scene_upgrade_draft.blend"
+C:\Users\hyunseung\Desktop\3d video\anime-shinkai\shinkai_look.py:46: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+C:\Users\hyunseung\Desktop\3d video\anime-shinkai\shinkai_look.py:221: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  wm = bpy.data.materials.new('river_water'); wm.use_nodes = True; nt = wm.node_tree; nt.nodes.clear()
+C:\Users\hyunseung\Desktop\3d video\anime-shinkai\shinkai_look.py:236: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = sc.world; w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+C:\Users\hyunseung\Desktop\3d video\anime-shinkai\shinkai_look.py:271: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  gm = bpy.data.materials.new('grass_blades'); gm.use_nodes = True; nt = gm.node_tree; nt.nodes.clear()
+<string>:4: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:197: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+[검사] 인스턴스 뿌리 이동(cm 평균/최대): [('cloud_main', 0.0, 0.0), ('cloud_left', 0.0, 0.0), ('cloud_small_1', 0.0, 0.0), ('cloud_small_2', 0.0, 0.0), ('cloud_low', 0.0, 0.0), ('grass_field_dense', 0.0, 0.0), ('tall_plants', 0.0, 0.0), ('wild_flowers', 0.0, 0.0), ('embank_grass', 0.0, 0.0), ('treeline', 0.0, 0.0)] 문제: []
+[검사] 단색 재질(화면 비율): {'paper': 0.047}
+[검사] 먼 배경 시차(px, 6 넘으면 너무 가까움): [('range_near', 7.4, False), ('range_far', 5.2, False)] 확대 [16.64, 16.28]
+00:17.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0000.png'
+[렌더] 프레임 0 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0000.png (9.84s)
+00:23.797  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0001.png'
+[렌더] 프레임 1 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0001.png (6.06s)
+00:29.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0002.png'
+[렌더] 프레임 2 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0002.png (5.9s)
+00:35.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0003.png'
+[렌더] 프레임 3 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0003.png (5.77s)
+00:41.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0004.png'
+[렌더] 프레임 4 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0004.png (5.67s)
+00:46.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0005.png'
+[렌더] 프레임 5 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0005.png (5.72s)
+00:52.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0006.png'
+[렌더] 프레임 6 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0006.png (5.78s)
+00:58.359  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0007.png'
+[렌더] 프레임 7 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0007.png (5.64s)
+01:03.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0008.png'
+[렌더] 프레임 8 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0008.png (5.5s)
+01:09.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0009.png'
+[렌더] 프레임 9 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0009.png (5.43s)
+01:14.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0010.png'
+[렌더] 프레임 10 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0010.png (5.56s)
+01:20.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0011.png'
+[렌더] 프레임 11 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0011.png (5.53s)
+01:26.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0012.png'
+[렌더] 프레임 12 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0012.png (5.93s)
+01:32.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0013.png'
+[렌더] 프레임 13 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0013.png (5.69s)
+01:37.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0014.png'
+[렌더] 프레임 14 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0014.png (5.69s)
+01:43.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0015.png'
+[렌더] 프레임 15 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0015.png (5.68s)
+01:49.062  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0016.png'
+[렌더] 프레임 16 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0016.png (5.59s)
+01:54.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0017.png'
+[렌더] 프레임 17 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0017.png (5.52s)
+02:00.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0018.png'
+[렌더] 프레임 18 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0018.png (5.47s)
+02:05.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0019.png'
+[렌더] 프레임 19 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0019.png (5.37s)
+02:10.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0020.png'
+[렌더] 프레임 20 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0020.png (5.38s)
+02:16.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0021.png'
+[렌더] 프레임 21 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0021.png (5.48s)
+02:21.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0022.png'
+[렌더] 프레임 22 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0022.png (5.5s)
+02:27.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0023.png'
+[렌더] 프레임 23 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0023.png (5.55s)
+02:32.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0024.png'
+[렌더] 프레임 24 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0024.png (5.48s)
+02:38.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0025.png'
+[렌더] 프레임 25 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0025.png (5.52s)
+02:44.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0026.png'
+[렌더] 프레임 26 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0026.png (5.62s)
+02:49.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0027.png'
+[렌더] 프레임 27 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0027.png (5.71s)
+02:55.547  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0028.png'
+[렌더] 프레임 28 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0028.png (5.71s)
+03:01.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0029.png'
+[렌더] 프레임 29 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0029.png (5.51s)
+03:06.578  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0030.png'
+[렌더] 프레임 30 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0030.png (5.49s)
+03:12.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0031.png'
+[렌더] 프레임 31 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0031.png (5.42s)
+03:17.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0032.png'
+[렌더] 프레임 32 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0032.png (5.42s)
+03:23.187  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0033.png'
+[렌더] 프레임 33 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0033.png (5.71s)
+03:28.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0034.png'
+[렌더] 프레임 34 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0034.png (5.57s)
+03:34.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0035.png'
+[렌더] 프레임 35 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0035.png (5.34s)
+03:39.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0036.png'
+[렌더] 프레임 36 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0036.png (5.36s)
+03:44.968  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0037.png'
+[렌더] 프레임 37 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0037.png (5.46s)
+03:50.547  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0038.png'
+[렌더] 프레임 38 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0038.png (5.56s)
+03:56.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0039.png'
+[렌더] 프레임 39 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0039.png (5.48s)
+04:01.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0040.png'
+[렌더] 프레임 40 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0040.png (5.53s)
+04:07.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0041.png'
+[렌더] 프레임 41 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0041.png (5.42s)
+04:12.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0042.png'
+[렌더] 프레임 42 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0042.png (5.54s)
+04:18.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0043.png'
+[렌더] 프레임 43 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0043.png (5.46s)
+04:23.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0044.png'
+[렌더] 프레임 44 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0044.png (5.54s)
+04:29.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0045.png'
+[렌더] 프레임 45 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0045.png (5.58s)
+04:34.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0046.png'
+[렌더] 프레임 46 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0046.png (5.71s)
+04:40.672  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0047.png'
+[렌더] 프레임 47 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0047.png (5.74s)
+04:46.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0048.png'
+[렌더] 프레임 48 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0048.png (5.74s)
+04:52.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0049.png'
+[렌더] 프레임 49 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0049.png (5.66s)
+04:58.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0050.png'
+[렌더] 프레임 50 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0050.png (5.95s)
+05:03.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0051.png'
+[렌더] 프레임 51 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0051.png (5.81s)
+05:09.640  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0052.png'
+[렌더] 프레임 52 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0052.png (5.75s)
+05:15.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0053.png'
+[렌더] 프레임 53 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0053.png (5.71s)
+05:21.125  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0054.png'
+[렌더] 프레임 54 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0054.png (5.74s)
+05:26.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0055.png'
+[렌더] 프레임 55 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0055.png (5.74s)
+05:32.562  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0056.png'
+[렌더] 프레임 56 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0056.png (5.67s)
+05:38.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0057.png'
+[렌더] 프레임 57 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0057.png (5.68s)
+05:43.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0058.png'
+[렌더] 프레임 58 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0058.png (5.64s)
+05:49.578  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0059.png'
+[렌더] 프레임 59 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0059.png (5.67s)
+05:55.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0060.png'
+[렌더] 프레임 60 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0060.png (5.73s)
+06:01.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0061.png'
+[렌더] 프레임 61 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0061.png (5.74s)
+06:07.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0062.png'
+[렌더] 프레임 62 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0062.png (6.33s)
+06:13.750  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0063.png'
+[렌더] 프레임 63 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0063.png (6.32s)
+06:21.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0064.png'
+[렌더] 프레임 64 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0064.png (7.73s)
+06:29.187  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0065.png'
+[렌더] 프레임 65 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0065.png (7.67s)
+06:36.937  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0066.png'
+[렌더] 프레임 66 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0066.png (7.74s)
+06:44.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0067.png'
+[렌더] 프레임 67 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0067.png (7.88s)
+06:52.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0068.png'
+[렌더] 프레임 68 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0068.png (7.82s)
+07:03.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0069.png'
+[렌더] 프레임 69 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0069.png (10.76s)
+07:13.312  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0070.png'
+[렌더] 프레임 70 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0070.png (9.86s)
+07:30.125  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0071.png'
+[렌더] 프레임 71 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0071.png (16.81s)
+07:37.640  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0072.png'
+[렌더] 프레임 72 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0072.png (7.49s)
+07:47.312  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0073.png'
+[렌더] 프레임 73 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0073.png (9.67s)
+07:56.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0074.png'
+[렌더] 프레임 74 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0074.png (9.56s)
+08:06.562  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0075.png'
+[렌더] 프레임 75 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0075.png (9.66s)
+08:13.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0076.png'
+[렌더] 프레임 76 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0076.png (6.43s)
+08:22.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0077.png'
+[렌더] 프레임 77 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0077.png (9.19s)
+08:31.437  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0078.png'
+[렌더] 프레임 78 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0078.png (9.2s)
+08:40.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0079.png'
+[렌더] 프레임 79 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0079.png (9.11s)
+08:46.156  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0080.png'
+[렌더] 프레임 80 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0080.png (5.56s)
+08:51.843  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0081.png'
+[렌더] 프레임 81 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0081.png (5.68s)
+09:00.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0082.png'
+[렌더] 프레임 82 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0082.png (8.36s)
+09:07.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0083.png'
+[렌더] 프레임 83 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0083.png (7.45s)
+09:16.547  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0084.png'
+[렌더] 프레임 84 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0084.png (8.87s)
+09:25.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0085.png'
+[렌더] 프레임 85 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0085.png (9.38s)
+09:34.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0086.png'
+[렌더] 프레임 86 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0086.png (8.48s)
+09:40.218  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0087.png'
+[렌더] 프레임 87 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0087.png (5.73s)
+09:45.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0088.png'
+[렌더] 프레임 88 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0088.png (5.63s)
+09:51.718  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0089.png'
+[렌더] 프레임 89 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0089.png (5.85s)
+09:57.703  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0090.png'
+[렌더] 프레임 90 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0090.png (5.98s)
+10:03.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0091.png'
+[렌더] 프레임 91 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0091.png (5.89s)
+10:09.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0092.png'
+[렌더] 프레임 92 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0092.png (5.69s)
+10:15.062  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0093.png'
+[렌더] 프레임 93 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0093.png (5.73s)
+10:20.765  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0094.png'
+[렌더] 프레임 94 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0094.png (5.68s)
+10:26.453  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0095.png'
+[렌더] 프레임 95 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0095.png (5.67s)
+10:32.093  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0096.png'
+[렌더] 프레임 96 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0096.png (5.62s)
+10:37.734  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0097.png'
+[렌더] 프레임 97 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0097.png (5.63s)
+10:43.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0098.png'
+[렌더] 프레임 98 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0098.png (6.17s)
+10:51.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0099.png'
+[렌더] 프레임 99 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0099.png (8.02s)
+10:57.672  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0100.png'
+[렌더] 프레임 100 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0100.png (5.71s)
+11:03.359  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0101.png'
+[렌더] 프레임 101 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0101.png (5.66s)
+11:09.156  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0102.png'
+[렌더] 프레임 102 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0102.png (5.81s)
+11:18.937  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0103.png'
+[렌더] 프레임 103 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0103.png (9.76s)
+11:28.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0104.png'
+[렌더] 프레임 104 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0104.png (9.34s)
+11:35.437  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0105.png'
+[렌더] 프레임 105 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0105.png (7.12s)
+11:44.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0106.png'
+[렌더] 프레임 106 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0106.png (9.21s)
+11:51.093  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0107.png'
+[렌더] 프레임 107 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0107.png (6.4s)
+11:56.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0108.png'
+[렌더] 프레임 108 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0108.png (5.77s)
+12:02.968  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0109.png'
+[렌더] 프레임 109 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0109.png (6.08s)
+12:08.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0110.png'
+[렌더] 프레임 110 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0110.png (5.65s)
+12:14.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0111.png'
+[렌더] 프레임 111 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0111.png (5.84s)
+12:23.187  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0112.png'
+[렌더] 프레임 112 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0112.png (8.72s)
+12:32.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0113.png'
+[렌더] 프레임 113 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0113.png (8.81s)
+12:43.797  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0114.png'
+[렌더] 프레임 114 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0114.png (11.75s)
+12:51.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0115.png'
+[렌더] 프레임 115 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0115.png (7.3s)
+12:57.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0116.png'
+[렌더] 프레임 116 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0116.png (6.53s)
+13:06.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0117.png'
+[렌더] 프레임 117 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0117.png (8.41s)
+13:13.843  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0118.png'
+[렌더] 프레임 118 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0118.png (7.73s)
+13:20.843  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0119.png'
+[렌더] 프레임 119 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0119.png (7.02s)
+13:28.625  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0120.png'
+[렌더] 프레임 120 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0120.png (7.72s)
+13:36.312  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0121.png'
+[렌더] 프레임 121 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0121.png (7.69s)
+13:41.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0122.png'
+[렌더] 프레임 122 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0122.png (5.67s)
+13:49.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0123.png'
+[렌더] 프레임 123 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0123.png (7.18s)
+13:56.359  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0124.png'
+[렌더] 프레임 124 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0124.png (7.15s)
+14:06.187  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0125.png'
+[렌더] 프레임 125 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0125.png (9.83s)
+14:12.093  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0126.png'
+[렌더] 프레임 126 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0126.png (5.86s)
+14:17.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0127.png'
+[렌더] 프레임 127 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0127.png (5.75s)
+14:23.578  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0128.png'
+[렌더] 프레임 128 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0128.png (5.72s)
+14:31.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0129.png'
+[렌더] 프레임 129 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0129.png (7.44s)
+14:36.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0130.png'
+[렌더] 프레임 130 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0130.png (5.93s)
+14:42.531  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0131.png'
+[렌더] 프레임 131 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0131.png (5.53s)
+14:48.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0132.png'
+[렌더] 프레임 132 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0132.png (5.5s)
+14:53.578  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0133.png'
+[렌더] 프레임 133 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0133.png (5.51s)
+14:59.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0134.png'
+[렌더] 프레임 134 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0134.png (5.54s)
+15:04.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0135.png'
+[렌더] 프레임 135 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0135.png (5.51s)
+15:10.156  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0136.png'
+[렌더] 프레임 136 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0136.png (5.49s)
+15:15.703  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0137.png'
+[렌더] 프레임 137 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0137.png (5.53s)
+15:21.312  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0138.png'
+[렌더] 프레임 138 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0138.png (5.6s)
+15:27.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0139.png'
+[렌더] 프레임 139 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0139.png (5.71s)
+15:32.531  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0140.png'
+[렌더] 프레임 140 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0140.png (5.47s)
+15:38.156  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0141.png'
+[렌더] 프레임 141 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0141.png (5.63s)
+15:43.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0142.png'
+[렌더] 프레임 142 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0142.png (5.73s)
+15:49.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0143.png'
+[렌더] 프레임 143 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0143.png (6.01s)
+15:55.640  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0144.png'
+[렌더] 프레임 144 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0144.png (5.69s)
+16:01.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0145.png'
+[렌더] 프레임 145 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0145.png (5.68s)
+16:06.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0146.png'
+[렌더] 프레임 146 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0146.png (5.5s)
+16:12.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0147.png'
+[렌더] 프레임 147 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0147.png (5.47s)
+16:18.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0148.png'
+[렌더] 프레임 148 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0148.png (5.66s)
+16:23.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0149.png'
+[렌더] 프레임 149 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0149.png (5.61s)
+16:29.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0150.png'
+[렌더] 프레임 150 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0150.png (5.95s)
+16:35.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0151.png'
+[렌더] 프레임 151 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0151.png (5.74s)
+16:41.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0152.png'
+[렌더] 프레임 152 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0152.png (5.9s)
+16:47.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0153.png'
+[렌더] 프레임 153 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0153.png (5.81s)
+16:53.093  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0154.png'
+[렌더] 프레임 154 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0154.png (6.03s)
+16:59.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0155.png'
+[렌더] 프레임 155 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0155.png (6.03s)
+17:04.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0156.png'
+[렌더] 프레임 156 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0156.png (5.8s)
+17:10.718  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0157.png'
+[렌더] 프레임 157 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0157.png (5.72s)
+17:16.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0158.png'
+[렌더] 프레임 158 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0158.png (5.72s)
+17:22.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0159.png'
+[렌더] 프레임 159 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0159.png (6.02s)
+17:28.359  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0160.png'
+[렌더] 프레임 160 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0160.png (5.86s)
+17:34.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0161.png'
+[렌더] 프레임 161 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0161.png (5.92s)
+17:40.000  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0162.png'
+[렌더] 프레임 162 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0162.png (5.71s)
+17:45.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0163.png'
+[렌더] 프레임 163 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0163.png (5.78s)
+17:51.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0164.png'
+[렌더] 프레임 164 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0164.png (5.79s)
+17:57.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0165.png'
+[렌더] 프레임 165 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0165.png (5.88s)
+18:03.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0166.png'
+[렌더] 프레임 166 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0166.png (5.84s)
+18:09.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0167.png'
+[렌더] 프레임 167 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0167.png (5.78s)
+18:14.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0168.png'
+[렌더] 프레임 168 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0168.png (5.8s)
+18:20.734  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0169.png'
+[렌더] 프레임 169 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0169.png (5.84s)
+18:26.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0170.png'
+[렌더] 프레임 170 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0170.png (6.0s)
+18:32.531  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0171.png'
+[렌더] 프레임 171 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0171.png (5.71s)
+18:38.312  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0172.png'
+[렌더] 프레임 172 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0172.png (5.75s)
+18:44.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0173.png'
+[렌더] 프레임 173 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0173.png (5.79s)
+18:49.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0174.png'
+[렌더] 프레임 174 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0174.png (5.73s)
+18:55.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0175.png'
+[렌더] 프레임 175 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0175.png (5.79s)
+19:01.422  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0176.png'
+[렌더] 프레임 176 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0176.png (5.75s)
+19:07.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0177.png'
+[렌더] 프레임 177 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0177.png (5.61s)
+19:12.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0178.png'
+[렌더] 프레임 178 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0178.png (5.75s)
+19:18.453  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0179.png'
+[렌더] 프레임 179 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0179.png (5.62s)
+19:24.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0180.png'
+[렌더] 프레임 180 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0180.png (5.55s)
+19:29.703  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0181.png'
+[렌더] 프레임 181 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0181.png (5.66s)
+19:35.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0182.png'
+[렌더] 프레임 182 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0182.png (5.63s)
+19:40.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0183.png'
+[렌더] 프레임 183 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0183.png (5.56s)
+19:46.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0184.png'
+[렌더] 프레임 184 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0184.png (5.92s)
+19:52.843  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0185.png'
+[렌더] 프레임 185 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0185.png (5.99s)
+19:59.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0186.png'
+[렌더] 프레임 186 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0186.png (6.41s)
+20:05.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0187.png'
+[렌더] 프레임 187 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0187.png (5.74s)
+20:10.797  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0188.png'
+[렌더] 프레임 188 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0188.png (5.78s)
+20:16.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0189.png'
+[렌더] 프레임 189 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0189.png (5.92s)
+20:22.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0190.png'
+[렌더] 프레임 190 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0190.png (5.46s)
+20:27.968  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0191.png'
+[렌더] 프레임 191 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0191.png (5.71s)
+20:33.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0192.png'
+[렌더] 프레임 192 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0192.png (5.69s)
+20:39.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0193.png'
+[렌더] 프레임 193 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0193.png (5.49s)
+20:44.797  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0194.png'
+[렌더] 프레임 194 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0194.png (5.59s)
+20:50.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0195.png'
+[렌더] 프레임 195 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0195.png (5.51s)
+20:55.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0196.png'
+[렌더] 프레임 196 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0196.png (5.65s)
+21:01.640  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0197.png'
+[렌더] 프레임 197 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0197.png (5.63s)
+21:07.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0198.png'
+[렌더] 프레임 198 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0198.png (5.55s)
+21:12.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0199.png'
+[렌더] 프레임 199 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0199.png (5.63s)
+21:19.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0200.png'
+[렌더] 프레임 200 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0200.png (6.2s)
+21:25.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0201.png'
+[렌더] 프레임 201 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0201.png (6.21s)
+21:31.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0202.png'
+[렌더] 프레임 202 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0202.png (6.56s)
+21:38.625  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0203.png'
+[렌더] 프레임 203 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0203.png (6.77s)
+21:45.218  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0204.png'
+[렌더] 프레임 204 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0204.png (6.77s)
+21:52.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0205.png'
+[렌더] 프레임 205 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0205.png (6.91s)
+21:59.125  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0206.png'
+[렌더] 프레임 206 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0206.png (6.77s)
+22:05.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0207.png'
+[렌더] 프레임 207 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0207.png (6.35s)
+22:11.765  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0208.png'
+[렌더] 프레임 208 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0208.png (6.17s)
+22:17.625  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0209.png'
+[렌더] 프레임 209 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0209.png (5.86s)
+22:23.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0210.png'
+[렌더] 프레임 210 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0210.png (6.34s)
+22:30.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0211.png'
+[렌더] 프레임 211 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0211.png (6.29s)
+22:36.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0212.png'
+[렌더] 프레임 212 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0212.png (6.59s)
+22:43.234  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0213.png'
+[렌더] 프레임 213 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0213.png (6.32s)
+22:49.562  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0214.png'
+[렌더] 프레임 214 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0214.png (6.33s)
+22:55.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0215.png'
+[렌더] 프레임 215 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0215.png (6.2s)
+23:02.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0216.png'
+[렌더] 프레임 216 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0216.png (6.34s)
+23:08.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0217.png'
+[렌더] 프레임 217 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0217.png (6.33s)
+23:16.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0218.png'
+[렌더] 프레임 218 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0218.png (7.81s)
+23:24.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0219.png'
+[렌더] 프레임 219 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0219.png (7.86s)
+23:31.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0220.png'
+[렌더] 프레임 220 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0220.png (7.12s)
+23:37.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0221.png'
+[렌더] 프레임 221 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0221.png (6.66s)
+23:44.750  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0222.png'
+[렌더] 프레임 222 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0222.png (6.74s)
+23:51.297  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0223.png'
+[렌더] 프레임 223 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0223.png (6.55s)
+23:58.218  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0224.png'
+[렌더] 프레임 224 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0224.png (6.88s)
+24:04.453  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0225.png'
+[렌더] 프레임 225 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0225.png (6.2s)
+24:10.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0226.png'
+[렌더] 프레임 226 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0226.png (5.8s)
+24:15.984  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0227.png'
+[렌더] 프레임 227 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0227.png (5.68s)
+24:21.750  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0228.png'
+[렌더] 프레임 228 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0228.png (5.75s)
+24:27.484  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0229.png'
+[렌더] 프레임 229 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0229.png (5.73s)
+24:33.218  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0230.png'
+[렌더] 프레임 230 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0230.png (5.71s)
+24:38.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0231.png'
+[렌더] 프레임 231 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0231.png (5.65s)
+24:44.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0232.png'
+[렌더] 프레임 232 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0232.png (5.61s)
+24:50.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0233.png'
+[렌더] 프레임 233 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0233.png (5.64s)
+24:55.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0234.png'
+[렌더] 프레임 234 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0234.png (5.62s)
+25:01.515  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0235.png'
+[렌더] 프레임 235 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0235.png (5.73s)
+25:07.265  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0236.png'
+[렌더] 프레임 236 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0236.png (5.73s)
+25:12.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0237.png'
+[렌더] 프레임 237 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0237.png (5.61s)
+25:18.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0238.png'
+[렌더] 프레임 238 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0238.png (5.72s)
+25:24.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0239.png'
+[렌더] 프레임 239 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0239.png (5.7s)
+25:30.000  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0240.png'
+[렌더] 프레임 240 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0240.png (5.66s)
+25:35.359  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0241.png'
+[렌더] 프레임 241 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0241.png (5.33s)
+25:40.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0242.png'
+[렌더] 프레임 242 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0242.png (5.41s)
+25:46.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0243.png'
+[렌더] 프레임 243 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0243.png (5.37s)
+25:51.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0244.png'
+[렌더] 프레임 244 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0244.png (5.3s)
+25:57.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0245.png'
+[렌더] 프레임 245 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0245.png (5.81s)
+26:03.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0246.png'
+[렌더] 프레임 246 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0246.png (5.72s)
+26:08.406  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0247.png'
+[렌더] 프레임 247 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0247.png (5.38s)
+26:14.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0248.png'
+[렌더] 프레임 248 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0248.png (5.55s)
+26:19.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0249.png'
+[렌더] 프레임 249 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0249.png (5.43s)
+26:24.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0250.png'
+[렌더] 프레임 250 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0250.png (5.39s)
+26:31.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0251.png'
+[렌더] 프레임 251 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0251.png (6.53s)
+26:36.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0252.png'
+[렌더] 프레임 252 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0252.png (5.52s)
+26:43.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0253.png'
+[렌더] 프레임 253 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0253.png (6.24s)
+26:48.968  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0254.png'
+[렌더] 프레임 254 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0254.png (5.77s)
+26:54.750  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0255.png'
+[렌더] 프레임 255 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0255.png (5.76s)
+27:00.562  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0256.png'
+[렌더] 프레임 256 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0256.png (5.82s)
+27:07.406  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0257.png'
+[렌더] 프레임 257 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0257.png (6.82s)
+27:13.125  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0258.png'
+[렌더] 프레임 258 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0258.png (5.68s)
+27:18.531  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0259.png'
+[렌더] 프레임 259 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0259.png (5.38s)
+27:23.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0260.png'
+[렌더] 프레임 260 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0260.png (5.34s)
+27:29.390  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0261.png'
+[렌더] 프레임 261 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0261.png (5.5s)
+27:34.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0262.png'
+[렌더] 프레임 262 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0262.png (5.4s)
+27:40.297  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0263.png'
+[렌더] 프레임 263 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0263.png (5.46s)
+27:45.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0264.png'
+[렌더] 프레임 264 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0264.png (5.3s)
+27:51.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0265.png'
+[렌더] 프레임 265 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0265.png (5.41s)
+27:56.297  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0266.png'
+[렌더] 프레임 266 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0266.png (5.24s)
+28:01.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0267.png'
+[렌더] 프레임 267 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0267.png (5.18s)
+28:06.672  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0268.png'
+[렌더] 프레임 268 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0268.png (5.16s)
+28:11.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0269.png'
+[렌더] 프레임 269 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0269.png (5.15s)
+28:17.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0270.png'
+[렌더] 프레임 270 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0270.png (5.3s)
+28:22.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0271.png'
+[렌더] 프레임 271 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0271.png (5.44s)
+28:27.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0272.png'
+[렌더] 프레임 272 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0272.png (5.26s)
+28:33.187  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0273.png'
+[렌더] 프레임 273 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0273.png (5.28s)
+28:38.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0274.png'
+[렌더] 프레임 274 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0274.png (5.2s)
+28:43.703  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0275.png'
+[렌더] 프레임 275 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0275.png (5.3s)
+28:48.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0276.png'
+[렌더] 프레임 276 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0276.png (5.13s)
+28:54.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0277.png'
+[렌더] 프레임 277 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0277.png (5.47s)
+28:59.593  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0278.png'
+[렌더] 프레임 278 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0278.png (5.24s)
+29:04.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0279.png'
+[렌더] 프레임 279 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0279.png (5.18s)
+29:09.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0280.png'
+[렌더] 프레임 280 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0280.png (5.13s)
+29:15.297  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0281.png'
+[렌더] 프레임 281 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0281.png (5.35s)
+29:20.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0282.png'
+[렌더] 프레임 282 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0282.png (5.5s)
+29:26.062  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0283.png'
+[렌더] 프레임 283 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0283.png (5.23s)
+29:31.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0284.png'
+[렌더] 프레임 284 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0284.png (5.13s)
+29:36.297  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0285.png'
+[렌더] 프레임 285 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0285.png (5.07s)
+29:41.468  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0286.png'
+[렌더] 프레임 286 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0286.png (5.17s)
+29:46.531  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0287.png'
+[렌더] 프레임 287 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0287.png (5.03s)
+29:51.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0288.png'
+[렌더] 프레임 288 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0288.png (5.11s)
+29:56.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0289.png'
+[렌더] 프레임 289 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0289.png (5.28s)
+30:02.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0290.png'
+[렌더] 프레임 290 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0290.png (5.12s)
+30:07.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0291.png'
+[렌더] 프레임 291 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0291.png (5.14s)
+30:12.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0292.png'
+[렌더] 프레임 292 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0292.png (5.08s)
+30:17.515  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0293.png'
+[렌더] 프레임 293 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0293.png (5.2s)
+30:22.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0294.png'
+[렌더] 프레임 294 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0294.png (5.26s)
+30:28.093  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0295.png'
+[렌더] 프레임 295 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0295.png (5.28s)
+30:33.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0296.png'
+[렌더] 프레임 296 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0296.png (5.22s)
+30:38.734  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0297.png'
+[렌더] 프레임 297 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0297.png (5.41s)
+30:43.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0298.png'
+[렌더] 프레임 298 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0298.png (5.14s)
+30:49.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0299.png'
+[렌더] 프레임 299 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0299.png (5.21s)
+30:54.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0300.png'
+[렌더] 프레임 300 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0300.png (5.11s)
+30:59.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0301.png'
+[렌더] 프레임 301 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0301.png (5.24s)
+31:04.781  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0302.png'
+[렌더] 프레임 302 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0302.png (5.25s)
+31:09.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0303.png'
+[렌더] 프레임 303 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0303.png (5.12s)
+31:14.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0304.png'
+[렌더] 프레임 304 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0304.png (4.98s)
+31:20.156  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0305.png'
+[렌더] 프레임 305 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0305.png (5.22s)
+31:25.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0306.png'
+[렌더] 프레임 306 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0306.png (5.21s)
+31:30.828  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0307.png'
+[렌더] 프레임 307 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0307.png (5.47s)
+31:36.047  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0308.png'
+[렌더] 프레임 308 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0308.png (5.19s)
+31:41.172  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0309.png'
+[렌더] 프레임 309 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0309.png (5.11s)
+31:46.343  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0310.png'
+[렌더] 프레임 310 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0310.png (5.15s)
+31:51.453  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0311.png'
+[렌더] 프레임 311 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0311.png (5.11s)
+31:56.718  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0312.png'
+[렌더] 프레임 312 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0312.png (5.25s)
+32:01.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0313.png'
+[렌더] 프레임 313 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0313.png (5.18s)
+32:07.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0314.png'
+[렌더] 프레임 314 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0314.png (5.3s)
+32:12.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0315.png'
+[렌더] 프레임 315 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0315.png (5.43s)
+32:17.922  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0316.png'
+[렌더] 프레임 316 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0316.png (5.22s)
+32:23.000  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0317.png'
+[렌더] 프레임 317 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0317.png (5.08s)
+32:28.062  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0318.png'
+[렌더] 프레임 318 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0318.png (5.05s)
+32:33.140  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0319.png'
+[렌더] 프레임 319 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0319.png (5.05s)
+32:38.250  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0320.png'
+[렌더] 프레임 320 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0320.png (5.11s)
+32:43.578  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0321.png'
+[렌더] 프레임 321 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0321.png (5.31s)
+32:48.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0322.png'
+[렌더] 프레임 322 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0322.png (5.07s)
+32:53.797  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0323.png'
+[렌더] 프레임 323 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0323.png (5.12s)
+32:59.078  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0324.png'
+[렌더] 프레임 324 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0324.png (5.26s)
+33:04.203  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0325.png'
+[렌더] 프레임 325 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0325.png (5.13s)
+33:09.328  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0326.png'
+[렌더] 프레임 326 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0326.png (5.12s)
+33:14.547  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0327.png'
+[렌더] 프레임 327 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0327.png (5.18s)
+33:19.609  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0328.png'
+[렌더] 프레임 328 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0328.png (5.05s)
+33:24.640  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0329.png'
+[렌더] 프레임 329 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0329.png (5.02s)
+33:29.765  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0330.png'
+[렌더] 프레임 330 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0330.png (5.11s)
+33:34.890  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0331.png'
+[렌더] 프레임 331 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0331.png (5.11s)
+33:39.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0332.png'
+[렌더] 프레임 332 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0332.png (5.04s)
+33:44.968  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0333.png'
+[렌더] 프레임 333 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0333.png (5.01s)
+33:50.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0334.png'
+[렌더] 프레임 334 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0334.png (5.42s)
+33:56.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0335.png'
+[렌더] 프레임 335 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0335.png (5.71s)
+34:01.812  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0336.png'
+[렌더] 프레임 336 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0336.png (5.68s)
+34:07.375  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0337.png'
+[렌더] 프레임 337 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0337.png (5.54s)
+34:13.015  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0338.png'
+[렌더] 프레임 338 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0338.png (5.62s)
+34:18.547  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0339.png'
+[렌더] 프레임 339 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0339.png (5.51s)
+34:24.281  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0340.png'
+[렌더] 프레임 340 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0340.png (5.74s)
+34:30.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0341.png'
+[렌더] 프레임 341 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0341.png (5.71s)
+34:35.500  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0342.png'
+[렌더] 프레임 342 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0342.png (5.45s)
+34:41.031  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0343.png'
+[렌더] 프레임 343 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0343.png (5.51s)
+34:46.515  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0344.png'
+[렌더] 프레임 344 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0344.png (5.47s)
+34:52.109  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0345.png'
+[렌더] 프레임 345 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0345.png (5.57s)
+34:57.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0346.png'
+[렌더] 프레임 346 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0346.png (5.79s)
+35:03.562  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0347.png'
+[렌더] 프레임 347 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0347.png (5.64s)
+35:09.125  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0348.png'
+[렌더] 프레임 348 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0348.png (5.54s)
+35:14.687  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0349.png'
+[렌더] 프레임 349 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0349.png (5.59s)
+35:20.672  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0350.png'
+[렌더] 프레임 350 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0350.png (5.94s)
+35:27.406  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0351.png'
+[렌더] 프레임 351 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0351.png (6.7s)
+35:33.750  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0352.png'
+[렌더] 프레임 352 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0352.png (6.31s)
+35:39.859  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0353.png'
+[렌더] 프레임 353 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0353.png (6.12s)
+35:45.953  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0354.png'
+[렌더] 프레임 354 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0354.png (6.04s)
+35:51.875  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0355.png'
+[렌더] 프레임 355 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0355.png (5.94s)
+35:57.656  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0356.png'
+[렌더] 프레임 356 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0356.png (5.71s)
+36:02.906  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0357.png'
+[렌더] 프레임 357 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0357.png (5.23s)
+36:09.390  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0358.png'
+[렌더] 프레임 358 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0358.png (6.48s)
+36:14.843  render           | Saved: 'C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0359.png'
+[렌더] 프레임 359 → C:\Users\hyunseung\Desktop\3d video\anime-shinkai\out\shinkai_full\f0359.png (5.41s)
+[통계] {'grass_clumps': 124817, 'lod_counts': [58428, 34503, 31886], 'grass_triangles_est': 14191800, 'tall': 8006, 'flowers': 4854, 'treeline': 1611, 'leaf_mats': 6, 'river_z': -1.14, 'realism': {'pole_wood': 'wood', 'abutment_concrete': 'concrete', 'sleeper': 'concrete', 'rail': 'steel-paint', 'catenary': 'steel-paint', 'truss_red': 'steel-paint', 'pier_concrete': 'concrete', 'train_body': 'vehicle', 'train_stripe': 'vehicle', 'train_glass': 'glass', 'train_under': 'vehicle', 'train_roof': 'vehicle', 'train_door': 'vehicle', 'house_wall': 'concrete', 'roof_blue': 'roofing', 'house_window': 'glass', 'roof_red': 'roofing'}, 'backdrop_scale': [16.64, 16.28], 'backdrop_parallax_px': [('range_near', 7.4, False), ('range_far', 5.2, False)]} 시간 [9.84, 6.06, 5.9, 5.77, 5.67, 5.72, 5.78, 5.64, 5.5, 5.43, 5.56, 5.53, 5.93, 5.69, 5.69, 5.68, 5.59, 5.52, 5.47, 5.37, 5.38, 5.48, 5.5, 5.55, 5.48, 5.52, 5.62, 5.71, 5.71, 5.51, 5.49, 5.42, 5.42, 5.71, 5.57, 5.34, 5.36, 5.46, 5.56, 5.48, 5.53, 5.42, 5.54, 5.46, 5.54, 5.58, 5.71, 5.74, 5.74, 5.66, 5.95, 5.81, 5.75, 5.71, 5.74, 5.74, 5.67, 5.68, 5.64, 5.67, 5.73, 5.74, 6.33, 6.32, 7.73, 7.67, 7.74, 7.88, 7.82, 10.76, 9.86, 16.81, 7.49, 9.67, 9.56, 9.66, 6.43, 9.19, 9.2, 9.11, 5.56, 5.68, 8.36, 7.45, 8.87, 9.38, 8.48, 5.73, 5.63, 5.85, 5.98, 5.89, 5.69, 5.73, 5.68, 5.67, 5.62, 5.63, 6.17, 8.02, 5.71, 5.66, 5.81, 9.76, 9.34, 7.12, 9.21, 6.4, 5.77, 6.08, 5.65, 5.84, 8.72, 8.81, 11.75, 7.3, 6.53, 8.41, 7.73, 7.02, 7.72, 7.69, 5.67, 7.18, 7.15, 9.83, 5.86, 5.75, 5.72, 7.44, 5.93, 5.53, 5.5, 5.51, 5.54, 5.51, 5.49, 5.53, 5.6, 5.71, 5.47, 5.63, 5.73, 6.01, 5.69, 5.68, 5.5, 5.47, 5.66, 5.61, 5.95, 5.74, 5.9, 5.81, 6.03, 6.03, 5.8, 5.72, 5.72, 6.02, 5.86, 5.92, 5.71, 5.78, 5.79, 5.88, 5.84, 5.78, 5.8, 5.84, 6.0, 5.71, 5.75, 5.79, 5.73, 5.79, 5.75, 5.61, 5.75, 5.62, 5.55, 5.66, 5.63, 5.56, 5.92, 5.99, 6.41, 5.74, 5.78, 5.92, 5.46, 5.71, 5.69, 5.49, 5.59, 5.51, 5.65, 5.63, 5.55, 5.63, 6.2, 6.21, 6.56, 6.77, 6.77, 6.91, 6.77, 6.35, 6.17, 5.86, 6.34, 6.29, 6.59, 6.32, 6.33, 6.2, 6.34, 6.33, 7.81, 7.86, 7.12, 6.66, 6.74, 6.55, 6.88, 6.2, 5.8, 5.68, 5.75, 5.73, 5.71, 5.65, 5.61, 5.64, 5.62, 5.73, 5.73, 5.61, 5.72, 5.7, 5.66, 5.33, 5.41, 5.37, 5.3, 5.81, 5.72, 5.38, 5.55, 5.43, 5.39, 6.53, 5.52, 6.24, 5.77, 5.76, 5.82, 6.82, 5.68, 5.38, 5.34, 5.5, 5.4, 5.46, 5.3, 5.41, 5.24, 5.18, 5.16, 5.15, 5.3, 5.44, 5.26, 5.28, 5.2, 5.3, 5.13, 5.47, 5.24, 5.18, 5.13, 5.35, 5.5, 5.23, 5.13, 5.07, 5.17, 5.03, 5.11, 5.28, 5.12, 5.14, 5.08, 5.2, 5.26, 5.28, 5.22, 5.41, 5.14, 5.21, 5.11, 5.24, 5.25, 5.12, 4.98, 5.22, 5.21, 5.47, 5.19, 5.11, 5.15, 5.11, 5.25, 5.18, 5.3, 5.43, 5.22, 5.08, 5.05, 5.05, 5.11, 5.31, 5.07, 5.12, 5.26, 5.13, 5.12, 5.18, 5.05, 5.02, 5.11, 5.11, 5.04, 5.01, 5.42, 5.71, 5.68, 5.54, 5.62, 5.51, 5.74, 5.71, 5.45, 5.51, 5.47, 5.57, 5.79, 5.64, 5.54, 5.59, 5.94, 6.7, 6.31, 6.12, 6.04, 5.94, 5.71, 5.23, 6.48, 5.41]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

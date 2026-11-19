@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 15,
+    "mean_absolute_difference_255": 0,
+    "max_channel_difference_255": 0,
+    "changed_channel_fraction": 0
+  },
+  {
+    "frame": 60,
+    "mean_absolute_difference_255": 0,
+    "max_channel_difference_255": 0,
+    "changed_channel_fraction": 0
+  },
+  {
+    "frame": 90,
+    "mean_absolute_difference_255": 0,
+    "max_channel_difference_255": 0,
+    "changed_channel_fraction": 0
+  },
+  {
+    "frame": 135,
+    "mean_absolute_difference_255": 0,
+    "max_channel_difference_255": 0,
+    "changed_channel_fraction": 0
+  }
+]

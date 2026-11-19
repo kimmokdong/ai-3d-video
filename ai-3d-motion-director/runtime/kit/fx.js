@@ -83,3 +83,58 @@ export function ring(ctx, id, { radius = 1, width = 0.04, color = '#7fd6ff', pos
   ctx.add(id, mesh, { upgrade: { material: 'emissive' }, parent });
   return mesh;
 }
+
+/**
+ * 비(빗줄기 + 바닥 물방울 파문). 카메라 주변 상자 안에서 t 의 순수 함수로 떨어진다(결정적).
+ * 기본 이전 방식 composite: Three.js 로 비 레이어만 렌더(다른 물체는 깊이로 가림) → Blender 결과 위에 더한다 — 실사형·애니풍·3D 카툰 공통.
+ * opts: { box:[x0,y0,z0,x1,y1,z1] 빗줄기 상자, count, speed(m/s), length(m), wind:[x,z](m/s), color, opacity,
+ *         splashes(파문 수), splashBox:[x0,z0,x1,z1], groundY(x,z)=>y 또는 숫자, splashRate(초당 1개 파문의 주기 배수), seed }
+ * Blender 쪽 젖은 바닥(물웅덩이·잔물결)은 manifest.look.weather='rain' 으로 ai3d_realism.wet_surfaces 가 만든다.
+ */
+export function rain(ctx, id, opts = {}) {
+  const o = { box: [-8, 0, -20, 8, 10, 20], count: 5000, speed: 9, length: 0.45, wind: [0.8, 0.3], color: '#c9d4e4', opacity: 0.55,
+    splashes: 600, splashBox: null, groundY: 0, splashRate: 1.6, seed: 17, mode: 'composite', parent: undefined, ...opts };
+  const rng = mulberry32(o.seed);
+  const [x0, y0, z0, x1, y1, z1] = o.box, H = y1 - y0;
+  const v = new THREE.Vector3(o.wind[0], -o.speed, o.wind[1]); const vn = v.clone().normalize();
+  const n = o.count, base = new Float32Array(n * 3), phase = new Float32Array(n), bright = new Float32Array(n);
+  for (let i = 0; i < n; i++) { base.set([x0 + (x1 - x0) * rng(), y1, z0 + (z1 - z0) * rng()], i * 3); phase[i] = rng(); bright[i] = 0.35 + 0.65 * rng(); }
+  const g = new THREE.Group(); g.name = id;
+  const pos = new Float32Array(n * 6), col = new Float32Array(n * 6);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  const c = new THREE.Color(o.color);
+  for (let i = 0; i < n; i++) { const b = bright[i] * o.opacity; col.set([c.r * b * 0.15, c.g * b * 0.15, c.b * b * 0.15, c.r * b, c.g * b, c.b * b], i * 6); }
+  const lm = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, name: `fx_${id}_streak` });
+  const lines = new THREE.LineSegments(geo, lm); lines.frustumCulled = false; g.add(lines);
+  // 파문: 8각 고리, 커지며 사라짐
+  const S = o.splashes, SEG = 8, sb = o.splashBox || [x0, z0, x1, z1];
+  const sp = new Float32Array(S * 2), sph = new Float32Array(S), sy = new Float32Array(S);
+  const gy = typeof o.groundY === 'function' ? o.groundY : () => o.groundY;
+  for (let i = 0; i < S; i++) { const x = sb[0] + (sb[2] - sb[0]) * rng(), z = sb[1] + (sb[3] - sb[1]) * rng(); sp.set([x, z], i * 2); sph[i] = rng(); sy[i] = gy(x, z) + 0.008; }
+  const rpos = new Float32Array(S * SEG * 6), rcol = new Float32Array(S * SEG * 6);
+  const rgeo = new THREE.BufferGeometry();
+  rgeo.setAttribute('position', new THREE.BufferAttribute(rpos, 3)); rgeo.setAttribute('color', new THREE.BufferAttribute(rcol, 3));
+  const rings = new THREE.LineSegments(rgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, name: `fx_${id}_ripple` }));
+  rings.frustumCulled = false; if (S) g.add(rings);
+  ctx.fx(id, g, { mode: o.mode, blend: 'add', recipe: 'rain', params: { ...o, groundY: typeof o.groundY === 'number' ? o.groundY : null }, parent: o.parent });
+  ctx.procedural((t) => {
+    for (let i = 0; i < n; i++) {
+      const fall = (phase[i] * H + o.speed * t) % H;          // 상자 높이를 돌며 떨어진다
+      const k = fall / o.speed;
+      const hx = base[i * 3] + v.x * k, hy = y1 + v.y * k, hz = base[i * 3 + 2] + v.z * k;
+      pos.set([hx - vn.x * o.length, hy - vn.y * o.length, hz - vn.z * o.length, hx, hy, hz], i * 6);
+    }
+    geo.attributes.position.needsUpdate = true;
+    for (let i = 0; i < S; i++) {
+      const u = (t * o.splashRate + sph[i]) % 1, r = 0.015 + 0.16 * u, a = (1 - u) * (1 - u) * o.opacity * 0.9;
+      for (let s = 0; s < SEG; s++) {
+        const a0 = (s / SEG) * Math.PI * 2, a1 = ((s + 1) / SEG) * Math.PI * 2, j = (i * SEG + s) * 6;
+        rpos.set([sp[i * 2] + Math.cos(a0) * r, sy[i], sp[i * 2 + 1] + Math.sin(a0) * r, sp[i * 2] + Math.cos(a1) * r, sy[i], sp[i * 2 + 1] + Math.sin(a1) * r], j);
+        rcol.set([c.r * a, c.g * a, c.b * a, c.r * a, c.g * a, c.b * a], j);
+      }
+    }
+    if (S) { rgeo.attributes.position.needsUpdate = true; rgeo.attributes.color.needsUpdate = true; }
+  });
+  return g;
+}

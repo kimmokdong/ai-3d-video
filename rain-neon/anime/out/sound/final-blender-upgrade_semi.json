@@ -1,0 +1,19 @@
+{
+ "video": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\anime\\out\\blender-upgrade_semi.mp4",
+ "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\anime\\out\\blender-upgrade_semi.tmp-audio.mp4",
+ "lufs": -16.3,
+ "lra": 3.2,
+ "truePeak": -4.1,
+ "mono": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\anime\\out\\blender-upgrade_semi.mp4",
+  "lufs": -16.3,
+  "lra": 3.2,
+  "truePeak": -4.1
+ },
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "issues": []
+}

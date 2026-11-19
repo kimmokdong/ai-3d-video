@@ -97,11 +97,28 @@ main(async () => {
     }), times);
     ov.forEach((list, i) => list.forEach((r) => { if (r.x0 < r.W * 0.03 || r.y0 < r.H * 0.03 || r.x1 > r.W * 0.97 || r.y1 > r.H * 0.97) issues.push({ level: 'warn', what: `글자 "${r.text}" 가 화면 가장자리(3%) 밖`, at: `${times[i]}s` }); }));
 
+    // 스타일 사각지대: 형태 처리가 닿지 않는 요소(스스로 빛나는 그림·빛을 안 받는 재질·그려 넣은 질감)가 화면 밝기를 얼마나 차지하나
+    const audits = await page.evaluate((ts) => ts.map((t) => window.__director.styleAudit(t)), times);
+    // 그림을 저장할 시각: 사각지대가 가장 큰 때. 모두 0% 면 그려 넣은 질감이 가장 큰 때, 그것도 0 이면 가운데 시각(예전엔 0초 첫 장면이 저장돼 쓸모없었다, 2026-11-20)
+    let worst = audits.reduce((a, b) => (b.blindLight > a.blindLight ? b : a), audits[0]);
+    if (!(worst.blindLight > 0.001)) { const pic = audits.reduce((a, b) => (b.pictureLight > a.pictureLight ? b : a), audits[0]); worst = pic.pictureLight > 0.001 ? pic : audits[Math.floor(audits.length / 2)]; }
+    const agg = new Map();
+    for (const au of audits) for (const it of au.items) { const g = agg.get(it.name) || { ...it, light: 0, n: 0 }; g.light = Math.max(g.light, it.light); g.n++; agg.set(it.name, g); }
+    const top = [...agg.values()].filter((x) => x.reason !== 'picture').sort((a, b) => b.light - a.light).slice(0, 8);
+    notes.push(`스타일 사각지대: 화면 밝기의 최대 ${(worst.blindLight * 100).toFixed(0)}% (@${worst.t}s, 그려 넣은 질감 ${(worst.pictureLight * 100).toFixed(0)}% 별도)`);
+    if (worst.blindLight > 0.3 || top.some((x) => x.light > 0.1)) issues.push({ level: 'warn', what: `형태 처리가 닿지 않는 요소가 화면 밝기의 ${(worst.blindLight * 100).toFixed(0)}% — 형태(실사·애니·카툰)를 바꿔도 이 부분은 똑같이 보입니다. 형태별로 따로 만들고 material.userData.styleAware=true 로 표시하거나 실제 형태(지오메트리)로 바꾸세요: ${top.map((x) => `${x.name}(${x.reason} ${(x.light * 100).toFixed(0)}%)`).join(', ')}`, at: `${worst.t}s` });
+    { const shot = await page.evaluate((t) => window.__director.styleAudit(t, 960, { image: true }), worst.t);
+      const png = path.join(outDir, 'style_blind.png'); await fs.writeFile(png, Buffer.from(shot.image.split(',')[1], 'base64'));
+      notes.push(`스타일 사각지대 그림: ${png} (자홍 = 형태 처리가 안 닿는 빛나는/빛 안 받는 요소, 노랑 = 그려 넣은 질감)`);
+      if (shot.styleAware.length) notes.push(`형태별로 따로 만들었다고 표시된 재질(styleAware) ${shot.styleAware.length}개: ${shot.styleAware.slice(0, 12).join(', ')}${shot.styleAware.length > 12 ? ' …' : ''} — 실제로 형태마다 다르게 그렸는지 확인`);
+      // 같은 내용을 여러 형태로 만들 때(폴더가 semi·anime·toon 처럼 나란히 있으면): 다른 형태의 style_blind.png 와 같은 시각의 styleAware 화소를 비교하라고 알림
+      if (shot.styleAware.length) notes.push('여러 형태를 만들면 형태마다 check 를 돌린 뒤 node <스킬>/scripts/style-diff.js <형태A 프로젝트> <형태B 프로젝트> 로 styleAware 그림이 실제로 다른지 확인');
+      for (const a of audits) delete a.image; }
     const sheet = await contactSheet(browser, cells, { columns: Number(o.columns) || 4, cellWidth: 560, title: `${meta.title} — Three.js 미리보기 점검`, out: path.join(outDir, 'sheet.png') });
     const info = await page.evaluate(() => window.__director.info());
     notes.push(`오브젝트 ${info.objects}개 · 트랙 ${info.tracks}개 · 삼각형 ${info.triangles.toLocaleString()} · 드로우콜 ${info.calls}`);
     for (const e of [...new Set(errors)]) issues.unshift({ level: 'error', what: `페이지 오류: ${e}` });
-    const report = { project: paths.project, meta, notes, issues, sheet, frames: cells.map((c) => c.file) };
+    const report = { project: paths.project, meta, notes, issues, sheet, frames: cells.map((c) => c.file), styleAudit: audits };
     await writeJSON(path.join(outDir, 'report.json'), report);
     for (const n of notes) console.log(`[정보] ${n}`);
     for (const i of issues) console.log(`[${i.level === 'error' ? '오류' : '경고'}] ${i.what}${i.at ? ` @ ${i.at}` : ''}`);

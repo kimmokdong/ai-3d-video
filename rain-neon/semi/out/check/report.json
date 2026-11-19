@@ -1,0 +1,478 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi",
+ "meta": {
+  "title": "비 오는 골목, 네온 거리",
+  "duration": 12,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#0a0e18",
+  "exposure": 1.15,
+  "fov": 42,
+  "seed": 7,
+  "look": {
+   "environment": "night",
+   "quality": "semi",
+   "setting": "urban",
+   "weather": "rain",
+   "puddle": 0.42,
+   "mood": "비 내리는 늦은 밤, 젖은 골목 끝에서 쏟아지는 네온"
+  },
+  "style": "semi",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": null,
+  "toon": {
+   "outline": 0.025,
+   "outlineColor": "#1f1a24"
+  },
+  "anime": {
+   "time": "day",
+   "threshold": 0.32,
+   "soft": 0.03,
+   "paint": 0.07,
+   "outline": 0,
+   "outlineColor": "#2c3352",
+   "bloom": 0.35,
+   "diffusion": 0.12,
+   "saturation": 1.08,
+   "vignette": 0.22,
+   "gradeWarm": "#fff6ea",
+   "gradeCool": "#e8eeff"
+  },
+  "form": {
+   "detail": "high"
+  }
+ },
+ "notes": [
+  "길이 12초 · 30fps · 1920×1080 · 장면 3개",
+  "결정성 통과 (t=6.36s 재렌더 차 0.00000)",
+  "스타일 사각지대: 화면 밝기의 최대 7% (@11.967s, 그려 넣은 질감 7% 별도)",
+  "오브젝트 72개 · 트랙 10개 · 삼각형 94,316 · 드로우콜 118"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"taxi\" 중심이 화면 밖",
+   "at": "8.4~11.9s (28샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t2_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t4_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t6_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t10_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\semi\\out\\check\\t11_97.png"
+ ],
+ "styleAudit": [
+  {
+   "t": 0,
+   "style": "semi",
+   "blindLight": 0,
+   "pictureLight": 0.5725979268999359,
+   "blindArea": 0,
+   "items": [
+    {
+     "name": "wall_plaster_cream",
+     "reason": "picture",
+     "area": 0.2581404320987654,
+     "light": 0.36395137026004654
+    },
+    {
+     "name": "wall_plaster_gray",
+     "reason": "picture",
+     "area": 0.21801697530864197,
+     "light": 0.16206487729787664
+    },
+    {
+     "name": "alley_floor_asphalt",
+     "reason": "picture",
+     "area": 0.23912808641975308,
+     "light": 0.039793978918819806
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.020408950617283952,
+     "light": 0.005224740535754586
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.0037731481481481483,
+     "light": 0.000992413481187104
+    },
+    {
+     "name": "wall_tile_beige",
+     "reason": "picture",
+     "area": 0.002384259259259259,
+     "light": 0.0005705464062512171
+    }
+   ]
+  },
+  {
+   "t": 2,
+   "style": "semi",
+   "blindLight": 0,
+   "pictureLight": 0.5650983438897077,
+   "blindArea": 0,
+   "items": [
+    {
+     "name": "wall_plaster_cream",
+     "reason": "picture",
+     "area": 0.17925925925925926,
+     "light": 0.29578519702769496
+    },
+    {
+     "name": "wall_plaster_gray",
+     "reason": "picture",
+     "area": 0.24460648148148148,
+     "light": 0.2293201822376794
+    },
+    {
+     "name": "alley_floor_asphalt",
+     "reason": "picture",
+     "area": 0.16108024691358025,
+     "light": 0.030738440641315274
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.02550925925925926,
+     "light": 0.0061481752282077085
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.005200617283950618,
+     "light": 0.0016766111428978344
+    },
+    {
+     "name": "wall_tile_beige",
+     "reason": "picture",
+     "area": 0.003117283950617284,
+     "light": 0.0012606070991935897
+    },
+    {
+     "name": "sidewalk_paving",
+     "reason": "picture",
+     "area": 0.0011111111111111111,
+     "light": 0.00016913051271894722
+    }
+   ]
+  },
+  {
+   "t": 4,
+   "style": "semi",
+   "blindLight": 0.005890808249842803,
+   "pictureLight": 0.6378961354401838,
+   "blindArea": 0.0006790123456790123,
+   "items": [
+    {
+     "name": "wall_plaster_gray",
+     "reason": "picture",
+     "area": 0.27056327160493826,
+     "light": 0.3992104299311593
+    },
+    {
+     "name": "wall_plaster_cream",
+     "reason": "picture",
+     "area": 0.20652777777777778,
+     "light": 0.20223136615004625
+    },
+    {
+     "name": "alley_floor_asphalt",
+     "reason": "picture",
+     "area": 0.0857175925925926,
+     "light": 0.02262218172467046
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.03371913580246914,
+     "light": 0.007636934343507226
+    },
+    {
+     "name": "neon_vsign_far_2",
+     "reason": "self-lit",
+     "area": 0.0006790123456790123,
+     "light": 0.005890808249842803
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.006327160493827161,
+     "light": 0.0027063552951800936
+    },
+    {
+     "name": "wall_tile_beige",
+     "reason": "picture",
+     "area": 0.0036496913580246915,
+     "light": 0.001377944694689866
+    },
+    {
+     "name": "sidewalk_paving",
+     "reason": "picture",
+     "area": 0.005887345679012346,
+     "light": 0.0012822211954484765
+    },
+    {
+     "name": "road_asphalt",
+     "reason": "picture",
+     "area": 0.003757716049382716,
+     "light": 0.0008287021054821118
+    }
+   ]
+  },
+  {
+   "t": 6,
+   "style": "semi",
+   "blindLight": 0.02453875923384302,
+   "pictureLight": 0.6834294357620598,
+   "blindArea": 0.0027469135802469136,
+   "items": [
+    {
+     "name": "wall_plaster_cream",
+     "reason": "picture",
+     "area": 0.27371913580246915,
+     "light": 0.38209707422504074
+    },
+    {
+     "name": "wall_plaster_gray",
+     "reason": "picture",
+     "area": 0.2085108024691358,
+     "light": 0.25644407419607107
+    },
+    {
+     "name": "neon_vsign_far_3",
+     "reason": "self-lit",
+     "area": 0.0013040123456790123,
+     "light": 0.016134898936330324
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.025532407407407406,
+     "light": 0.009510016318269837
+    },
+    {
+     "name": "wall_tile_white",
+     "reason": "picture",
+     "area": 0.008433641975308642,
+     "light": 0.00943975865554437
+    },
+    {
+     "name": "neon_vsign_far_2",
+     "reason": "self-lit",
+     "area": 0.0014429012345679012,
+     "light": 0.008403860297512698
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.03638888888888889,
+     "light": 0.0076711881408172014
+    },
+    {
+     "name": "wall_tile_beige",
+     "reason": "picture",
+     "area": 0.019436728395061727,
+     "light": 0.0071233720544022295
+    },
+    {
+     "name": "alley_floor_asphalt",
+     "reason": "picture",
+     "area": 0.04381172839506173,
+     "light": 0.004424223489485709
+    },
+    {
+     "name": "sidewalk_paving",
+     "reason": "picture",
+     "area": 0.033117283950617284,
+     "light": 0.0037395377231309052
+    },
+    {
+     "name": "road_asphalt",
+     "reason": "picture",
+     "area": 0.019166666666666665,
+     "light": 0.0029801909592975513
+    }
+   ]
+  },
+  {
+   "t": 8,
+   "style": "semi",
+   "blindLight": 0.01689939677825856,
+   "pictureLight": 0.08881146003199124,
+   "blindArea": 0.0028086419753086418,
+   "items": [
+    {
+     "name": "wall_tile_white",
+     "reason": "picture",
+     "area": 0.061921296296296294,
+     "light": 0.03432237116388419
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.07485339506172839,
+     "light": 0.022994897946582986
+    },
+    {
+     "name": "road_asphalt",
+     "reason": "picture",
+     "area": 0.21263888888888888,
+     "light": 0.014682143091563132
+    },
+    {
+     "name": "neon_vsign_far_3",
+     "reason": "self-lit",
+     "area": 0.0010648148148148149,
+     "light": 0.009508182215944459
+    },
+    {
+     "name": "sidewalk_paving",
+     "reason": "picture",
+     "area": 0.0687962962962963,
+     "light": 0.009233016932561842
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.04266203703703704,
+     "light": 0.007579030897399083
+    },
+    {
+     "name": "neon_vsign_far_2",
+     "reason": "self-lit",
+     "area": 0.001743827160493827,
+     "light": 0.007391214562314102
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "style": "semi",
+   "blindLight": 0.051630615649844454,
+   "pictureLight": 0.07838917075803965,
+   "blindArea": 0.007391975308641975,
+   "items": [
+    {
+     "name": "wall_tile_white",
+     "reason": "picture",
+     "area": 0.07571759259259259,
+     "light": 0.03846398208293014
+    },
+    {
+     "name": "neon_vsign_far_4",
+     "reason": "self-lit",
+     "area": 0.002368827160493827,
+     "light": 0.022408212106284107
+    },
+    {
+     "name": "neon_vsign_far_3",
+     "reason": "self-lit",
+     "area": 0.0022453703703703702,
+     "light": 0.018409770703723946
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.0517283950617284,
+     "light": 0.015764142141897333
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.07881172839506173,
+     "light": 0.012265095535152261
+    },
+    {
+     "name": "neon_vsign_far_2",
+     "reason": "self-lit",
+     "area": 0.002777777777777778,
+     "light": 0.010812632839836403
+    },
+    {
+     "name": "sidewalk_paving",
+     "reason": "picture",
+     "area": 0.029236111111111112,
+     "light": 0.00619222040326667
+    },
+    {
+     "name": "road_asphalt",
+     "reason": "picture",
+     "area": 0.04905092592592593,
+     "light": 0.005703730594793247
+    }
+   ]
+  },
+  {
+   "t": 11.967,
+   "style": "semi",
+   "blindLight": 0.0704185774935941,
+   "pictureLight": 0.0695525155330014,
+   "blindArea": 0.008927469135802469,
+   "items": [
+    {
+     "name": "wall_tile_white",
+     "reason": "picture",
+     "area": 0.12040895061728395,
+     "light": 0.04409407930678874
+    },
+    {
+     "name": "neon_vsign_far_3",
+     "reason": "self-lit",
+     "area": 0.003449074074074074,
+     "light": 0.02632025201390864
+    },
+    {
+     "name": "neon_vsign_far_4",
+     "reason": "self-lit",
+     "area": 0.0022608024691358024,
+     "light": 0.01983730966345105
+    },
+    {
+     "name": "neon_vsign_far_5",
+     "reason": "self-lit",
+     "area": 0.0016203703703703703,
+     "light": 0.014387090836119372
+    },
+    {
+     "name": "wall_brick",
+     "reason": "picture",
+     "area": 0.09660493827160493,
+     "light": 0.01221240016789521
+    },
+    {
+     "name": "wall_concrete_dark",
+     "reason": "picture",
+     "area": 0.06027006172839506,
+     "light": 0.010227381268726413
+    },
+    {
+     "name": "lamp_led_street",
+     "reason": "self-lit",
+     "area": 0.0007175925925925926,
+     "light": 0.00686533518008366
+    },
+    {
+     "name": "wall_tile_beige",
+     "reason": "picture",
+     "area": 0.02020833333333333,
+     "light": 0.0030186547895910344
+    },
+    {
+     "name": "neon_vsign_far_6",
+     "reason": "self-lit",
+     "area": 0.0008796296296296296,
+     "light": 0.003008589800031376
+    }
+   ]
+  }
+ ]
+}

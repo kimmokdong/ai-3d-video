@@ -1,0 +1,9 @@
+{
+ "$comment": "소리 설계(references/sound-guide.md). sfx:경로 = 스킬 번들 CC0 효과음. 큐마다 layer: content(내용 소리) | style(스타일 소리). node <스킬>/scripts/sound.js <프로젝트> 로 out/sound/mix.wav 생성",
+ "mode": "music-sfx",
+ "target": { "lufs": -16, "truePeak": -4 },
+ "music": null,
+ "ambience": [],
+ "cues": [],
+ "voice": []
+}

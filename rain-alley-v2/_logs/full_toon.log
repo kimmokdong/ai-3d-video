@@ -1,0 +1,89 @@
+[정보] Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+
+[진행] upgrade_semi — EEVEE(세미리얼 고품질)
+[정보] 노출 자동 보정 +0.694 EV (Three.js 기준 프레임 밝기에 맞춤) · 저해상도 프레임당 2.528s
+  [진행] GLB 가져옴: 오브젝트 240개
+  [진행] 애니메이션 채널 적용: 노드 240개 중 움직이는 것 2개, 누락 0개
+  [진행] 형태 다듬기: 장소 urban · 디테일 none
+  [진행] 형태 다듬기: 재질 미세 디테일 제거(깨끗한 면) ×166
+  [진행] 저장: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\scene_upgrade_semi.blend
+  [진행] 렌더 1/360 (프레임 0) · 경과 11.2s · 프레임당 11.17s
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 15/360 (프레임 14) · 경과 151.7s · 프레임당 10.11s
+  Error: S
+  Error: Sha
+  [진행] 렌더 30/360 (프레임 29) · 경과 313.2s · 프레임당 10.44s
+  Error: Shado
+  Error: Shadow bu
+  [진행] 렌더 45/360 (프레임 44) · 경과 482.3s · 프레임당 10.72s
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 60/360 (프레임 59) · 경과 660.6s · 프레임당 11.01s
+  Error: S
+  [진행] 렌더 75/360 (프레임 74) · 경과 833.4s · 프레임당 11.11s
+  Error: Sha
+  Error: Shado
+  [진행] 렌더 90/360 (프레임 89) · 경과 1005.8s · 프레임당 11.18s
+  Error: Shadow 
+  Error: Shadow bu
+  [진행] 렌더 105/360 (프레임 104) · 경과 1166.7s · 프레임당 11.11s
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 120/360 (프레임 119) · 경과 1332.8s · 프레임당 11.11s
+  Error: S
+  [진행] 렌더 135/360 (프레임 134) · 경과 1501.1s · 프레임당 11.12s
+  Error: Sha
+  Error: Shado
+  [진행] 렌더 150/360 (프레임 149) · 경과 1694.1s · 프레임당 11.29s
+  Error: Shadow 
+  Error: Shadow bu
+  [진행] 렌더 165/360 (프레임 164) · 경과 1893.5s · 프레임당 11.48s
+  Error: Shadow buff
+  Error: S
+  [진행] 렌더 180/360 (프레임 179) · 경과 2091.2s · 프레임당 11.62s
+  Error: Sha
+  Error: Shado
+  Error: Shadow 
+  [진행] 렌더 195/360 (프레임 194) · 경과 2286.9s · 프레임당 11.73s
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 210/360 (프레임 209) · 경과 2511.9s · 프레임당 11.96s
+  Error: S
+  Error: Sha
+  Error: Shado
+  [진행] 렌더 225/360 (프레임 224) · 경과 2747.9s · 프레임당 12.21s
+  Error: Shadow 
+  Error: Shadow bu
+  [진행] 렌더 240/360 (프레임 239) · 경과 2973.7s · 프레임당 12.39s
+  Error:
+  [진행] 렌더 255/360 (프레임 254) · 경과 3204.6s · 프레임당 12.57s
+  Error: S
+  Error: Sha
+  Error: Shado
+  [진행] 렌더 270/360 (프레임 269) · 경과 3433.3s · 프레임당 12.72s
+  Error: Shadow 
+  [진행] 렌더 285/360 (프레임 284) · 경과 3647.0s · 프레임당 12.80s
+  Error:
+  Error: S
+  Error: Sha
+  [진행] 렌더 300/360 (프레임 299) · 경과 3871.0s · 프레임당 12.90s
+  Error: Shado
+  Error: Shadow 
+  [진행] 렌더 315/360 (프레임 314) · 경과 4094.2s · 프레임당 13.00s
+  Error: Shadow bu
+  Error: Shadow buff
+  Error:
+  [진행] 렌더 330/360 (프레임 329) · 경과 4313.5s · 프레임당 13.07s
+  Error: S
+  Error: Sha
+  [진행] 렌더 345/360 (프레임 344) · 경과 4534.0s · 프레임당 13.14s
+  Error: Shado
+  Error: Shadow 
+  Error: Shadow bu
+  [진행] 렌더 360/360 (프레임 359) · 경과 4759.3s · 프레임당 13.22s
+  [완료] 요약: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\upgrade_semi\summary.json
+[소리] blender-upgrade_semi.mp4: -17.2 LUFS · 실제 피크 -4.4 dBFS · 모노 -17.2 LUFS / -4.4 dBFS · 통합 음량 -17.2 LUFS (목표 -16±1)
+[완료] C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\out\blender-upgrade_semi.mp4
+[결과] upgrade_semi: 4781초 (프레임당 13.22s, GPU) · C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\out\blender-upgrade_semi.mp4 · C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\scene_upgrade_semi.blend
+[다음] 비교 보고서: node "C:\Users\hyunseung\Desktop\3d video\ai-3d-motion-director\scripts\compare.js" "C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon"

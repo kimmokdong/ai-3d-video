@@ -5,7 +5,8 @@ import { EASE } from './ease.js';
 /** 스타일 목록. id 는 scene.js meta.style 값, name 은 사용자에게 보이는 이름. */
 export const STYLES = {
   semi:      { name: '세미리얼', desc: '실제에 가까운 재질과 빛, 다큐멘터리처럼 낮고 느린 카메라' },
-  toon:      { name: '애니메이션풍', desc: '선명한 색과 외곽선, 통통 튀는 등장과 말풍선' },
+  toon:      { name: '3D 카툰', desc: '선명한 색과 외곽선, 통통 튀는 등장과 말풍선' },
+  anime:     { name: '일본 애니메이션풍', desc: '사실적인 형태를 그림처럼 칠한 배경화 — 2단 칠, 하늘빛 그림자, 뭉게구름, 대기 원근' },
   miniature: { name: '미니어처 모형', desc: '책상 위 모형처럼 내려다보는 시점, 앞뒤가 흐린 틸트시프트' },
   iso:       { name: '아이소메트릭', desc: '원근 없는 고정 각도의 도식, 구역 강조와 이름표' },
 };
@@ -47,7 +48,7 @@ export function gridPath(cells, { t0 = 0, move = 0.28, hold = 0.12, y = 0, grid 
   return keys;
 }
 
-/** 통통 튀는 등장(애니메이션풍): 눌렸다(squash) 늘어났다(stretch) 정착. base = 최종 scale [x,y,z]. visible 키도 넣는다. */
+/** 통통 튀는 등장(3D 카툰): 눌렸다(squash) 늘어났다(stretch) 정착. base = 최종 scale [x,y,z]. visible 키도 넣는다. */
 export function bounceIn(tl, id, { t = 0, dur = 0.55, base = [1, 1, 1], amount = 0.28 } = {}) {
   const [x, y, z] = base, a = amount;
   tl.key(id, 'visible', [[0, false], [t, true]]);
@@ -59,7 +60,7 @@ export function bounceIn(tl, id, { t = 0, dur = 0.55, base = [1, 1, 1], amount =
   ]);
 }
 
-/** 이동 중 찌그러짐(애니메이션풍): 출발·도착 순간 진행 방향으로 늘었다 줄었다. axis 0=x,2=z */
+/** 이동 중 찌그러짐(3D 카툰): 출발·도착 순간 진행 방향으로 늘었다 줄었다. axis 0=x,2=z */
 export function squashMove(tl, id, { t0, t1, base = [1, 1, 1], axis = 0, amount = 0.18 } = {}) {
   const s = (k) => base.map((v, i) => (i === axis ? v * (1 + k) : i === 1 ? v * (1 - k * 0.6) : v));
   tl.key(id, 'scale', [[t0 - 0.12, base], [t0, s(-amount), 'outQuad'], [t0 + 0.18, s(amount), 'outQuad'], [t0 + 0.45, base, 'outBack'],

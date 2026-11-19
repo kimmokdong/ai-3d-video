@@ -1,0 +1,94 @@
+{
+ "$comment": "자동 생성(_shared/sync.js): 내용 소리(layer content) = content.js CONTENT.sound, 스타일 소리(layer style) = sync.js STYLE_SOUND",
+ "mode": "music-sfx",
+ "duration": 12,
+ "target": {
+  "lufs": -16,
+  "truePeak": -4
+ },
+ "music": {
+  "file": "../_shared/sound/music_neon.wav",
+  "title": "비 오는 밤 신스 패드",
+  "artist": "Agent Audio(Stable Audio 3 Medium) 생성",
+  "source": "AI 생성(이 프로젝트용)",
+  "license": "AI 생성 — 이 프로젝트 안에서만",
+  "gain": -10,
+  "fadeIn": 1.2,
+  "fadeOut": 1.6,
+  "start": 0,
+  "offset": 0,
+  "layer": "style"
+ },
+ "ambience": [
+  {
+   "file": "../_shared/sound/rain_alley.wav",
+   "start": 0,
+   "end": 12,
+   "gain": -6,
+   "fade": 0.6,
+   "title": "골목의 비·물받이 소리",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "layer": "content"
+  },
+  {
+   "file": "../_shared/sound/street_rain.wav",
+   "start": 4.4,
+   "end": 12,
+   "gain": -7,
+   "fade": 1.6,
+   "title": "빗속 번화가 먼 소음",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "layer": "content"
+  }
+ ],
+ "cues": [
+  {
+   "t": 1.15,
+   "type": "neon",
+   "sound": "../_shared/sound/neon_buzz.wav",
+   "gain": -9,
+   "dur": 1.4,
+   "desc": "골목 BAR 간판 지직",
+   "layer": "content",
+   "title": "네온 지직",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만"
+  },
+  {
+   "t": 5,
+   "type": "car",
+   "sound": "../_shared/sound/car_wet_pass.wav",
+   "gain": -3,
+   "dur": 3.6,
+   "desc": "빈 택시가 젖은 길을 지나감",
+   "layer": "content",
+   "title": "젖은 길 차 지나감",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만"
+  },
+  {
+   "t": 6.3,
+   "type": "build_up",
+   "sound": "sfx:riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "gain": -22,
+   "dur": 1.4,
+   "desc": "번화가가 열리기 직전 반짝임",
+   "layer": "style"
+  },
+  {
+   "t": 7.7,
+   "type": "reveal",
+   "sound": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "gain": -20,
+   "desc": "불빛이 한꺼번에 보이는 순간",
+   "layer": "style"
+  }
+ ],
+ "voice": []
+}

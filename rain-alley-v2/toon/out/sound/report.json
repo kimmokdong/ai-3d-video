@@ -1,0 +1,199 @@
+{
+ "mode": "music-sfx",
+ "modeName": "음악·효과음만",
+ "duration": 12,
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "mix": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\sound\\mix.wav",
+  "lufs": -16.2,
+  "lra": 3.2,
+  "truePeak": -4.9,
+  "mono": {
+   "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\sound\\mix.wav",
+   "lufs": -16.2,
+   "lra": 3.2,
+   "truePeak": -4.9
+  }
+ },
+ "issues": [],
+ "warnings": [],
+ "cues": [
+  {
+   "k": 0,
+   "t": 1.15,
+   "at": 1.15,
+   "dur": 1.4,
+   "type": "neon",
+   "desc": "골목 BAR 간판 지직",
+   "ref": "../_shared/sound/neon_buzz.wav",
+   "gain": -9,
+   "scene": ""
+  },
+  {
+   "k": 1,
+   "t": 1.2,
+   "at": 1.2,
+   "dur": 0.262,
+   "type": "appear",
+   "desc": "말풍선 \"지직…\"",
+   "ref": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -12,
+   "scene": ""
+  },
+  {
+   "k": 2,
+   "t": 5,
+   "at": 5,
+   "dur": 3.6,
+   "type": "car",
+   "desc": "빈 택시가 젖은 길을 지나감",
+   "ref": "../_shared/sound/car_wet_pass.wav",
+   "gain": -3,
+   "scene": ""
+  },
+  {
+   "k": 3,
+   "t": 5.3,
+   "at": 5.3,
+   "dur": 0.262,
+   "type": "appear",
+   "desc": "말풍선 \"촤악~\"",
+   "ref": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "gain": -12,
+   "scene": ""
+  },
+  {
+   "k": 4,
+   "t": 6.6,
+   "at": 6.533,
+   "dur": 0.426,
+   "type": "scene_cut",
+   "desc": "골목 밖으로 휙",
+   "ref": "sfx:kit/whoosh.ogg",
+   "gain": -14,
+   "scene": ""
+  },
+  {
+   "k": 5,
+   "t": 7.4,
+   "at": 7.4,
+   "dur": 0.116,
+   "type": "reveal",
+   "desc": "번화가 짠",
+   "ref": "sfx:kit/pop.ogg",
+   "gain": -12,
+   "scene": ""
+  }
+ ],
+ "used": [
+  {
+   "role": "음악",
+   "ref": "../_shared/sound/music_neon.wav",
+   "title": "비 오는 밤 신스 패드",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "환경음",
+   "ref": "../_shared/sound/rain_alley.wav",
+   "title": "골목의 비·물받이 소리",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "환경음",
+   "ref": "../_shared/sound/street_rain.wav",
+   "title": "빗속 번화가 먼 소음",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/neon_buzz.wav",
+   "title": "네온 지직",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "title": "fs-258269-mouth-pop.ogg",
+   "creator": "jcallison via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/jcallison/sounds/258269/",
+   "license": "CC0 1.0",
+   "credit": "jcallison via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/car_wet_pass.wav",
+   "title": "젖은 길 차 지나감",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:pop/fs-258269-mouth-pop.ogg",
+   "title": "fs-258269-mouth-pop.ogg",
+   "creator": "jcallison via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/jcallison/sounds/258269/",
+   "license": "CC0 1.0",
+   "credit": "jcallison via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/whoosh.ogg",
+   "title": "Whoosh",
+   "creator": "qubodup",
+   "source": "https://freesound.org/people/qubodup/sounds/60013/",
+   "license": "CC0 1.0",
+   "credit": "\"Whoosh\" by qubodup (https://freesound.org/people/qubodup/sounds/60013/), CC0"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:kit/pop.ogg",
+   "title": "POP SFX Neutral",
+   "creator": "ethernel0",
+   "source": "https://freesound.org/people/ethernel0/sounds/776016/",
+   "license": "CC0 1.0",
+   "credit": "\"POP SFX Neutral\" by ethernel0 (https://freesound.org/people/ethernel0/sounds/776016/), CC0"
+  }
+ ],
+ "risky": [
+  {
+   "t": 5,
+   "why": "빈 택시가 젖은 길을 지나감 (car_wet_pass.wav, -3dB, 3.6s)"
+  },
+  {
+   "t": 1.15,
+   "why": "골목 BAR 간판 지직 (neon_buzz.wav, -9dB, 1.4s)"
+  },
+  {
+   "t": 1.2,
+   "why": "말풍선 \"지직…\" (fs-258269-mouth-pop.ogg, -12dB, 0.262s)"
+  },
+  {
+   "t": 5.3,
+   "why": "말풍선 \"촤악~\" (fs-258269-mouth-pop.ogg, -12dB, 0.262s)"
+  },
+  {
+   "t": 7.4,
+   "why": "번화가 짠 (pop.ogg, -12dB, 0.116s)"
+  }
+ ],
+ "mixFile": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\sound\\mix.wav",
+ "waveform": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\sound\\waveform.png"
+}

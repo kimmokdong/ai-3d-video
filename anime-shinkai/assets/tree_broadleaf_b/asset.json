@@ -1,0 +1,50 @@
+{
+  "id": "tree_broadleaf_b",
+  "name": "활엽수 B",
+  "kind": "nature",
+  "tags": [
+    "tree",
+    "outdoor"
+  ],
+  "styles": [
+    "semi"
+  ],
+  "grade": 2,
+  "up": "+Y",
+  "front": "+Z",
+  "origin": "바닥 중심",
+  "animation": "none",
+  "source": {
+    "type": "blender-script",
+    "script": "_src/make_tree.py",
+    "args": "--seed 2",
+    "blender": "5.2.2 LTS"
+  },
+  "textures": [
+    {
+      "name": "Bark016",
+      "from": "ambientCG",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/a/Bark016"
+    },
+    {
+      "name": "LeafSet010",
+      "from": "ambientCG",
+      "license": "CC0 1.0",
+      "url": "https://ambientcg.com/a/LeafSet010"
+    }
+  ],
+  "license": "CC0 1.0 (스크립트 생성물, 텍스처 CC0)",
+  "version": 1,
+  "limits": "수관이 다소 성기며 내부 음영은 정점 색 근사이다.",
+  "size": {
+    "x": 7.496059238883973,
+    "y": 8.714415818122228,
+    "z": 7.036031888858389
+  },
+  "triangles": 28732,
+  "materials": 2,
+  "fileBytes": 3337492,
+  "alpha": "mask",
+  "sha256": "3916d7157273a0d9d54e37292160755d32e3c73b0db89a031b29af07324fcc0c"
+}

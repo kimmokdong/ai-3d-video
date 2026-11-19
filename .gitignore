@@ -24,3 +24,15 @@ experiments/**/assets/
 experiments/**/.tmp/
 experiments/**/*.mp4
 !experiments/**/compare_*.mp4
+
+# 실험 4: 영상용 개별 프레임
+experiments/**/frames_anime/
+
+# 2026-11-20: 시험 프로젝트의 다시 만들 수 있는 큰 파일
+**/blender/scene_upgrade_draft.blend
+anime-shinkai/out/shinkai_full/
+# 내보내기(GLB·기준 프레임·환경 HDR)는 blender-upgrade.js 가 scene.js 에서 다시 만든다
+rain-alley-v2/*/export/
+rain-neon/*/export/
+anime-shinkai/export/
+anime-paper-plane/export/

@@ -119,7 +119,7 @@ main(async () => {
     : ['', '## 직접 확인한 차이', '', '(비교 시트를 열어 보고 out/transfer-notes.md 에 적은 뒤 compare.js 를 다시 실행)', ''].join('\n');
   await fs.writeFile(path.join(paths.outDir, 'transfer-report.md'), md + notes, 'utf8');
   for (const [tag, r] of Object.entries(report.tags)) {
-    console.log(`[${r.label}] 위치 오차 평균 ${r.centerErrMeanPx}px / 최대 ${r.centerErrMaxPx}px · 가시성 불일치 ${r.visibilityMismatch} · 노드 누락 ${r.nodesMissing.length} · ${r.video ? (r.video.timingOk ? '영상 타이밍 일치' : '영상 타이밍 불일치!') : '영상 없음'}`);
+    console.log(`[${r.label}] 위치 오차 ${r.centerErrMeanPx == null ? '잴 물체 없음(important:true 로 등록한 물체가 없어 위치 비교를 건너뜀 — 주인공에 important 를 붙이면 잰다)' : `평균 ${r.centerErrMeanPx}px / 최대 ${r.centerErrMaxPx}px`} · 가시성 불일치 ${r.visibilityMismatch} · 노드 누락 ${r.nodesMissing.length} · ${r.video ? (r.video.timingOk ? '영상 타이밍 일치' : '영상 타이밍 불일치!') : '영상 없음'}`);
     console.log(`   비교판: ${r.sheet}`);
   }
   if (report.finalSheet) console.log(`[최종 비교판] ${report.finalSheet}`);

@@ -1,0 +1,155 @@
+{
+ "mode": "music-sfx",
+ "modeName": "음악·효과음만",
+ "duration": 12,
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "mix": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\anime\\out\\sound\\mix.wav",
+  "lufs": -16.2,
+  "lra": 3.5,
+  "truePeak": -4.9,
+  "mono": {
+   "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\anime\\out\\sound\\mix.wav",
+   "lufs": -16.2,
+   "lra": 3.5,
+   "truePeak": -4.9
+  }
+ },
+ "issues": [],
+ "warnings": [],
+ "cues": [
+  {
+   "k": 0,
+   "t": 1.15,
+   "at": 1.15,
+   "dur": 1.4,
+   "type": "neon",
+   "desc": "골목 BAR 간판 지직",
+   "ref": "../_shared/sound/neon_buzz.wav",
+   "gain": -9,
+   "scene": ""
+  },
+  {
+   "k": 1,
+   "t": 5,
+   "at": 5,
+   "dur": 3.6,
+   "type": "car",
+   "desc": "빈 택시가 젖은 길을 지나감",
+   "ref": "../_shared/sound/car_wet_pass.wav",
+   "gain": -3,
+   "scene": ""
+  },
+  {
+   "k": 2,
+   "t": 6.3,
+   "at": 6.3,
+   "dur": 1.4,
+   "type": "build_up",
+   "desc": "번화가가 열리기 직전 반짝임",
+   "ref": "sfx:riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "gain": -22,
+   "scene": ""
+  },
+  {
+   "k": 3,
+   "t": 7.7,
+   "at": 7.7,
+   "dur": 0.695,
+   "type": "reveal",
+   "desc": "불빛이 한꺼번에 보이는 순간",
+   "ref": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "gain": -20,
+   "scene": ""
+  }
+ ],
+ "used": [
+  {
+   "role": "음악",
+   "ref": "../_shared/sound/music_neon.wav",
+   "title": "비 오는 밤 신스 패드",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "환경음",
+   "ref": "../_shared/sound/rain_alley.wav",
+   "title": "골목의 비·물받이 소리",
+   "creator": "Agent Audio(Stable Audio 3 Medium) 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "환경음",
+   "ref": "../_shared/sound/street_rain.wav",
+   "title": "빗속 번화가 먼 소음",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/neon_buzz.wav",
+   "title": "네온 지직",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "../_shared/sound/car_wet_pass.wav",
+   "title": "젖은 길 차 지나감",
+   "creator": "Agent Audio 생성",
+   "source": "AI 생성(이 프로젝트용)",
+   "license": "AI 생성 — 이 프로젝트 안에서만",
+   "credit": ""
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "title": "fs-464250-echo-chromatic-riser-wav.ogg",
+   "creator": "DylanTheFish via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/DylanTheFish/sounds/464250/",
+   "license": "CC0 1.0",
+   "credit": "DylanTheFish via Freesound (CC0; credit optional)"
+  },
+  {
+   "role": "효과음",
+   "ref": "sfx:ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "title": "fs-571513-soft-notifications-bell-ding-d.ogg",
+   "creator": "LegitCheese via Freesound (CC0; credit optional)",
+   "source": "https://freesound.org/people/LegitCheese/sounds/571513/",
+   "license": "CC0 1.0",
+   "credit": "LegitCheese via Freesound (CC0; credit optional)"
+  }
+ ],
+ "risky": [
+  {
+   "t": 5,
+   "why": "빈 택시가 젖은 길을 지나감 (car_wet_pass.wav, -3dB, 3.6s)"
+  },
+  {
+   "t": 1.15,
+   "why": "골목 BAR 간판 지직 (neon_buzz.wav, -9dB, 1.4s)"
+  },
+  {
+   "t": 7.7,
+   "why": "불빛이 한꺼번에 보이는 순간 (fs-571513-soft-notifications-bell-ding-d.ogg, -20dB, 0.695s)"
+  },
+  {
+   "t": 6.3,
+   "why": "번화가가 열리기 직전 반짝임 (fs-464250-echo-chromatic-riser-wav.ogg, -22dB, 1.4s)"
+  }
+ ],
+ "mixFile": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\anime\\out\\sound\\mix.wav",
+ "waveform": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\anime\\out\\sound\\waveform.png"
+}

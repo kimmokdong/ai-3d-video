@@ -1,0 +1,30 @@
+{
+  "transform_max_error": 0.0,
+  "tracked_objects": 478,
+  "samples": 48,
+  "engine": "BLENDER_EEVEE",
+  "motion_blur": false,
+  "options": {
+    "cell": true,
+    "lines": true,
+    "background": false,
+    "kuwahara": false,
+    "glow": false,
+    "diffusion": false,
+    "flare": false,
+    "grade": false,
+    "vignette": false,
+    "grain": false
+  },
+  "frames": [
+    60
+  ],
+  "width": 1920,
+  "height": 1080,
+  "render_seconds": 4.820336699980544,
+  "seconds_per_frame": 4.820336699980544,
+  "per_frame_seconds": [
+    4.820336699980544
+  ],
+  "warm_seconds_per_frame": 0.0
+}

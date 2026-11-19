@@ -94,3 +94,39 @@ export async function sky(ctx, { elevation = 30, azimuth = 200, turbidity = 6, r
   if (exposure !== undefined) ctx.renderer.toneMappingExposure = exposure;
   return { sun, sky: visible };
 }
+
+/**
+ * 젖은 바닥 반사(미리보기 전용 — userData.export=false, Blender 는 wet_surfaces 가 실제 반사로 처리).
+ * 실제 거울 반사를 물웅덩이 무늬(mask)·거칠기 흔들림으로 섞어 얹는다. 바닥 바로 위(1~2mm)에 수평으로 놓는다.
+ * opts: { size:[w,d], position, rotationY, strength(웅덩이 반사 세기), film(웅덩이 밖 젖은 막 반사), puddle(웅덩이 비율 0~1), scale(웅덩이 크기 m), resolution, seed }
+ */
+export async function wetReflector(ctx, id, { size = [20, 20], position = [0, 0.002, 0], rotationY = 0, strength = 0.85, film = 0.22, puddle = 0.45, scale = 2.5, resolution = 0.5, seed = 3 } = {}) {
+  const { Reflector } = await import('three/addons/objects/Reflector.js');
+  const W = ctx.renderer.domElement.width, Hh = ctx.renderer.domElement.height;
+  const geo = new THREE.PlaneGeometry(size[0], size[1]);
+  const r = new Reflector(geo, { textureWidth: Math.round(W * resolution), textureHeight: Math.round(Hh * resolution), color: 0xffffff });
+  const m = r.material;
+  m.transparent = true; m.depthWrite = false;
+  m.uniforms.uStrength = { value: strength }; m.uniforms.uFilm = { value: film }; m.uniforms.uPuddle = { value: puddle };
+  m.uniforms.uScale = { value: new THREE.Vector2(size[0] / scale, size[1] / scale) }; m.uniforms.uSeed = { value: seed };
+  m.vertexShader = m.vertexShader.replace('void main() {', 'varying vec2 vMaskUv;\nvoid main() {\n  vMaskUv = uv;');
+  m.fragmentShader = m.fragmentShader
+    .replace('void main() {', `uniform float uStrength, uFilm, uPuddle, uSeed; uniform vec2 uScale; varying vec2 vMaskUv;
+      float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21) + uSeed); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
+      void main() {`)
+    .replace(/gl_FragColor = vec4\( blendOverlay\( base\.rgb, color \), 1\.0 \);/, `vec2 q = vMaskUv * uScale;
+      float nse = vn(q) * 0.6 + vn(q * 2.7) * 0.3 + vn(q * 7.1) * 0.1;
+      float pud = smoothstep(1.0 - uPuddle - 0.04, 1.0 - uPuddle + 0.04, nse);
+      float a = mix(uFilm, uStrength, pud);
+      // 젖은 길의 반사는 세로로 길게 번지고(잔물결) 웅덩이 밖은 더 흐리다: 화면 세로 방향 여러 번 샘플 + 잔물결 흔들림
+      vec4 pu = vUv; float wob = (vn(q * 11.0 + vec2(0.0, uSeed)) - 0.5) * 0.012 * pu.w;
+      pu.x += wob; vec3 acc = vec3(0.0); float wsum = 0.0; float spread = mix(0.05, 0.012, pud) * pu.w;
+      for (int k = -4; k <= 4; k++) { float fk = float(k); float wk = 1.0 - abs(fk) / 5.0; vec4 tu = pu; tu.y += fk * spread * 0.25; acc += texture2DProj(tDiffuse, tu).rgb * wk; wsum += wk; }
+      gl_FragColor = vec4( acc / wsum, a );`);
+  r.rotation.x = -Math.PI / 2; r.rotation.z = rotationY; r.position.fromArray(position);
+  r.userData.export = false;
+  ctx.add(id, r, { upgrade: { role: 'preview-only' } });
+  return r;
+}

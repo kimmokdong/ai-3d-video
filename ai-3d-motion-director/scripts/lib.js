@@ -128,6 +128,8 @@ async function openProject(dir, { width, height, scale = 1, layer = 'beauty', br
   try {
     await page.waitForFunction(() => window.__directorReady === true, null, { timeout: 60000 });
   } catch (e) {
+    // 준비 실패 시 브라우저·서버를 닫는다 — 안 닫으면 오류를 찍고도 프로세스가 끝나지 않아 검사가 끝없이 멈춘 것처럼 보인다(2026-11-19)
+    await page.close().catch(() => {}); if (ownBrowser) await browser.close().catch(() => {}); await server.close().catch(() => {});
     throw new Error(`장면이 준비되지 않았습니다(__directorReady). 오류: ${errors.join(' | ') || e.message}`);
   }
   const meta = await page.evaluate(() => window.__director.meta);
@@ -279,7 +281,7 @@ async function imageStats(browser, buffers) {
   return r;
 }
 
-function main(fn) { fn().catch((e) => { console.error(`[오류] ${e.message}`); process.exitCode = 1; }); }
+function main(fn) { fn().catch((e) => { console.error(`[오류] ${e.message}`); process.exitCode = 1; setTimeout(() => process.exit(1), 3000).unref(); }); } // 열린 핸들이 남아도 오류면 끝낸다
 
 module.exports = { ROOT, copyDir, launchBrowser, startServer, inside, projectPaths, openProject, captureAt, setLayer, hasFFmpeg, runFFmpeg, probe,
   findBlender, runBlender, parseArgs, writeJSON, readJSON, contactSheet, imageStats, main };

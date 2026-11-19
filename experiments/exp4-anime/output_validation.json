@@ -1,0 +1,29 @@
+{
+  "A_threejs_toon.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 150,
+    "duration": 5,
+    "audio": false,
+    "validation": "ffmpeg 전체 디코딩"
+  },
+  "B2_blender_anime.mp4": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frames": 150,
+    "duration": 5,
+    "audio": false,
+    "validation": "ffmpeg 전체 디코딩"
+  },
+  "compare_AB.mp4": {
+    "width": 1920,
+    "height": 584,
+    "fps": 30,
+    "frames": 150,
+    "duration": 5,
+    "audio": false,
+    "validation": "ffmpeg 전체 디코딩"
+  }
+}

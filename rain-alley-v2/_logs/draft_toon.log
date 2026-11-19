@@ -1,0 +1,21 @@
+[정보] Blender: C:\Program Files\Blender Foundation\Blender 5.2\blender.exe
+[진행] Three.js 장면 내보내기(GLB + 채널 + 레이어)
+[브라우저] chrome / d3d11 / ANGLE (AMD, AMD Radeon RX 6750 XT (0x000073DF) Direct3D11 vs_5_0 ps_5_0, D3D11)
+[레이어] fx-add 360프레임
+[레이어] overlay 360프레임
+[완료] C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\export
+  scene.glb 10396KB · 노드 240 · 재질 166 · 조명 25 · 360프레임@30
+  합성 레이어: fx-add, overlay · 기준 프레임 0, 45, 90, 143, 195, 240, 285, 323, 359
+
+[진행] upgrade_draft — EEVEE 빠른 확인
+[정보] 노출 자동 보정 +0.712 EV (Three.js 기준 프레임 밝기에 맞춤) · 저해상도 프레임당 3.133s
+  [진행] GLB 가져옴: 오브젝트 240개
+  [진행] 애니메이션 채널 적용: 노드 240개 중 움직이는 것 2개, 누락 0개
+  [진행] 형태 다듬기: 장소 urban · 디테일 none
+  [진행] 형태 다듬기: 재질 미세 디테일 제거(깨끗한 면) ×166
+  [진행] 저장: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\scene_upgrade_draft.blend
+  [진행] 렌더 1/9 (프레임 0) · 경과 7.0s · 프레임당 6.98s
+  [진행] 렌더 9/9 (프레임 359) · 경과 56.3s · 프레임당 6.26s
+  [완료] 요약: C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\upgrade_draft\summary.json
+[결과] upgrade_draft: 63초 (프레임당 6.258s, GPU) · (영상 없음) · C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon\blender\scene_upgrade_draft.blend
+[다음] 비교 보고서: node "C:\Users\hyunseung\Desktop\3d video\ai-3d-motion-director\scripts\compare.js" "C:\Users\hyunseung\Desktop\3d video\rain-alley-v2\toon"

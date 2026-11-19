@@ -22,6 +22,8 @@ from bpy_extras.object_utils import world_to_camera_view
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai3d_presets as presets  # noqa: E402
 import ai3d_form as form  # noqa: E402
+import ai3d_realism as realism
+import ai3d_shinkai as shinkai  # noqa: E402
 
 C = Matrix.Rotation(math.radians(90.0), 4, 'X')  # Three.js 월드 → Blender 월드
 # 조명 단위 환산(Three.js 물리 단위 → Blender). 데모 장면으로 보정한 값: references/blender-transfer.md §조명
@@ -398,9 +400,16 @@ def setup_render(sc, args, manifest):
     device = 'GPU'  # EEVEE 는 항상 그래픽 카드로 그린다
     sc.render.engine = 'BLENDER_EEVEE'
     e = sc.eevee
-    e.taa_render_samples = args.samples or (16 if q == 'draft' else 96)
+    e.taa_render_samples = args.samples or (16 if q == 'draft' else 32)  # 2026-11-20: 96 은 큰 밤 장면에서 30초/프레임, 32 로 충분(rain-alley-v2 검증)
     e.use_raytracing = True  # 유리 굴절·반사에 필요(빠른 확인도 켠다)
     e.use_shadows = True
+    # 그림자 메모리: 기본 512MB 는 그림자 조명이 많으면(2026-11-20 rain-alley-v2: 24개) "Shadow buffer full" 로 일부 그림자가 조용히 빠진다
+    n_sh = sum(1 for o in sc.objects if o.type == 'LIGHT' and o.data.use_shadow)
+    pool = '512' if n_sh <= 8 else ('1024' if n_sh <= 20 else '2048')
+    try:
+        e.shadow_pool_size = pool
+    except Exception:
+        pass
     e.shadow_ray_count = 1 if q == 'draft' else 3
     e.shadow_step_count = 6 if q == 'draft' else 12
     e.use_fast_gi = q == 'semi'
@@ -520,10 +529,27 @@ def main():
     report['style'] = style
     # 형태 다듬기(references/form-refinement.md): 스타일다운 표면·미세 디테일·흩뿌림. 스타일 처리(toon 음영·외곽선)보다 먼저.
     t_form = time.time()
-    report['form_applied'] = form.apply_form(manifest, style, args.mode, ch['frames'], proj, enabled=not args.no_form)
+    # 일본 애니메이션풍(anime) = 실사 형태·재질·사실감 보강을 그대로 하고, 렌더 설정 뒤에 하늘·풀밭·색·공기 마감(ai3d_shinkai)을 얹는다
+    real = 'semi' if style == 'anime' else style
+    report['form_applied'] = form.apply_form(manifest, real, args.mode, ch['frames'], proj, enabled=not args.no_form)
     report['form_seconds'] = round(time.time() - t_form, 2)
+    # 사실감 보강(references/realism.md): 바깥 장면의 인공물 풍화·부피 구름·능선 산·풀 바람(뿌리 기준) + 튐/단색 재질 검사
+    if args.mode == 'upgrade' and real == 'semi' and not args.no_form:
+        report['realism'] = realism.apply_scene(manifest, args.quality, form.family_map(manifest),
+                                              'outdoor' if style == 'anime' and form.setting_of(manifest) == 'studio' else form.setting_of(manifest), ch['frames'])
+        for d in report['realism'].get('drift_problems', []):
+            report['warnings'].append(f"인스턴스 뿌리가 움직입니다(튐): {d[0]} 최대 {d[2]}cm")
+        for mn, frac in report['realism'].get('flat_materials', {}).items():
+            report['warnings'].append(f"단색 재질(화면 {frac * 100:.0f}%): {mn} — 역할·프리셋을 붙이거나 이름을 알아보게")
+        log('진행', f"사실감 보강: {', '.join(k for k in report['realism'] if report['realism'][k])}")
     report['style_applied'] = presets.apply_style(style, manifest, args.quality, args.mode)
+    # 3D 카툰 + 비: 실사 보강(젖은 길)을 건너뛰므로 카툰식 젖은 바닥을 따로 얹는다(2026-11-20)
+    if args.mode == 'upgrade' and style == 'toon' and ((manifest.get('look') or {}).get('weather') or '') == 'rain':
+        report['toon_wet'] = realism.toon_wet_surfaces(manifest, puddle=float((manifest.get('look') or {}).get('puddle', 0.45)))
+        log('진행', f"카툰 젖은 바닥: {report['toon_wet']}")
     device = setup_render(sc, args, manifest)
+    if args.mode == 'upgrade' and style == 'anime':
+        report['anime'] = shinkai.apply(manifest, args.quality, ch['frames'])
     report['device'] = device
     report['engine'] = sc.render.engine
     report['view'] = sc.view_settings.view_transform
@@ -561,6 +587,14 @@ def main():
         report['render_seconds'] = round(time.time() - t0, 2)
         report['seconds_per_frame'] = round((time.time() - t0) / max(1, len(frames)), 3)
         report['out'] = out
+        # 애니풍 색 쏠림 검사(2026-11-20): 가운데 프레임이 한 색상(예: 남색)으로 덮였으면 경고 — 빠른 확인(ref)에서 먼저 잡는다
+        if args.mode == 'upgrade' and style == 'anime' and frames:
+            mid = frames[len(frames) // 2]
+            ga = shinkai.grade_audit(os.path.join(out, f'{mid:05d}.png'), 0.6 if (manifest.get('anime') or {}).get('time') == 'night' else 0.75)
+            report['anime_grade'] = ga
+            if ga.get('warn'):
+                report['warnings'].append(f"애니풍 색이 한쪽으로 쏠림: 색상 {ga['top_hue_deg']}° 가 칠해진 화소의 {ga['share'] * 100:.0f}% "
+                                          f"(프레임 {mid}) — manifest.anime 의 time·glow 를 확인하고 PALETTE 를 고친다")
     report['total_seconds'] = round(time.time() - t_start, 2)
     summary = args.summary or os.path.join(proj, 'blender', f'summary_{args.quality}.json')
     os.makedirs(os.path.dirname(summary), exist_ok=True)

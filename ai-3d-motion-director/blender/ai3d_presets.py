@@ -49,6 +49,11 @@ def ensure_param_nodes(m, rec, info):
         animated = not isinstance(rec[prop], dict)
         if inp.is_linked and prop in ('color', 'roughness', 'metalness') and not animated:
             continue  # 텍스처 유지
+        tex = None
+        mul = nt.nodes.get(f'ai3d_{prop}_mul')
+        if prop == 'emissive' and (mul is not None or inp.is_linked):
+            # 발광 질감(간판 글자·창 안쪽 그림)은 유지하고 채널 색을 곱한다(2026-11-19 rain-neon: 끊으면 간판이 흰 판이 됨)
+            tex = mul.inputs[6].links[0].from_socket if mul is not None and mul.inputs[6].is_linked else linked_from(inp)
         if inp.is_linked:
             for l in list(inp.links):
                 nt.links.remove(l)
@@ -67,7 +72,17 @@ def ensure_param_nodes(m, rec, info):
                 if hasattr(m, 'thickness_mode'):
                     m.thickness_mode = 'SLAB'  # 얇은 판(유리) — 기본(SPHERE)은 화면이 크게 굴절돼 아래층이 겹쳐 보인다
         set_param(node, prop, v0)
-        nt.links.new(node.outputs[0], inp)
+        if tex is not None:
+            if mul is None:
+                mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'
+                mul.name = mul.label = f'ai3d_{prop}_mul'; mul.inputs[0].default_value = 1.0
+                mul.location = (b.location.x - 350, y)
+            if not mul.inputs[6].is_linked:
+                nt.links.new(tex, mul.inputs[6])
+            nt.links.new(node.outputs[0], mul.inputs[7])
+            nt.links.new(mul.outputs[2], inp)
+        else:
+            nt.links.new(node.outputs[0], inp)
         params[prop] = node
     op = rec.get('opacity')
     if op is not None:
@@ -782,10 +797,13 @@ def _toon_shade(m, norm):
     ramp = _node(nt, 'ShaderNodeValToRGB', (x + 680, y))
     cr = ramp.color_ramp
     cr.interpolation = 'CONSTANT'
+    # 0단(빛을 거의 못 받는 곳): 아주 어둡게 — 밤 장면이 회색 낮이 되지 않게(2026-11-19 rain-neon)
     cr.elements[0].position = 0.0
-    cr.elements[0].color = (0.43, 0.43, 0.43, 1)    # 110/255 (Three 그라데이션 1단)
-    cr.elements[1].position = 0.22
-    cr.elements[1].color = (0.725, 0.725, 0.725, 1)  # 185/255
+    cr.elements[0].color = (0.1, 0.1, 0.1, 1)
+    cr.elements[1].position = 0.05
+    cr.elements[1].color = (0.43, 0.43, 0.43, 1)    # 110/255 (Three 그라데이션 1단)
+    e2 = cr.elements.new(0.22)
+    e2.color = (0.725, 0.725, 0.725, 1)  # 185/255
     e3 = cr.elements.new(0.6)
     e3.color = (1, 1, 1, 1)
     mul = _node(nt, 'ShaderNodeMix', (x + 960, y), data_type='RGBA', blend_type='MULTIPLY')
@@ -798,7 +816,25 @@ def _toon_shade(m, norm):
     nt.links.new(div.outputs[0], ramp.inputs['Fac'])
     nt.links.new(col, mul.inputs['A'])
     nt.links.new(ramp.outputs['Color'], mul.inputs['B'])
-    nt.links.new(mul.outputs['Result'], lit.inputs['Color'])
+    # 받은 빛의 색(등불 주황·네온 분홍·달빛 파랑)을 곱한다 — 밝기는 계단, 색은 빛 그대로
+    mx = _node(nt, 'ShaderNodeMath', (x + 360, y - 160), operation='MAXIMUM'); mx.inputs[1].default_value = 1e-4
+    nt.links.new(bw.outputs[0], mx.inputs[0])
+    cmb = _node(nt, 'ShaderNodeCombineXYZ', (x + 520, y - 160))
+    for i in range(3):
+        nt.links.new(mx.outputs[0], cmb.inputs[i])
+    vd = _node(nt, 'ShaderNodeVectorMath', (x + 680, y - 160), operation='DIVIDE')
+    nt.links.new(s2r.outputs['Color'], vd.inputs[0]); nt.links.new(cmb.outputs[0], vd.inputs[1])
+    vmn = _node(nt, 'ShaderNodeVectorMath', (x + 820, y - 160), operation='MINIMUM'); vmn.inputs[1].default_value = (2.0, 2.0, 2.0)
+    nt.links.new(vd.outputs[0], vmn.inputs[0])
+    fac = _node(nt, 'ShaderNodeMath', (x + 680, y - 300), operation='MULTIPLY'); fac.inputs[1].default_value = 8.0; fac.use_clamp = True
+    nt.links.new(div.outputs[0], fac.inputs[0])
+    tint = _node(nt, 'ShaderNodeMix', (x + 960, y - 160), data_type='RGBA', blend_type='MIX')
+    tint.inputs[6].default_value = (1, 1, 1, 1)
+    nt.links.new(fac.outputs[0], tint.inputs['Factor']); nt.links.new(vmn.outputs[0], tint.inputs[7])
+    mul2 = _node(nt, 'ShaderNodeMix', (x + 1060, y), data_type='RGBA', blend_type='MULTIPLY')
+    mul2.inputs['Factor'].default_value = 1.0
+    nt.links.new(mul.outputs[2], mul2.inputs[6]); nt.links.new(tint.outputs[2], mul2.inputs[7])
+    nt.links.new(mul2.outputs[2], lit.inputs['Color'])
     shader = lit.outputs[0]
     # 발광은 그대로 더한다
     em = _node(nt, 'ShaderNodeEmission', (x + 1140, y - 180))

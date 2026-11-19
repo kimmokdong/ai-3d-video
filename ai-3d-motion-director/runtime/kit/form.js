@@ -14,6 +14,8 @@ export const FORM = {
   toon:      { round: 0.30, roundMax: 0.45, seg: 4, curve: 1.25, chunk: 1.12, surface: null,    scatter: 0,   detail: 'none' },
   miniature: { round: 0.16, roundMax: 0.12, seg: 2, curve: 0.75, chunk: 1.05, surface: 'model', scatter: 0.5, detail: 'low' },
   iso:       { round: 0,    bevel: 0.03,    seg: 1, curve: 0.5,  chunk: 1.0,  surface: null,    scatter: 0,   detail: 'none' },
+  // 애니메이션 배경풍: 형태는 사실 비례(작은 베벨, 과장 없음), 표면 노멀맵·흩뿌림은 쓰지 않는다(칠은 kit/anime.js, 풀밭은 animeGrass)
+  anime:     { round: 0.05, roundMax: 0.03, seg: 3, curve: 1.0,  chunk: 1.0,  surface: null,    scatter: 0,   detail: 'none' },
 };
 
 /** 재질·역할 → 표면 레시피 이름(미리보기·Blender 공통 이름표). references/form-refinement.md §3 의 표와 같다. */
@@ -39,7 +41,7 @@ export function formKit(ctx, style = 'semi') {
       const rule = Math.min(R.roundMax ?? 1, m * (opts.round ?? R.round));
       let r = style === 'iso' ? Math.min(R.bevel, m * 0.25)
         : opts.r == null ? rule
-          : style === 'semi' ? opts.r : Math.max(opts.r, rule);
+          : style === 'semi' || style === 'anime' ? opts.r : Math.max(opts.r, rule);
       if (opts.round === 0) r = 0;
       if (r <= 1e-4) return new THREE.BoxGeometry(w, h, d);
       return new RoundedBoxGeometry(w, h, d, R.seg, Math.min(r, m / 2) * 0.999);

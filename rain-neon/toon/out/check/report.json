@@ -1,0 +1,70 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon",
+ "meta": {
+  "title": "비 오는 골목, 네온 거리",
+  "duration": 12,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#0a0e18",
+  "exposure": 1.2,
+  "fov": 48,
+  "seed": 7,
+  "look": {
+   "environment": "night",
+   "quality": "semi",
+   "setting": "urban",
+   "weather": "rain",
+   "puddle": 0.42,
+   "mood": "비 내리는 늦은 밤, 젖은 골목 끝에서 쏟아지는 네온"
+  },
+  "style": "toon",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": null,
+  "toon": {
+   "outline": 0.03,
+   "outlineColor": "#1a1426"
+  },
+  "anime": {
+   "time": "day",
+   "threshold": 0.32,
+   "soft": 0.03,
+   "paint": 0.07,
+   "outline": 0,
+   "outlineColor": "#2c3352",
+   "bloom": 0.35,
+   "diffusion": 0.12,
+   "saturation": 1.08,
+   "vignette": 0.22,
+   "gradeWarm": "#fff6ea",
+   "gradeCool": "#e8eeff"
+  },
+  "form": {
+   "detail": "none"
+  }
+ },
+ "notes": [
+  "길이 12초 · 30fps · 1920×1080 · 장면 3개",
+  "결정성 통과 (t=6.36s 재렌더 차 0.00000)",
+  "오브젝트 65개 · 트랙 10개 · 삼각형 88,544 · 드로우콜 94"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"taxi\" 중심이 화면 밖",
+   "at": "8.4~11.9s (27샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t0_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t2_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t4_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t6_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t10_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-neon\\toon\\out\\check\\t11_97.png"
+ ]
+}

@@ -1,0 +1,616 @@
+{
+  "ShaderNodeMix": {
+    "inputs": [
+      [
+        "Factor",
+        "Factor_Float",
+        "1.0"
+      ],
+      [
+        "Factor",
+        "Factor_Vector",
+        "<bpy_float[3], NodeSocketVectorFactor.default_value>"
+      ],
+      [
+        "A",
+        "A_Float",
+        "0.0"
+      ],
+      [
+        "B",
+        "B_Float",
+        "0.0"
+      ],
+      [
+        "A",
+        "A_Vector",
+        "<bpy_float[3], NodeSocketVector.default_value>"
+      ],
+      [
+        "B",
+        "B_Vector",
+        "<bpy_float[3], NodeSocketVector.default_value>"
+      ],
+      [
+        "A",
+        "A_Color",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ],
+      [
+        "B",
+        "B_Color",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ],
+      [
+        "A",
+        "A_Rotation",
+        "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+      ],
+      [
+        "B",
+        "B_Rotation",
+        "<Euler (x=0.0000, y=0.0000, z=0.0000), order='XYZ'>"
+      ]
+    ],
+    "outputs": [
+      "Result",
+      "Result",
+      "Result",
+      "Result"
+    ]
+  },
+  "CompositorNodeMix": "Error: Node type CompositorNodeMix undefined\n",
+  "CompositorNodeMixColor": "Error: Node type CompositorNodeMixColor undefined\n",
+  "ShaderNodeTexNoise": {
+    "inputs": [
+      [
+        "Vector",
+        "Vector",
+        "<bpy_float[3], NodeSocketVector.default_value>"
+      ],
+      [
+        "W",
+        "W",
+        "0.0"
+      ],
+      [
+        "Scale",
+        "Scale",
+        "5.0"
+      ],
+      [
+        "Detail",
+        "Detail",
+        "2.0"
+      ],
+      [
+        "Roughness",
+        "Roughness",
+        "0.5"
+      ],
+      [
+        "Lacunarity",
+        "Lacunarity",
+        "2.0"
+      ],
+      [
+        "Offset",
+        "Offset",
+        "0.0"
+      ],
+      [
+        "Gain",
+        "Gain",
+        "1.0"
+      ],
+      [
+        "Distortion",
+        "Distortion",
+        "0.0"
+      ]
+    ],
+    "outputs": [
+      "Factor",
+      "Color"
+    ]
+  },
+  "CompositorNodeNoise": "Error: Node type CompositorNodeNoise undefined\n",
+  "CompositorNodeMath": "Error: Node type CompositorNodeMath undefined\n",
+  "ShaderNodeMath": {
+    "inputs": [
+      [
+        "Value",
+        "Value",
+        "0.5"
+      ],
+      [
+        "Value",
+        "Value_001",
+        "0.5"
+      ],
+      [
+        "Value",
+        "Value_002",
+        "0.5"
+      ]
+    ],
+    "outputs": [
+      "Value"
+    ]
+  },
+  "CompositorNodeRGB": {
+    "inputs": [],
+    "outputs": [
+      "Color"
+    ]
+  },
+  "CompositorNodeImage": {
+    "inputs": [],
+    "outputs": [
+      "Image",
+      "Alpha"
+    ]
+  },
+  "CompositorNodeSetAlpha": {
+    "inputs": [
+      [
+        "Image",
+        "Image",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ],
+      [
+        "Alpha",
+        "Alpha",
+        "1.0"
+      ],
+      [
+        "Type",
+        "Type",
+        "Apply Mask"
+      ]
+    ],
+    "outputs": [
+      "Image"
+    ]
+  },
+  "CompositorNodeSepRGBA": "Error: Node type CompositorNodeSepRGBA undefined\n",
+  "CompositorNodeSeparateColor": {
+    "inputs": [
+      [
+        "Image",
+        "Image",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ]
+    ],
+    "outputs": [
+      "Red",
+      "Green",
+      "Blue",
+      "Alpha"
+    ]
+  },
+  "CompositorNodeCombineColor": {
+    "inputs": [
+      [
+        "Red",
+        "Red",
+        "0.0"
+      ],
+      [
+        "Green",
+        "Green",
+        "0.0"
+      ],
+      [
+        "Blue",
+        "Blue",
+        "0.0"
+      ],
+      [
+        "Alpha",
+        "Alpha",
+        "1.0"
+      ]
+    ],
+    "outputs": [
+      "Image"
+    ]
+  },
+  "CompositorNodePosition": "Error: Node type CompositorNodePosition undefined\n",
+  "CompositorNodeTranslate": {
+    "inputs": [
+      [
+        "Image",
+        "Image",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ],
+      [
+        "X",
+        "X",
+        "0.0"
+      ],
+      [
+        "Y",
+        "Y",
+        "0.0"
+      ],
+      [
+        "Interpolation",
+        "Interpolation",
+        "Bilinear"
+      ],
+      [
+        "Extension X",
+        "Extension X",
+        "Clip"
+      ],
+      [
+        "Extension Y",
+        "Extension Y",
+        "Clip"
+      ]
+    ],
+    "outputs": [
+      "Image"
+    ]
+  },
+  "CompositorNodeScale": {
+    "inputs": [
+      [
+        "Image",
+        "Image",
+        "<bpy_float[4], NodeSocketColor.default_value>"
+      ],
+      [
+        "Type",
+        "Type",
+        "Relative"
+      ],
+      [
+        "X",
+        "X",
+        "1.0"
+      ],
+      [
+        "Y",
+        "Y",
+        "1.0"
+      ],
+      [
+        "Frame Type",
+        "Frame Type",
+        "Stretch"
+      ],
+      [
+        "Interpolation",
+        "Interpolation",
+        "Bilinear"
+      ],
+      [
+        "Extension X",
+        "Extension X",
+        "Clip"
+      ],
+      [
+        "Extension Y",
+        "Extension Y",
+        "Clip"
+      ]
+    ],
+    "outputs": [
+      "Image"
+    ]
+  },
+  "CompositorNodeGlare": [
+    {
+      "name": "Image",
+      "id": "Image",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Type",
+      "id": "Type",
+      "value": "Streaks",
+      "choices": []
+    },
+    {
+      "name": "Quality",
+      "id": "Quality",
+      "value": "Medium",
+      "choices": []
+    },
+    {
+      "name": "Threshold",
+      "id": "Highlights Threshold",
+      "value": "1.0"
+    },
+    {
+      "name": "Smoothness",
+      "id": "Highlights Smoothness",
+      "value": "0.10000000149011612"
+    },
+    {
+      "name": "Clamp",
+      "id": "Clamp Highlights",
+      "value": "False"
+    },
+    {
+      "name": "Maximum",
+      "id": "Maximum Highlights",
+      "value": "10.0"
+    },
+    {
+      "name": "Strength",
+      "id": "Strength",
+      "value": "1.0"
+    },
+    {
+      "name": "Saturation",
+      "id": "Saturation",
+      "value": "1.0"
+    },
+    {
+      "name": "Tint",
+      "id": "Tint",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Size",
+      "id": "Size",
+      "value": "0.5"
+    },
+    {
+      "name": "Streaks",
+      "id": "Streaks",
+      "value": "4"
+    },
+    {
+      "name": "Streaks Angle",
+      "id": "Streaks Angle",
+      "value": "0.0"
+    },
+    {
+      "name": "Iterations",
+      "id": "Iterations",
+      "value": "3"
+    },
+    {
+      "name": "Fade",
+      "id": "Fade",
+      "value": "0.8999999761581421"
+    },
+    {
+      "name": "Color Modulation",
+      "id": "Color Modulation",
+      "value": "0.25"
+    },
+    {
+      "name": "Diagonal",
+      "id": "Diagonal Star",
+      "value": "True"
+    },
+    {
+      "name": "Sun Position",
+      "id": "Sun Position",
+      "value": "<bpy_float[2], NodeSocketVectorFactor2D.default_value>"
+    },
+    {
+      "name": "Jitter",
+      "id": "Jitter",
+      "value": "0.0"
+    },
+    {
+      "name": "Kernel Data Type",
+      "id": "Kernel Data Type",
+      "value": "Float",
+      "choices": []
+    },
+    {
+      "name": "Kernel",
+      "id": "Float Kernel",
+      "value": "0.0"
+    },
+    {
+      "name": "Kernel",
+      "id": "Color Kernel",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    }
+  ],
+  "CompositorNodeBlur": [
+    {
+      "name": "Image",
+      "id": "Image",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Size",
+      "id": "Size",
+      "value": "<bpy_float[2], NodeSocketVectorPixel2D.default_value>"
+    },
+    {
+      "name": "Type",
+      "id": "Type",
+      "value": "Gaussian",
+      "choices": []
+    },
+    {
+      "name": "Extend Bounds",
+      "id": "Extend Bounds",
+      "value": "False"
+    },
+    {
+      "name": "Separable",
+      "id": "Separable",
+      "value": "True"
+    }
+  ],
+  "CompositorNodeKuwahara": [
+    {
+      "name": "Image",
+      "id": "Image",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Size",
+      "id": "Size",
+      "value": "6.0"
+    },
+    {
+      "name": "Type",
+      "id": "Type",
+      "value": "Anisotropic",
+      "choices": []
+    },
+    {
+      "name": "Uniformity",
+      "id": "Uniformity",
+      "value": "4"
+    },
+    {
+      "name": "Sharpness",
+      "id": "Sharpness",
+      "value": "1.0"
+    },
+    {
+      "name": "Eccentricity",
+      "id": "Eccentricity",
+      "value": "1.0"
+    },
+    {
+      "name": "High Precision",
+      "id": "High Precision",
+      "value": "False"
+    }
+  ],
+  "CompositorNodeEllipseMask": [
+    {
+      "name": "Operation",
+      "id": "Operation",
+      "value": "Add",
+      "choices": []
+    },
+    {
+      "name": "Mask",
+      "id": "Mask",
+      "value": "0.0"
+    },
+    {
+      "name": "Value",
+      "id": "Value",
+      "value": "1.0"
+    },
+    {
+      "name": "Position",
+      "id": "Position",
+      "value": "<bpy_float[2], NodeSocketVectorFactor2D.default_value>"
+    },
+    {
+      "name": "Size",
+      "id": "Size",
+      "value": "<bpy_float[2], NodeSocketVectorFactor2D.default_value>"
+    },
+    {
+      "name": "Rotation",
+      "id": "Rotation",
+      "value": "0.0"
+    }
+  ],
+  "CompositorNodeColorBalance": [
+    {
+      "name": "Image",
+      "id": "Image",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Factor",
+      "id": "Fac",
+      "value": "1.0"
+    },
+    {
+      "name": "Type",
+      "id": "Type",
+      "value": "Lift/Gamma/Gain",
+      "choices": []
+    },
+    {
+      "name": "Lift",
+      "id": "Base Lift",
+      "value": "0.0"
+    },
+    {
+      "name": "Lift",
+      "id": "Color Lift",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Gamma",
+      "id": "Base Gamma",
+      "value": "1.0"
+    },
+    {
+      "name": "Gamma",
+      "id": "Color Gamma",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Gain",
+      "id": "Base Gain",
+      "value": "1.0"
+    },
+    {
+      "name": "Gain",
+      "id": "Color Gain",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Offset",
+      "id": "Base Offset",
+      "value": "0.0"
+    },
+    {
+      "name": "Offset",
+      "id": "Color Offset",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Power",
+      "id": "Base Power",
+      "value": "1.0"
+    },
+    {
+      "name": "Power",
+      "id": "Color Power",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Slope",
+      "id": "Base Slope",
+      "value": "1.0"
+    },
+    {
+      "name": "Slope",
+      "id": "Color Slope",
+      "value": "<bpy_float[4], NodeSocketColor.default_value>"
+    },
+    {
+      "name": "Temperature",
+      "id": "Input Temperature",
+      "value": "6500.0"
+    },
+    {
+      "name": "Tint",
+      "id": "Input Tint",
+      "value": "10.0"
+    },
+    {
+      "name": "Temperature",
+      "id": "Output Temperature",
+      "value": "6500.0"
+    },
+    {
+      "name": "Tint",
+      "id": "Output Tint",
+      "value": "10.0"
+    }
+  ]
+}

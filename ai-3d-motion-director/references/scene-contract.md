@@ -6,19 +6,21 @@
 ## 1. 모양
 ```js
 import { mat } from './runtime/kit/materials.js';
-import { studio, ground, threePoint, fog } from './runtime/kit/env.js';
+import { studio, ground, threePoint, fog, wetReflector } from './runtime/kit/env.js';  // wetReflector: 젖은 바닥 반사(미리보기 전용, 세로로 번지는 반사)
 import { orbit, spline, breathe } from './runtime/kit/camera.js';
 import { explode, popIn, popOut, fadeOverlay } from './runtime/kit/motion.js';
-import { particles, glow, ring } from './runtime/kit/fx.js';
+import { particles, glow, ring, rain } from './runtime/kit/fx.js';      // rain(ctx, id, { box, count, speed, wind, splashes, groundY }) — 빗줄기 + 바닥 파문(효과 레이어)
 import { phase, smoothstep, lerp } from './runtime/kit/ease.js';
+import { litKit } from './runtime/kit/lit.js';             // 간판·화면·진열창·실내를 형태별로(스타일 사각지대 방지)
 
 export default {
   meta: { title, duration, fps: 30, aspect: '16:9', background: '#0d1015', fov: 35, exposure: 1,
-          style: 'semi' | 'toon' | 'miniature' | 'iso',          // references/styles.md (기본 semi)
+          style: 'semi' | 'toon' | 'anime' | 'miniature' | 'iso', // references/styles.md (기본 semi)
+          anime: { time: 'day' },                                  // (anime) 팔레트 day|sunset|night, threshold·soft·paint·outline·bloom·diffusion·saturation·vignette (kit/anime.js) · Blender 마감: brush(붓 질감 0~1, 기본 0.7)·blenderGrass(false 면 풀밭 안 깜)
           dof: { fstop: 2, maxblur: 0.02 },                        // (선택) 피사계 심도. 원근 카메라 전용
           camera: 'perspective' | 'ortho', orthoHeight: 12,         // 직교(iso 기본). 보이는 세로 높이(m)
           toon: { outline: 0.025, outlineColor: '#1f1a24' },       // (toon) 외곽선 두께(m)·색
-          look: { environment: 'studio-dark' | 'studio-light' | 'outdoor' | 'space' | 'underwater' | 'night', mood: '한 문장' } },
+          look: { environment: 'studio-dark' | 'studio-light' | 'outdoor' | 'space' | 'underwater' | 'night', setting: 'urban' | 'outdoor' | …, weather: 'rain'(Blender 젖은 바닥), puddle: 0.45, mood: '한 문장' } },
   scenes: [ { id: 's1', label: '등장', start: 0, end: 2 }, ... ],   // 플레이어 장면 칩·검증·수정 대화의 기준. 빈틈·겹침 없이
   async build(ctx) { ... },          // 한 번 실행. 오브젝트 등록
   timeline(tl, ctx) { ... },         // 키프레임
@@ -71,9 +73,11 @@ kit 헬퍼: `orbit({center, radius, radiusTo, height, heightTo, from, to, t0, t1
 - `runtime/kit/assets.js`: `await loadAsset(ctx, id, { fit, rotateY })`, `await loadSurface(ctx, name, { repeat })`. 프로젝트의 에셋 사본 사용, 완성 모델은 `ctx.add(id, obj, { upgrade: { detail: 'none' } })`로 등록(`assets.md`).
 - `mat(ctx, preset, overrides)` 프리셋: aluminum steel chrome gold copper plastic-gloss plastic-matte rubber glass glass-tinted ceramic paint rock sand soil wood fabric skin tissue foliage water ice lava emissive screen pcb matte. `name` 을 주면 재질 이름(Blender 재질 이름). 재질에 `userData.upgrade.material` 이 붙어 Blender 업그레이드 프리셋으로 이어진다.
 - Blender 전용 프리셋 이름(예: `glass-back`)은 `ctx.add(..., { upgrade: { material: 'glass-back' } })` 처럼 오브젝트 힌트로 준다.
-- `upgrade` 힌트: `{ material, bevel: 폭(m), subdivide: 단계, role, detail, scatter, asset }`. `role` = 'ground'(스튜디오 바닥) 또는 형태 다듬기 역할(terrain·soil·sand·stone·concrete·plaster·asphalt·wood·plank·straw·metal·metal-panel·paint·plastic·fabric·glass·water·foliage·organic…, `form-refinement.md` §3), `detail: 'none'|'low'|'high'`(이 물체만 형태 다듬기 수준), `scatter` 는 `F.scatter` 가 넣는다, `asset` = CC0 에셋 교체(실험적).
+- `upgrade` 힌트: `{ material, bevel: 폭(m), subdivide: 단계, role, detail, scatter, asset }`. `role` = 'ground'(스튜디오 바닥) 또는 형태 다듬기 역할(terrain·soil·sand·stone·concrete·plaster·asphalt·wood·plank·straw·metal·metal-panel·paint·plastic·fabric·glass·water·foliage·organic…, `form-refinement.md` §3), `detail: 'none'|'low'|'high'`(이 물체만 형태 다듬기 수준). **사실감 역할**(`realism.md`): `cloud`(부피 구름으로), `mountain`(능선 지형으로, 실제 거리 10~25km 로 밀어냄 — 장면에서 가깝게 만들어도 화면 크기는 유지), `vehicle`·`train`·`bridge`·`truss`·`steel`·`pole`·`roof`·`building`(바깥 장면에서 풍화 마감) — 먼 산·구름·인공물에는 꼭 붙인다. 재질 이름도 알아보게 짓는다(`truss_red`, `train_body`: 역할이 없을 때 이름으로 가족을 추정), `scatter` 는 `F.scatter` 가 넣는다, `asset` = CC0 에셋 교체(실험적).
 - **형태 다듬기 kit** `runtime/kit/form.js`: `const F = formKit(ctx, meta.style)` → `F.box / F.boxGeometry / F.seg / F.ico / F.chunk / F.plinth / F.repeat / F.surface(mat, recipe) / F.scatter(id, {...})`. 모양 수준(둥근 정도·비례·받침·반복 무늬)은 여기서 만들고, 표면·흩뿌림은 미리보기에 가볍게 → Blender 가 완전하게(`form-refinement.md`). `meta.form.detail`(none/low/high, 스타일별 기본), `meta.look.setting`(outdoor·urban·industrial·ruins·underwater·space·studio·interior·lab·organic — 없으면 environment 로 추정).
 - `studio(ctx, { intensity })` 반사 환경(→ Blender 에 HDR 로 이전), `ground(ctx, { color, shadowOnly })`, `threePoint(ctx)`, `fog(ctx)`, `await sky(ctx, { elevation, azimuth, turbidity, rayleigh, intensity, gain, saturation })` 야외 물리 하늘(보이는 하늘 + 반사 환경, 해 방향 반환 — build 를 async 로). 해는 카메라 뒤·옆에 두면 하늘이 파랗고 대상이 밝다(해 쪽을 보면 하얗게 바랜다).
+- **스스로 빛나는 것 kit** `runtime/kit/lit.js`: `const L = litKit(ctx, meta.style)` → `L.sign(name, text, { fg, bg, w, h, vertical, border, sub, intensity })`(형태별로 다르게 그린 간판 재질), `L.windowMat(name, kind, seed)`(멀리 작은 창 안쪽: warm·cool·blinds·tv), `L.room({ width, depth, height, kind, light, seed, prefix })`(실제 실내: store·pharmacy·cafe·restaurant·office·home, 원점 = 바닥 앞 가운데, 안쪽 −z, 조명 포함), `L.storefront({ width, height, name })`(진열창 유리·문틀, toon 은 유리 없음), `L.place(id, group, { position, rotationY })`(묶음 + 안의 조명 등록). 실내를 넣을 건물 벽에는 **실제로 구멍을 낸다**(벽 상자를 통째로 두면 실내가 가려진다).
+- **스타일 사각지대 규칙**: 스스로 빛나는 그림(`emissiveMap`)·빛을 안 받는 재질(Basic·Shader·점·선)은 형태 처리를 통과하지 못한다. 형태마다 따로 만든 것만 `material.userData.styleAware = true` 로 표시하고(lit.js 는 자동), 나머지는 실제 형태로 만든다. `check.js` 가 화면 밝기 몫을 재서 경고한다(`verification.md` §스타일 사각지대).
 - 형상: `three/addons/geometries/RoundedBoxGeometry.js`, `ExtrudeGeometry`(베벨), `LatheGeometry`(회전체), `TubeGeometry`(관·혈관). 단순 박스·구만으로 끝내지 않는다.
 
 ## 6. 플레이어·URL

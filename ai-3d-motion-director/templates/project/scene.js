@@ -11,7 +11,7 @@ import { fadeOverlay } from './runtime/kit/motion.js';
 export default {
   meta: {
     title: '__TITLE__', duration: __DURATION__, fps: 30, aspect: '16:9', background: '#0f1216', fov: 35,
-    style: 'semi', // semi 세미리얼 | toon 애니메이션풍 | miniature 미니어처 모형 | iso 아이소메트릭 (references/styles.md)
+    style: 'semi', // semi 실사형 | anime 일본 애니메이션풍 | toon 3D 카툰 | miniature 미니어처 모형 | iso 아이소메트릭 (references/styles.md)
     // 형태 다듬기(references/form-refinement.md): 모양은 runtime/kit/form.js 의 formKit(ctx, style) 로, 표면·흩뿌림 수준은 form.detail, 장소는 look.setting
     // form: { detail: 'high' }, look: { setting: 'outdoor' },
     // dof: { fstop: 2 },   // 피사계 심도(세미리얼 근접·미니어처 0.1~0.3). iso 는 직교 카메라: camera: 'ortho', orthoHeight: 12

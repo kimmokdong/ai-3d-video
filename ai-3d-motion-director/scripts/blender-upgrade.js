@@ -97,7 +97,10 @@ main(async () => {
   const blender = findBlender();
   if (!blender) throw new Error('Blender 를 찾지 못했습니다. 설치(Windows: winget install BlenderFoundation.Blender) 후 다시 실행하거나 BLENDER_PATH 를 지정하세요.');
   console.log(`[정보] Blender: ${blender}`);
-  const manifest = await ensureExport(paths, o['re-export']);
+  let manifest = await ensureExport(paths, o['re-export']);
+  // 일본 애니메이션풍: 원래(사실풍) 재질로 내보낸 것이어야 한다(런타임 1.3+ 의 manifest.anime). 예전 내보내기면 다시 내보낸다.
+  if (manifest.style === 'anime' && !manifest.anime) manifest = await ensureExport(paths, true);
+  if (manifest.style === 'anime' && (o.mode || 'upgrade') !== 'upgrade') throw new Error('일본 애니메이션풍은 업그레이드 모드만 됩니다(Blender 가 실사 업그레이드 + 애니 마감을 한다).');
   const channels = await readJSON(path.join(paths.exportDir, 'channels.json'));
   manifest.exportFps = channels.fps;
   const mode = o.mode || 'upgrade';
@@ -110,7 +113,9 @@ main(async () => {
     const framesDir = path.join(work, 'frames');
     console.log(`\n[진행] ${tag} — ${q === 'semi' ? 'EEVEE(세미리얼 고품질)' : 'EEVEE 빠른 확인'}`);
     let exposure = 0, calib = null;
-    if (!o.exposure || o.exposure === 'auto') {
+    if (manifest.style === 'anime' && (!o.exposure || o.exposure === 'auto')) {
+      console.log('[정보] 일본 애니메이션풍: 노출 자동 보정 생략(애니 마감이 하늘·해·색을 새로 정한다)');
+    } else if (!o.exposure || o.exposure === 'auto') {
       calib = await calibrate(blender, paths, manifest, q, mode, opts);
       exposure = calib.ev;
       console.log(`[정보] 노출 자동 보정 ${exposure >= 0 ? '+' : ''}${exposure} EV (Three.js 기준 프레임 밝기에 맞춤) · 저해상도 프레임당 ${calib.secondsPerFrameAt25}s`);

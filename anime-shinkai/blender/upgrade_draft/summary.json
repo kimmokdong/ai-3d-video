@@ -1,0 +1,337 @@
+{
+ "quality": "draft",
+ "mode": "upgrade",
+ "warnings": [
+  "anime_sky: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요.",
+  "river: 커스텀 셰이더(onBeforeCompile/ShaderMaterial)는 GLB 로 이전되지 않습니다. upgrade.material 프리셋 또는 합성으로 처리하세요."
+ ],
+ "imported_objects": 2916,
+ "nodes_total": 174,
+ "nodes_missing": [],
+ "nodes_animated": 3,
+ "materials": [
+  "field_ground",
+  "farm_path",
+  "pole_wood",
+  "wire_dark",
+  "embankment",
+  "abutment_concrete",
+  "ballast",
+  "sleeper",
+  "rail",
+  "catenary",
+  "cat_wire",
+  "truss_red",
+  "pier_concrete",
+  "train_body",
+  "train_stripe",
+  "train_glass",
+  "train_under",
+  "train_roof",
+  "train_door",
+  "house_wall",
+  "roof_blue",
+  "house_window",
+  "roof_red",
+  "_______",
+  "_________",
+  "________2",
+  "__________2",
+  "________3",
+  "__________3",
+  "forest_1",
+  "forest_2",
+  "forest_3",
+  "forest_4",
+  "mountain_1",
+  "mountain_2",
+  "cloud_main_cloud",
+  "cloud_left_cloud",
+  "cloud_small_1_cloud",
+  "cloud_small_2_cloud",
+  "cloud_low_cloud",
+  "paper"
+ ],
+ "materials_missing": [
+  "anime_sky",
+  "river_paint"
+ ],
+ "object_upgrades": [
+  "anime_sky: outline, role",
+  "field_ground: 바닥",
+  "river: outline, role",
+  "farm_path: 바닥",
+  "abutments: role",
+  "tree_field: detail",
+  "tree_1: detail",
+  "tree_2: detail",
+  "tree_3: detail",
+  "tree_4: detail",
+  "tree_5: detail",
+  "tree_6: detail",
+  "tree_7: detail",
+  "tree_8: detail",
+  "tree_9: detail",
+  "tree_10: detail",
+  "tree_11: detail",
+  "tree_12: detail",
+  "tree_13: detail",
+  "tree_14: detail",
+  "tree_15: detail",
+  "tree_16: detail",
+  "tree_17: detail",
+  "tree_18: detail",
+  "tree_19: detail",
+  "tree_20: detail",
+  "tree_21: detail",
+  "cloud_main: outline, role",
+  "cloud_left: outline, role",
+  "cloud_small_1: outline, role",
+  "cloud_small_2: outline, role",
+  "cloud_low: outline, role"
+ ],
+ "camera": {
+  "frames": 360,
+  "type": "PERSP",
+  "fov_animated": false,
+  "ortho_animated": false,
+  "dof_fstop": null
+ },
+ "lights": [
+  "anime_sun: DirectionalLight→SUN (애니메이션: pos)",
+  "anime_skylight: 월드 환경광으로 흡수"
+ ],
+ "style": "semi",
+ "form_applied": [
+  "형태 다듬기 꺼짐(--no-form)"
+ ],
+ "form_seconds": 0,
+ "style_applied": [],
+ "device": "GPU",
+ "engine": "BLENDER_EEVEE",
+ "view": "ACES 1.3",
+ "exposure": 2.2869656085968018,
+ "fx_layers": {},
+ "frames": [
+  0,
+  53,
+  105,
+  173,
+  240,
+  300,
+  359
+ ],
+ "projections": {
+  "truss_bridge": {
+   "0": {
+    "cx": 935.78,
+    "cy": 323.39,
+    "behind": false,
+    "x0": 499.9,
+    "y0": 265,
+    "x1": 1250.1,
+    "y1": 362.5
+   },
+   "53": {
+    "cx": 911.06,
+    "cy": 300.09,
+    "behind": false,
+    "x0": 447.1,
+    "y0": 239.7,
+    "x1": 1245.7,
+    "y1": 340.3
+   },
+   "105": {
+    "cx": 858.07,
+    "cy": 294.57,
+    "behind": false,
+    "x0": 353.8,
+    "y0": 231.5,
+    "x1": 1219,
+    "y1": 336.1
+   },
+   "173": {
+    "cx": 920.14,
+    "cy": 280.96,
+    "behind": false,
+    "x0": 374.1,
+    "y0": 218.7,
+    "x1": 1334.9,
+    "y1": 323.8
+   },
+   "240": {
+    "cx": 877.31,
+    "cy": 317.57,
+    "behind": false,
+    "x0": 271.7,
+    "y0": 255.5,
+    "x1": 1356.2,
+    "y1": 361.9
+   },
+   "300": {
+    "cx": 834.36,
+    "cy": 365.82,
+    "behind": false,
+    "x0": 174.6,
+    "y0": 307.3,
+    "x1": 1388.2,
+    "y1": 413.5
+   },
+   "359": {
+    "cx": 691.49,
+    "cy": 367.28,
+    "behind": false,
+    "x0": -9.9,
+    "y0": 312.1,
+    "x1": 1318,
+    "y1": 420.4
+   }
+  },
+  "train": {
+   "0": {
+    "cx": 9190.42,
+    "cy": 591.7,
+    "behind": true,
+    "x0": 6891.6,
+    "y0": 470,
+    "x1": 17109.8,
+    "y1": 998.5
+   },
+   "53": {
+    "cx": 25812.43,
+    "cy": 1055.17,
+    "behind": true,
+    "x0": -30880.1,
+    "y0": -1082.6,
+    "x1": 11653.2,
+    "y1": 719.8
+   },
+   "105": {
+    "cx": -17675.53,
+    "cy": -215.41,
+    "behind": false,
+    "x0": -5289.1,
+    "y0": 24.1,
+    "x1": 49461.6,
+    "y1": 2014.7
+   },
+   "173": {
+    "cx": -2195.9,
+    "cy": 222.43,
+    "behind": false,
+    "x0": -4873.8,
+    "y0": 82.8,
+    "x1": -815.1,
+    "y1": 294.4
+   },
+   "240": {
+    "cx": -306.48,
+    "cy": 304.57,
+    "behind": false,
+    "x0": -1291.3,
+    "y0": 242.9,
+    "x1": 380.9,
+    "y1": 347.6
+   },
+   "300": {
+    "cx": 625.65,
+    "cy": 367.1,
+    "behind": false,
+    "x0": 8.1,
+    "y0": 326.2,
+    "x1": 1141.7,
+    "y1": 400.4
+   },
+   "359": {
+    "cx": 1313.93,
+    "cy": 370.13,
+    "behind": false,
+    "x0": 775.8,
+    "y0": 335.1,
+    "x1": 1824,
+    "y1": 404.3
+   }
+  },
+  "paper_plane": {
+   "0": {
+    "cx": 970.63,
+    "cy": 600.18,
+    "behind": false,
+    "x0": 681.3,
+    "y0": 520.1,
+    "x1": 1261.1,
+    "y1": 716.5
+   },
+   "53": {
+    "cx": 968.82,
+    "cy": 582,
+    "behind": false,
+    "x0": 718.1,
+    "y0": 495.3,
+    "x1": 1222.9,
+    "y1": 701.2
+   },
+   "105": {
+    "cx": 969.01,
+    "cy": 601.51,
+    "behind": false,
+    "x0": 745.1,
+    "y0": 520.1,
+    "x1": 1198.1,
+    "y1": 709.8
+   },
+   "173": {
+    "cx": 968.71,
+    "cy": 604.91,
+    "behind": false,
+    "x0": 771.2,
+    "y0": 537.1,
+    "x1": 1177.7,
+    "y1": 691.9
+   },
+   "240": {
+    "cx": 995.89,
+    "cy": 607.52,
+    "behind": false,
+    "x0": 812.4,
+    "y0": 543.2,
+    "x1": 1194.6,
+    "y1": 688.2
+   },
+   "300": {
+    "cx": 1042.93,
+    "cy": 711.84,
+    "behind": false,
+    "x0": 877.1,
+    "y0": 647.2,
+    "x1": 1228.1,
+    "y1": 790.6
+   },
+   "359": {
+    "cx": 1132.21,
+    "cy": 633.27,
+    "behind": false,
+    "x0": 987.1,
+    "y0": 578.7,
+    "x1": 1298.1,
+    "y1": 697.5
+   }
+  }
+ },
+ "render_seconds": 7.47,
+ "seconds_per_frame": 1.067,
+ "out": "C:\\Users\\hyunseung\\Desktop\\3d video\\anime-shinkai\\blender\\upgrade_draft\\frames",
+ "total_seconds": 9.95,
+ "calibration": {
+  "ev": 1.55,
+  "frames": [
+   53,
+   173,
+   300
+  ],
+  "threeMean": 0.22586912626332178,
+  "blenderMean": 0.07713924863166609,
+  "secondsPerFrameAt25": 0.956
+ },
+ "exposure_auto": 1.55
+}

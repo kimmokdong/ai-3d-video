@@ -1,0 +1,55 @@
+{
+  "frames_checked": 150,
+  "camera_matrix_max_error": 1.1920928955078125e-07,
+  "train_position_max_error": 0,
+  "signal_samples": [
+    {
+      "frame": 6,
+      "strength": [
+        4.0,
+        0.03999999910593033
+      ]
+    },
+    {
+      "frame": 18,
+      "strength": [
+        0.03999999910593033,
+        4.0
+      ]
+    },
+    {
+      "frame": 30,
+      "strength": [
+        4.0,
+        0.03999999910593033
+      ]
+    },
+    {
+      "frame": 60,
+      "strength": [
+        0.03999999910593033,
+        4.0
+      ]
+    },
+    {
+      "frame": 90,
+      "strength": [
+        0.03999999910593033,
+        4.0
+      ]
+    },
+    {
+      "frame": 135,
+      "strength": [
+        0.03999999910593033,
+        4.0
+      ]
+    }
+  ],
+  "engine": "BLENDER_EEVEE",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "motion_blur": false
+}

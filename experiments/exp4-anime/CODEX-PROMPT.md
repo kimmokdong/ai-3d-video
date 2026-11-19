@@ -9,14 +9,15 @@
 현재 폴더(`experiments/exp4-anime/`)가 작업 폴더다. **스킬은 수정하지 않는다.** 필요한 새 코드는 전부 이 폴더 안에 둔다.
 
 ## 도구 (읽기 전용 참고)
-- 스킬(설치본): `C:\Users\user\.claude\skills\ai-3d-motion-director` (아래 `<스킬>`). 스크립트는 `<스킬>/scripts/*.js`, Blender 쪽은 `<스킬>/blender/ai3d_*.py`.
+- 스킬(설치본): `C:\Users\hyunseung\.claude\skills\ai-3d-motion-director` (아래 `<스킬>`). 스크립트는 `<스킬>/scripts/*.js`, Blender 쪽은 `<스킬>/blender/ai3d_*.py`.
 - 먼저 읽을 문서: `<스킬>/references/scene-contract.md`, `<스킬>/references/styles.md`(애니메이션풍), `<스킬>/references/blender-transfer.md`. 본보기: `<스킬>/examples/transport-styles/toon/`.
 - Blender 5.2: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe` (`-b` 배경 실행). **EEVEE 만 쓴다. Cycles 금지.**
-- 이 PC 는 Intel UHD 770 내장 그래픽이다. 렌더가 느리다. 아래 "시간 제한"을 지킨다.
+- 이 PC 는 AMD Radeon RX 6750 XT 전용 그래픽카드다(이전 실측: EEVEE 1080p 약 3.7초/프레임). 아래 "시간 제한"을 지킨다.
+- 이 폴더의 `blender_api.json`·`probe_blender.py`·`local_bootstrap.cjs` 는 중단된 이전 시도(다른 PC)의 산출물이다. Blender 버전(5.2.2 LTS)이 같으므로 조회 결과를 참고해도 된다. `local_bootstrap.cjs` 의 스킬 경로는 학교 PC 경로(`C:/Users/user/...`)이니 쓰려면 이 PC 경로로 고친다. `project/` 는 템플릿만 있는 빈 프로젝트이므로 `new-project.js ... --force` 로 다시 만든다.
 - Blender 5.x 는 컴포지터·Grease Pencil·EEVEE API 가 4.x 와 다르다. 기억에 의존하지 말고 `bpy` 에서 실제 노드·속성 이름을 조회해 확인한 뒤 쓴다. 없는 노드는 다른 방법으로 대체하고 보고에 적는다.
 
 ## 1단계 — 장면 (Three.js, A)
-`node <스킬>/scripts/new-project.js project --title "해 질 녘 전철" --duration 5` 로 `./project` 를 만들고 `scene.js` 를 작성한다(`meta.style: 'toon'`, 16:9, 30fps).
+`node <스킬>/scripts/new-project.js project --title "해 질 녘 전철" --duration 5 --force` 로 `./project` 를 만들고 `scene.js` 를 작성한다(`meta.style: 'toon'`, 16:9, 30fps).
 
 장면: **해 질 녘 교외 풍경, 사람·동물 없음.**
 - 하늘: 위는 남보라, 가운데 분홍, 지평선은 주황으로 이어지는 노을. 해는 화면 한쪽 지평선 가까이(반역광).
@@ -49,12 +50,12 @@
 출력:
 - 먼저 기준 프레임 4장(0.5 / 2.0 / 3.0 / 4.5초)을 1920×1080 으로: `./B2_anime_t0_5.png` 등. **직접 열어 보고** 고칠 것을 고친다(최대 3회 반복).
 - 효과 분해 그림 1장(`./B2_breakdown_t2_0.png`): 2.0초 프레임을 (가) 셀 음영만 (나) +선 (다) +배경 처리 (라) +후처리 전부 순으로 가로로 이어 붙인다.
-- 영상 `./B2_blender_anime.mp4`: 5초 전체(150프레임). 해상도는 1280×720 을 기본으로 하되 아래 시간 제한에 맞춘다.
+- 영상 `./B2_blender_anime.mp4`: 5초 전체(150프레임). 해상도는 1920×1080 을 기본으로 하되 아래 시간 제한에 맞춘다.
 - 비교: `./compare_AB.mp4`(왼쪽 A, 오른쪽 B2, 같은 높이로 맞춤, 위에 라벨), `./stills_compare.png`(같은 4개 시각의 A 위 / B2 아래).
 - ffmpeg 는 `-nostdin` 을 붙인다.
 
 ## 시간 제한
-- Blender 한 프레임 렌더 시간을 먼저 잰다. 150프레임 전체가 40분을 넘을 것 같으면 해상도를 960×540 으로 낮추고, 그래도 넘으면 영상은 2.0~4.0초 구간만 만들고 그 사실을 보고한다. 기준 프레임 4장과 분해 그림은 반드시 만든다.
+- Blender 한 프레임 렌더 시간을 먼저 잰다. 150프레임 전체가 40분을 넘을 것 같으면 해상도를 1280×720 으로, 그래도 넘으면 960×540 으로 낮추고, 그래도 넘으면 영상은 2.0~4.0초 구간만 만들고 그 사실을 보고한다. 기준 프레임 4장과 분해 그림은 반드시 만든다.
 - 한 가지 효과가 이 Blender 버전에서 안 돼 30분 넘게 막히면 건너뛰고 "안 됨 + 이유"로 적는다.
 
 ## 완료 조건

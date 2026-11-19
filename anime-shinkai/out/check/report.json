@@ -1,0 +1,67 @@
+{
+ "project": "C:\\Users\\hyunseung\\Desktop\\3d video\\anime-shinkai",
+ "meta": {
+  "title": "종이비행기와 철교",
+  "duration": 12,
+  "fps": 30,
+  "aspect": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "background": "#cfe6f6",
+  "exposure": 1,
+  "fov": 40,
+  "seed": 7,
+  "look": {
+   "environment": "studio-dark",
+   "quality": "semi",
+   "mood": "맑은 여름 낮, 큰 뭉게구름, 바람에 흔들리는 들판"
+  },
+  "style": "semi",
+  "camera": "perspective",
+  "orthoHeight": 10,
+  "dof": null,
+  "toon": {
+   "outline": 0.025,
+   "outlineColor": "#1f1a24"
+  },
+  "anime": {
+   "time": "day",
+   "threshold": 0.32,
+   "soft": 0.03,
+   "paint": 0.07,
+   "outline": 0,
+   "outlineColor": "#2c3352",
+   "bloom": 0.3,
+   "diffusion": 0.1,
+   "saturation": 1.1,
+   "vignette": 0.2,
+   "gradeWarm": "#fff6ea",
+   "gradeCool": "#e8eeff"
+  },
+  "form": {
+   "detail": "none"
+  }
+ },
+ "notes": [
+  "길이 12초 · 30fps · 1920×1080 · 장면 3개",
+  "결정성 통과 (t=6.36s 재렌더 차 0.00000)",
+  "오브젝트 61개 · 트랙 5개 · 삼각형 706,624 · 드로우콜 126"
+ ],
+ "issues": [
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"train\" 중심이 화면 밖",
+   "at": "2.6~8.5s (60샘플)"
+  },
+  {
+   "level": "warn",
+   "what": "중요 오브젝트 \"train\" 가 카메라 뒤",
+   "at": "0~2.5s (26샘플)"
+  }
+ ],
+ "sheet": "C:\\Users\\hyunseung\\Desktop\\3d video\\anime-shinkai\\out\\check\\sheet.png",
+ "frames": [
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\anime-shinkai\\out\\check\\t8_00.png",
+  "C:\\Users\\hyunseung\\Desktop\\3d video\\anime-shinkai\\out\\check\\t11_00.png"
+ ]
+}

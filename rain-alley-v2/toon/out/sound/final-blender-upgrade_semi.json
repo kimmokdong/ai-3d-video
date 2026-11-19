@@ -1,0 +1,22 @@
+{
+ "video": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\blender-upgrade_semi.mp4",
+ "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\blender-upgrade_semi.tmp-audio.mp4",
+ "lufs": -17.2,
+ "lra": 3.2,
+ "truePeak": -4.4,
+ "peakTrimDb": 0.9,
+ "mono": {
+  "file": "C:\\Users\\hyunseung\\Desktop\\3d video\\rain-alley-v2\\toon\\out\\blender-upgrade_semi.mp4",
+  "lufs": -17.2,
+  "lra": 3.2,
+  "truePeak": -4.4
+ },
+ "target": {
+  "lufs": -16,
+  "truePeak": -4,
+  "lra": 11
+ },
+ "issues": [
+  "통합 음량 -17.2 LUFS (목표 -16±1)"
+ ]
+}
