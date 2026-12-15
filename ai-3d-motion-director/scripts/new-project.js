@@ -38,6 +38,11 @@ main(async () => {
       .replaceAll('__STYLE_NAME__', STYLES[style].name).replaceAll('__TITLE__', () => title);
     fs.writeFileSync(path.join(dest, f), text);
   }
+  // 조사 기록은 재생 파일과 분리한다. --force로 재생성해도 기존 기록을 보존한다.
+  const references = 'photo-references.json';
+  if (style === 'photoreal' && !fs.existsSync(path.join(dest, references))) {
+    fs.copyFileSync(path.join(ROOT, 'templates', 'project', references), path.join(dest, references));
+  }
   copyRuntime();
   console.log(`[생성] ${dest}\n  scene.js 를 편집한 뒤: node "${path.join(ROOT, 'scripts', 'serve.js')}" "${dest}" --open`);
 });

@@ -4,6 +4,8 @@
 기존 프로젝트는 이전 런타임으로 계속 사용할 수 있다. 새 기능이 필요하면 프로젝트별 변경을 보존한 뒤 `node <스킬>/scripts/new-project.js <프로젝트> --update-runtime`을 실행한다. 이 명령은 기존 runtime/을 교체한다.
 핵심 순간과 형상·동작 도구의 예제는 [장면 설계와 제작](scene-design.md) 참고.
 
+`meta.look.styleGoals`는 프로젝트에서 꼭 보여야 할 표현을 담는 선택 문자열 배열이다. 예를 들어 `style: 'iso'`에 `look: { styleGoals: ['종이 접힌 두께가 드러난다', '진행 중에도 전체 경로가 보인다'] }`를 주면 [검수표](quality-review.md)에서 두 조건에 각각 근거를 요구한다. 이 값은 연출 지시를 기록하며 기하 구조나 효과는 직접 구현한다.
+
 ## 1. 모양
 ```js
 import { mat } from './runtime/kit/materials.js';

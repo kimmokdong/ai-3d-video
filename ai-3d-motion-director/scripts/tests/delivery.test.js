@@ -9,6 +9,7 @@ const {pathToFileURL} = require('node:url');
 const {launchBrowser} = require('../lib');
 const {outputMode} = require('../pipeline');
 const {modules,mixForHTML} = require('../export-html');
+const {readReferences} = require('../photo-references');
 
 function project(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(),'ai3d-html-'));
@@ -28,6 +29,56 @@ test('기본은 HTML, MP4와 Blender는 별도 선택, 이전의 품질 옵션�
   assert.equal(outputMode({quality:'draft'}),'blender');
   assert.throws(()=>outputMode({output:'html',samples:'8'}));
   assert.throws(()=>outputMode({output:'photoreal'}));
+});
+
+test('실사 전용 기록을 만들어 두고 재생성 때 보존하며 파일 누락·파싱 실패는 경고한다',async t=>{
+  const {dir,run}=project(t);
+  const file=path.join(dir,'photo-references.json');
+  run('new-project.js',dir,'--style','semi');
+  assert.ok(!fs.existsSync(file));
+  assert.ok((await readReferences(dir)).warnings.length);
+  run('new-project.js',dir,'--style','photoreal','--force');
+  assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')).targets,[]);
+  fs.writeFileSync(file,'{"기록중":');
+  run('new-project.js',dir,'--style','photoreal','--force');
+  assert.equal(fs.readFileSync(file,'utf8'),'{"기록중":');
+  assert.ok((await readReferences(dir)).warnings.length);
+});
+
+test('실사 검사에서 원본·컷 양쪽·단색 임시 형상을 기록하되 실사 합격으로 처리하지 않는다',t=>{
+  const {dir,run}=project(t);
+  run('new-project.js',dir,'--style','photoreal','--duration','2');
+  fs.writeFileSync(path.join(dir,'scene.js'),`
+    export default {
+      meta:{title:'전환',width:640,height:360,fps:20,duration:2,style:'photoreal',
+        beats:[{t:.5,cut:true,label:'첫 컷'},{t:1.25,cut:true,label:'둘째 컷'}]},
+      build(ctx){
+        const T=ctx.THREE;
+        ctx.add('cube',new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial()),{important:true});
+        ctx.light('lamp',new T.HemisphereLight(0xffffff,0x888888,2));
+      },
+      timeline(tl){tl.camera({position:[[0,[0,0,4]]],target:[[0,[0,0,0]]]});}
+    };`);
+  run('check.js',dir);
+  const out=path.join(dir,'out','check');
+  const report=JSON.parse(fs.readFileSync(path.join(out,'report.json'),'utf8'));
+  const photo=report.review.photoreal;
+  assert.equal(photo.visualReview,'pending');
+  assert.equal(photo.scope,'full');
+  assert.deepEqual(photo.audit.canvas,[640,360]);
+  assert.equal(photo.references.compared,0);
+  assert.ok(report.issues.some(i=>i.code==='photo_references'));
+  assert.ok(report.issues.some(i=>i.code==='photo_plain' && i.ids.includes('cube')));
+  assert.ok([9,10,11,24,25,26].every(f=>photo.samples.some(s=>s.frame===f)));
+  const md=fs.readFileSync(path.join(out,'photoreal.md'),'utf8');
+  assert.ok(md.includes('(../../photo-references.json)'));
+  for(const s of photo.samples){
+    const png=fs.readFileSync(path.join(out,s.file));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[640,360]);
+    assert.ok(md.includes('(./'+s.file+')'));
+  }
+  assert.equal(photo.sheets.length,2);
+  for(const name of photo.sheets) assert.ok(fs.existsSync(path.join(out,name)));
 });
 
 test('모듈 분석 시 프로젝트 밖 파일과 동적 경로를 거부한다',async t=>{

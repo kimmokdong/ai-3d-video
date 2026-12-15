@@ -157,7 +157,7 @@ async function exportHTML(dir) {
     fs.writeFileSync(tmp,markup(root,graph,info,mix),{flag:'wx'});
     await verify(browser,tmp,info.meta);
     fs.renameSync(tmp,dest);
-    console.log('[완료] ' + dest + ' · ' + info.meta.style + ' · ' + (fs.statSync(dest).size / 1e6).toFixed(2) + 'MB · 오프라인 재생 확인');
+    console.log('[완료] ' + dest + ' · ' + info.meta.style + ' · ' + (fs.statSync(dest).size / 1e6).toFixed(2) + 'MB · 오프라인 로딩·탐색 시험 완료. 전체 재생과 시각 판정은 별도입니다.');
     return dest;
   } finally {
     if (fs.existsSync(tmp)) fs.unlinkSync(tmp);

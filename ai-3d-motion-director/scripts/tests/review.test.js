@@ -1,8 +1,47 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { reviewPlan, inspectBeats, motionWarnings } = require('../review');
+const { reviewPlan, inspectBeats, motionWarnings, photorealReview } = require('../review');
 const { verdict, renderMarkdown } = require('../compare');
+const { inspectReferences } = require('../photo-references');
+
+const row = {target:'도자기 유약',kind:'photo',query:'glazed ceramic side light',
+  source:'https://example.org/pottery',opened:true,observation:'가장자리에 가는 빛띠',
+  application:'유약과 굽 재질을 분리',comparison:'1초에 굽은 무광이고 빛띠가 사진보다 넓다'};
+const refs = {search:'google-images',location:'not-applicable',targets:[row.target],photos:[row]};
+test('사진 대조는 행 수가 아닌 대상별 누락을 세고 관찰과 렌더 재비교를 구분한다',()=>{
+  const other={...row,target:'천',comparison:' '};
+  const result=inspectReferences({...refs,targets:[row.target,'천','조명'],photos:[row,row,other]});
+  assert.equal(result.observed,2);
+  assert.equal(result.compared,1);
+  assert.deepEqual(result.uncovered,['천','조명']);
+  assert.ok(result.warnings.length);
+  assert.deepEqual(inspectReferences(refs).warnings,[]);
+});
+test('빈 양식·미열람·생성 그림·검색 결과·일반적인 썸네일은 사진 관찰로 집계하지 않는다',()=>{
+  for(const data of [null,{}, {targets:[null],photos:[null]}, require('../../templates/project/photo-references.json')])
+    assert.ok(inspectReferences(data).warnings.length);
+  for(const change of [{opened:false},{kind:'generated'},{source:' '},{observation:''},
+    {source:'https://www.google.co.kr/search?q=pottery'},{source:'https://encrypted-tbn0.gstatic.com/images?q=x'}]){
+    const result=inspectReferences({...refs,photos:[{...row,...change}]});
+    assert.equal(result.observed,0);
+    assert.equal(result.compared,0);
+    assert.ok(result.warnings.length);
+  }
+});
+test('오프라인 열람과 실제 장소 확인은 조사 경로별로 기록한다',()=>{
+  const local={...refs,search:'offline',photos:[{...row,kind:'local-photo',source:'직접 촬영.jpg',query:''}]};
+  assert.ok(inspectReferences(local).warnings.length);
+  assert.deepEqual(inspectReferences({...local,limitations:'사용자가 웹 검색을 허용하지 않음'}).warnings,[]);
+  const place={...refs,location:'street-view'};
+  assert.ok(inspectReferences(place).warnings.length);
+  const view={...row,kind:'street-view',query:'가마터 앞',source:'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=37.5,127.0'};
+  assert.deepEqual(inspectReferences({...place,photos:[row,view]}).warnings,[]);
+  const plainMap={...view,source:'https://www.google.com/maps/search/pottery'};
+  assert.ok(inspectReferences({...place,photos:[row,plainMap]}).warnings.length);
+  assert.ok(inspectReferences({...refs,search:'offline',limitations:'로컬 자료'}).warnings.length);
+  assert.ok(inspectReferences({...refs,location:'alternative'}).warnings.length);
+});
 
 const meta = { width:100, height:100, duration:3 };
 const scenes = [{start:0, end:3}];
@@ -13,6 +52,37 @@ const plan = beats => reviewPlan({...meta, beats}, scenes, ch);
 test('기존 장면의 기준 시각과 끝점', () => {
   assert.deepEqual(plan().frames, [0,15,29]);
   assert.deepEqual(plan([{t:3, label:'정착', span:0.1}]).frames,[0,15,28,29]);
+});
+test('실사 전용 기준을 공통 원본 표본에 덧붙인다', () => {
+  const m = {...meta,style:'photoreal',fps:10,beats:[{t:1.02,label:'전환',cut:true}]};
+  const shots = [{start:0,end:2},{start:2,end:3}];
+  const list = Array(30).fill(p);
+  list[17] = {...p,x0:3,x1:97};
+  const bake = {...ch,projections:{mark:list}};
+  const common = reviewPlan(m,shots,bake);
+  const original = common.frames.slice();
+  const photo = photorealReview(m,shots,bake,common);
+  const frames = photo.samples.map(s=>s.frame);
+  for (const f of [10,11,12,17,19,20,21,29]) assert.ok(frames.includes(f));
+  assert.deepEqual(frames,[...new Set(frames)].sort((a,b)=>a-b));
+  assert.equal(photo.visualReview,'pending');
+  assert.equal(photo.scope,'full');
+  assert.deepEqual(common.frames,original);
+  for (const style of ['semi','anime','toon','iso','miniature'])
+    assert.equal(photorealReview({...m,style},shots,bake,common),null);
+});
+test('실사 원테이크의 표본 간격과 수동·저속 시험을 구분한다', () => {
+  const m = {...meta,style:'photoreal',fps:10,duration:30};
+  const shots = [{start:0,end:30}];
+  const bake = {...ch,frames:300,projections:{}};
+  const base = reviewPlan(m,shots,bake);
+  const full = photorealReview(m,shots,bake,base);
+  const frames = full.samples.map(s=>s.frame);
+  assert.ok(frames.every((f,i)=>!i || f-frames[i-1]<=20));
+  const part = photorealReview(m,shots,bake,reviewPlan(m,shots,bake,[0,10]),true);
+  assert.equal(part.scope,'partial');
+  assert.deepEqual(part.samples.map(s=>s.frame),[0,100]);
+  assert.equal(photorealReview({...m,fps:30},shots,bake,base).scope,'partial');
 });
 test('시각 양쪽, 중복 프레임, 컷 직전 프레임', () => {
   const result = plan([{t:0.4, label:'회전', span:0.2}, {t:0.4, label:'다른 대상', cut:true}]);

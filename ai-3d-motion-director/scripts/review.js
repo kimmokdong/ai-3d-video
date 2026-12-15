@@ -5,17 +5,18 @@ function reviewPlan(meta, scenes, channels, override) {
   const { frames, fps, projections } = channels;
   if (!Number.isInteger(frames) || frames < 1 || !Number.isFinite(fps) || fps <= 0) throw Error('유효한 길이와 fps가 필요합니다.');
   const clamp = (n) => Math.min(frames - 1, Math.max(0, n));
-  const frame = (t) => {
+  const frame = (t, cut = false) => {
     if (!Number.isFinite(t) || t < 0 || t > meta.duration) throw Error('검사 시각이 영상 범위를 벗어났습니다: ' + t);
-    return clamp(Math.round(t * fps));
+    // 장면이 두 프레임 사이에서 바뀌면 새 장면이 실제로 보이는 첫 프레임을 쓴다.
+    return clamp(cut ? Math.ceil(t * fps - 1e-7) : Math.round(t * fps));
   };
   const all = new Set([0, frames - 1]);
   for (const s of scenes) {
-    all.add(frame(s.start));
+    all.add(frame(s.start, true));
     all.add(frame((s.start + s.end) / 2));
   }
   const beats = (meta.beats ?? []).map(({ t, label, subjects = [], span = 0, cut = false }) => {
-    const f = frame(t);
+    const f = frame(t, cut);
     if (typeof label !== 'string' || !label.trim() || !Array.isArray(subjects) ||
         !Number.isFinite(span) || span < 0 || typeof cut !== 'boolean') throw Error('잘못된 meta.beats 항목: ' + t);
     for (const id of subjects) {
@@ -109,4 +110,90 @@ function motionWarnings(ch, meta, plan) {
   return issues;
 }
 
-module.exports = { reviewPlan, inspectBeats, motionWarnings, onScreen };
+// 웹 검사용 추가 표본이다. Blender 이전에 쓰는 공통 reviewPlan은 그대로 둔다.
+function visualSamples(meta, scenes, bake, plan, manual = false) {
+  const { frames, fps, projections } = bake;
+  const reasons = new Map(plan.frames.map(f => [f, new Set([manual ? '지정 시각' : '기본 검사'])]));
+  function add(f, why) {
+    if (f < 0 || f >= frames || (manual && !reasons.has(f))) return;
+    if (!reasons.has(f)) reasons.set(f, new Set());
+    reasons.get(f).add(why);
+  }
+  // 정수 프레임 사이의 전환은 실제 경계를 지난 첫 프레임을 기준으로 한다.
+  const cuts = new Set([0, frames]);
+  for (const s of scenes) cuts.add(Math.ceil(s.start * fps - 1e-7));
+  for (const b of plan.beats) {
+    add(b.frame, b.label);
+    if (b.cut) cuts.add(Math.ceil(b.t * fps - 1e-7));
+  }
+  const edges = [...cuts].filter(f => f >= 0 && f <= frames).sort((a,b) => a-b);
+  for (let i = 0; i < edges.length-1; i++) {
+    const first = edges[i], end = edges[i+1];
+    add(first, first ? '전환 첫 프레임' : '시작');
+    if (first && first + 1 < end) add(first+1, '전환 직후');
+    add(end-1, end === frames ? '마지막' : '전환 직전');
+    // 긴 원테이크에서도 약 2초마다 검토한다. 한 프레임짜리 컷은 중복을 없앤다.
+    const count = Math.max(4, Math.ceil((end-first)/(2*fps)));
+    for (let k=1; k<count; k++) add(first + Math.floor((end-first)*k/count), '구간 대표');
+    for (const [id, list] of Object.entries(projections)) {
+      let best = -1, area = 0;
+      for (let f=first; f<end; f++) {
+        const p = list[f];
+        if (!p || p.behind) continue;
+        const a = Math.max(0, Math.min(meta.width,p.x1)-Math.max(0,p.x0)) *
+                  Math.max(0, Math.min(meta.height,p.y1)-Math.max(0,p.y0));
+        if (a > area) { best = f; area = a; }
+      }
+      if (best >= 0) add(best, id + ' 화면 면적 최대');
+    }
+  }
+  const samples = [...reasons.keys()].sort((a,b) => a-b).map(frame => ({
+    frame, t:frame/fps, reasons:[...reasons.get(frame)]
+  }));
+  return {
+    visualReview:'pending', scope:manual || fps !== meta.fps ? 'partial' : 'full',
+    shots: edges.slice(0,-1).map((first,i) => ({
+      first, last:edges[i+1]-1,
+      label: scenes.find(s => first/fps >= s.start-1e-7 && first/fps < s.end)?.label || '구간 '+(i+1)
+    })),
+    samples
+  };
+}
+
+function photorealReview(meta, scenes, bake, plan, manual = false, shared) {
+  if (meta.style !== 'photoreal') return null;
+  return {
+    ...(shared ?? visualSamples(meta, scenes, bake, plan, manual)),
+    criteria:['촬영 사진과 대조한 소재별 입자 크기·마모·광택과 빛의 변화', '실물 비례·이음새·열린 틈',
+      '접촉·하중·가림', '광원·노출·색 번짐과 그늘', '반사·투과 속 후경의 거리·시차·선명도',
+      '원근·배경 밀도·대기', '운동·관성·컷 연속성', '초점 이동 전·중·후 100%에서 뭉개짐·경계 번짐·저해상도 확인']
+  };
+}
+
+function photorealChecklist(photo) {
+  const escape = value => value.replace(/[\r\n|]/g, ' ');
+  const refs = photo.references;
+  return [
+    '# 실사 검수 대기',
+    '',
+    photo.scope === 'partial' ? '**부분 시험** — 최종 확인 전에 시각·fps 옵션을 빼고 다시 검사한다.' : '전체 구간에서 대표 프레임을 뽑았다.',
+    '원본을 100%로 열고 실제 속도로도 재생한다. 미세한 모형 느낌, 단색 임시 도형, 접촉 오류가 남으면 수정한다.',
+    '이 표는 검사 때마다 다시 만든다. 판정과 근거 시각, 수정 전후는 프로젝트 director.md에 기록한다.',
+    '',
+    '## [사진 대조 기록](../../photo-references.json)',
+    refs ? '대상 '+refs.targets+'개 · 관찰 기록 '+refs.observed+'개 · 재비교 기록 '+refs.compared+'개' : '기록 미확인',
+    '기록의 누락만 점검했다. 촬영 사진을 직접 열어 같은 구도의 원본·재생과 대조해야 한다.',
+    ...(refs?.warnings ?? []).map(w=>'- '+escape(w)),
+    '',
+    '## 원본과 재생',
+    ...photo.criteria.map(c => '- [ ] '+c),
+    '',
+    '| 원본 PNG | 초 | 해상도 | 확인할 순간 |',
+    '|---|---:|---|---|',
+    ...photo.samples.map(s => '| ['+s.frame+'](./'+s.file+') | '+s.t.toFixed(4)+' | '+s.width+'×'+s.height+
+      ' | '+escape(s.reasons.join(' · '))+' |'),
+    ''
+  ].join('\n');
+}
+
+module.exports = { reviewPlan, inspectBeats, motionWarnings, onScreen, visualSamples, photorealReview, photorealChecklist };

@@ -18,7 +18,7 @@ import { visibilityMask } from './kit/visibility.js';
 import { createAnimeState, convertSceneToAnime, updateAnime } from './kit/anime.js';
 
 import { STYLES } from './kit/style.js';
-export const VERSION = '1.5.0';
+export const VERSION = '1.8.0';
 const ID_RE = /^[a-z][a-z0-9_]{0,47}$/;
 const MATERIAL_PROPS = ['color', 'emissive', 'emissiveIntensity', 'opacity', 'roughness', 'metalness', 'transmission'];
 const LAYERS = ['beauty', 'base', 'fx-add', 'fx-alpha', 'overlay'];

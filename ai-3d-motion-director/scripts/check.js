@@ -7,12 +7,18 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { openProject, captureAt, contactSheet, imageStats, writeJSON, parseArgs, main } = require('./lib');
-const { reviewPlan, inspectBeats, motionWarnings } = require('./review');
+const { randomUUID, createHash } = require('node:crypto');
+const { qualitySheet, criteriaFor, hash } = require('./quality-review');
+const { reviewPlan, inspectBeats, motionWarnings, visualSamples, photorealReview, photorealChecklist } = require('./review');
+const { readReferences } = require('./photo-references');
 
 main(async () => {
   const o = parseArgs(process.argv.slice(2), { values: ['times', 'columns', 'fps'], flags: [] });
   const dir = o._[0];
   if (!dir) throw new Error('사용법: node scripts/check.js <프로젝트 폴더>');
+  const started = Date.now();
+  if (o.fps !== undefined && !(Number.isFinite(+o.fps) && +o.fps > 0)) throw Error('검사 fps는 양수여야 합니다.');
+  if (o.times !== undefined && o.times.split(',').some(t=>!t.trim())) throw Error('검사 시각이 비어 있습니다.');
   const h = await openProject(dir);
   const { page, meta, errors, paths, browser } = h;
   const outDir = path.join(paths.outDir, 'check');
@@ -43,6 +49,59 @@ main(async () => {
         important: window.__director.importantIds ?? Object.keys(b.projections) };
     }, fps);
     const plan = reviewPlan(meta, scenes, bake, o.times ? o.times.split(',').map(Number) : undefined);
+    const manual = o.times !== undefined;
+    const quality = visualSamples(meta, scenes, bake, plan, manual);
+    if (o.fps !== undefined) quality.scope='partial';
+    const photo = photorealReview(meta, scenes, bake, plan, manual, quality);
+    quality.id = randomUUID();
+    quality.started = started;
+    quality.sourceHash = await hash(path.join(paths.project,'scene.js'));
+    if (photo) quality.photoHash = await hash(path.join(paths.project,'photo-references.json')).catch(()=>null);
+    quality.style = meta.style ?? 'semi';
+    quality.criteria = criteriaFor(quality.style);
+    quality.goals = meta.look?.styleGoals ?? [];
+    if (!Array.isArray(quality.goals) || quality.goals.some(g=>typeof g!=='string'||!g.trim()))
+      throw Error('meta.look.styleGoals에 확인할 표현을 문자열 배열로 적으세요.');
+    plan.frames = quality.samples.map(s=>s.frame);
+    notes.push(quality.style+' 시각 검수 대기 · 원본 '+plan.frames.length+'장 · out/check/quality.md');
+    if (quality.scope === 'partial') issues.push({level:'warn',code:photo?'photo_partial':'partial',
+      what:'부분 시험입니다. 최종 검사는 --times, --fps 없이 실행하세요.'});
+    if (photo) {
+      photo.references = await readReferences(paths.project);
+      for (const warning of photo.references.warnings)
+        issues.push({level:'warn',code:'photo_references',what:'photo-references.json — '+warning});
+      notes.push('실사 시각 검수 대기 · 원본 ' + plan.frames.length + '장 · out/check/photoreal.md');
+      // 대표 물체 전체가 기본 도형과 단색 재질뿐인 경우를 선별한다. 모양·품질 판정은 실제 화면에서 한다.
+      const large = Object.entries(bake.projections).filter(([,list]) => plan.frames.some(f => {
+        const p = list[f];
+        return p && !p.behind && p.x1 > 0 && p.x0 < meta.width &&
+          Math.min(p.y1, meta.height) - Math.max(0,p.y0) >= meta.height * .15;
+      })).map(([id]) => id);
+      const audit = await page.evaluate(ids => {
+        const d = window.__director, canvas = d.ctx?.renderer?.domElement;
+        const plain = [], unknown = [];
+        for (const id of ids) {
+          const object = d.ctx?.get?.(id);
+          let count = 0, basic = 0;
+          object?.traverse?.(o => {
+            if (!o.isMesh) return;
+            count++;
+            if (!/^(Box|Cylinder|Capsule|Sphere|Cone|Plane|Torus|Circle|Dodecahedron|Icosahedron)Geometry$/.test(o.geometry.type)) return;
+            if ([].concat(o.material).every(m => m && !m.isShaderMaterial && !m.vertexColors &&
+              !m.map && !m.normalMap && !m.roughnessMap && !m.bumpMap && !m.alphaMap && !m.displacementMap)) basic++;
+          });
+          if (count && count === basic) plain.push(id);
+          if (!count) unknown.push(id);
+        }
+        return {canvas:canvas ? [canvas.width,canvas.height] : null, plain, unknown};
+      }, large);
+      photo.audit = audit;
+      if (audit.plain.length) issues.push({level:'warn',code:'photo_plain',ids:audit.plain,
+        what:'크게 보이는 단색 기본 도형 후보. 실물 형상·표면·반사를 원본에서 확인하세요. '+audit.plain.join(', ')});
+      if (audit.unknown.length) issues.push({level:'warn',code:'photo_unmeasured',ids:audit.unknown,what:'실사 형상 측정 불가. 원본에서 직접 확인하세요.'});
+      if (!audit.canvas || audit.canvas[0] < meta.width || audit.canvas[1] < meta.height)
+        issues.push({level:'warn',code:'photo_canvas',what:'원본 해상도의 렌더 버퍼를 확인할 수 없습니다.'});
+    }
     const masks = await page.evaluate(({plan, fps}) => {
       const masks = {};
       const d = window.__director;
@@ -77,17 +136,38 @@ main(async () => {
       if (tiny.length > list.length * 0.5) issues.push({ level: 'warn', what: `중요 오브젝트 "${id}" 가 너무 작게 보임(화면 높이 3% 미만)`, at: span(tiny) });
     }
     const times = plan.frames.map(f => f / fps);
-    const cells = [];
-    for (const t of times) {
+    const cells = [], files = [], sheets = [];
+    // 고해상도 프레임이 많을 때 브라우저가 모든 원본을 한꺼번에 디코딩하지 않게 한다.
+    const sheetSize = 12;
+    const columns = Number(o.columns) || 4;
+    for (const [i,t] of times.entries()) {
       const buf = await captureAt(page, t);
       const file = path.join(outDir, `t${t.toFixed(fps > 100 ? 4 : 2).replace('.', '_')}.png`);
       await fs.writeFile(file, buf);
+      files.push(file);
+      const width = buf.readUInt32BE(16), height = buf.readUInt32BE(20);
+      Object.assign(quality.samples[i], {file:path.basename(file),width,height,
+        sha256:createHash('sha256').update(buf).digest('hex')});
+      if (width !== W || height !== H) issues.push({level:'error',code:photo?'photo_resolution':'resolution',at:t+'s',
+        what:'원본 PNG 해상도 불일치 '+width+'×'+height+' / '+W+'×'+H});
       const sc = scenes.find((s) => t >= s.start && t < s.end) || scenes[scenes.length - 1];
       const labels = plan.beats.filter(b => b.frame === Math.round(t * fps)).map(b => b.label);
       cells.push({ buffer: buf, label: `${t.toFixed(2)}s · ${labels.join(' / ') || sc.label}`, file });
+      if (cells.length === sheetSize || i === times.length-1) {
+        const stats = await imageStats(browser, cells.map(c => c.buffer));
+        stats.forEach((s, j) => { if (s.std < 0.025) issues.push({level:'warn',what:'거의 단색 화면(빈 화면 의심)',
+          at:times[i+1-cells.length+j]+'s',std:+s.std.toFixed(4)}); });
+        const name = sheets.length ? 'sheet_'+(sheets.length+1)+'.png' : 'sheet.png';
+        sheets.push(await contactSheet(browser, cells, { columns, cellWidth:560,
+          title:meta.title+' — Three.js 미리보기 점검', out:path.join(outDir,name) }));
+        cells.length = 0;
+      }
     }
-    const stats = await imageStats(browser, cells.map((c) => c.buffer));
-    stats.forEach((s, i) => { if (s.std < 0.025) issues.push({ level: 'warn', what: `거의 단색 화면(빈 화면 의심)`, at: `${times[i]}s`, std: +s.std.toFixed(4) }); });
+    quality.sheets = sheets.map(file => path.basename(file));
+    if (photo) {
+      photo.sheets = quality.sheets;
+      await fs.writeFile(path.join(outDir,'photoreal.md'), photorealChecklist(photo), 'utf8');
+    }
     // 오버레이 글자 화면 밖
     const ov = await page.evaluate((ts) => ts.map((t) => {
       window.__director.seek(t);
@@ -109,7 +189,7 @@ main(async () => {
     for (const au of audits) for (const it of au.items) { const g = agg.get(it.name) || { ...it, light: 0, n: 0 }; g.light = Math.max(g.light, it.light); g.n++; agg.set(it.name, g); }
     const top = [...agg.values()].filter((x) => x.reason !== 'picture').sort((a, b) => b.light - a.light).slice(0, 8);
     notes.push(`스타일 사각지대: 화면 밝기의 최대 ${(worst.blindLight * 100).toFixed(0)}% (@${worst.t}s, 그려 넣은 질감 ${(worst.pictureLight * 100).toFixed(0)}% 별도)`);
-    if (worst.blindLight > 0.3 || top.some((x) => x.light > 0.1)) issues.push({ level: 'warn', what: `형태 처리가 닿지 않는 요소가 화면 밝기의 ${(worst.blindLight * 100).toFixed(0)}% — 형태(실사·애니·카툰)를 바꿔도 이 부분은 똑같이 보입니다. 형태별로 따로 만들고 material.userData.styleAware=true 로 표시하거나 실제 형태(지오메트리)로 바꾸세요: ${top.map((x) => `${x.name}(${x.reason} ${(x.light * 100).toFixed(0)}%)`).join(', ')}`, at: `${worst.t}s` });
+    if (worst.blindLight > 0.3 || top.some((x) => x.light > 0.1)) issues.push({ level: 'warn', what: `형태 처리가 닿지 않는 요소가 화면 밝기의 ${(worst.blindLight * 100).toFixed(0)}% — 공통 스타일 처리를 거치지 않는 요소입니다. 원본에서 의도한 스타일과 맞는지 확인하세요: ${top.map((x) => `${x.name}(${x.reason} ${(x.light * 100).toFixed(0)}%)`).join(', ')}`, at: `${worst.t}s` });
     { const shot = await page.evaluate((t) => window.__director.styleAudit(t, 960, { image: true }), worst.t);
       const png = path.join(outDir, 'style_blind.png'); await fs.writeFile(png, Buffer.from(shot.image.split(',')[1], 'base64'));
       notes.push(`스타일 사각지대 그림: ${png} (자홍 = 형태 처리가 안 닿는 빛나는/빛 안 받는 요소, 노랑 = 그려 넣은 질감)`);
@@ -118,18 +198,19 @@ main(async () => {
       if (shot.styleAware.length) notes.push('여러 형태를 만들면 형태마다 check 를 돌린 뒤 node <스킬>/scripts/style-diff.js <형태A 프로젝트> <형태B 프로젝트> 로 styleAware 그림이 실제로 다른지 확인');
       for (const a of audits) delete a.image; }
     }
-    const sheet = await contactSheet(browser, cells, { columns: Number(o.columns) || 4, cellWidth: 560, title: `${meta.title} — Three.js 미리보기 점검`, out: path.join(outDir, 'sheet.png') });
     const info = await page.evaluate(() => window.__director.info());
     notes.push(`오브젝트 ${info.objects}개 · 트랙 ${info.tracks}개 · 삼각형 ${info.triangles.toLocaleString()} · 드로우콜 ${info.calls}`);
     for (const e of [...new Set(errors)]) issues.unshift({ level: 'error', what: `페이지 오류: ${e}` });
     const status = issues.some(i => i.level === 'error') ? '실패' : !review.measured ? '측정 불가' : issues.length ? '경고' : '통과';
-    const report = { project: paths.project, meta, notes, issues, sheet, frames: cells.map((c) => c.file), styleAudit: audits,
-      review: { ...review, plan, fps, status, visualReview: '직접 확인 필요' } };
+    const report = { project: paths.project, meta, notes, issues, sheet:sheets[0], frames:files, styleAudit: audits,
+      review: { ...review, plan, fps, status, quality, visualReview: '직접 확인 필요' } };
+    if (photo) report.review.photoreal = photo;
+    await fs.writeFile(path.join(outDir,'quality.md'),qualitySheet(report),'utf8');
     await writeJSON(path.join(outDir, 'report.json'), report);
     for (const n of notes) console.log(`[정보] ${n}`);
     for (const i of issues) console.log(`[${i.level === 'error' ? '오류' : '경고'}] ${i.what}${i.at ? ` @ ${i.at}` : ''}`);
-    console.log(`[완료] Contact Sheet: ${sheet}`);
-    console.log('[결과] 기술·구도 검사 ' + status + ' · 연출 의도는 시트에서 직접 확인하세요.');
+    for (const sheet of sheets) console.log(`[완료] Contact Sheet: ${sheet}`);
+    console.log('[결과] 기술·구도 검사 ' + status + (photo ? ' · 실사 판정 보류. 원본과 실제 재생을 검수하세요.' : ' · 스타일 판정 보류. 원본과 실제 재생을 검수하세요.'));
     if (issues.some((i) => i.level === 'error')) process.exitCode = 2;
   } finally { await h.close(); }
 });

@@ -21,9 +21,13 @@
 
 ## 장면별 제작과 검증
 
-런타임 1.5의 [장면 설계와 제작](references/scene-design.md)에서 형상·운동 원리를 조합하고 `meta.beats`에 핵심 시각과 관찰할 대상을 정합니다. `scripts/check.js`는 해당 시각의 구도와 가림을 검사하고 `scripts/compare.js`는 Blender 이전 후 위치와 측정 누락을 보고합니다. 화면 전체의 인상과 메시지 전달은 시트를 보고 직접 확인합니다.
+런타임 1.8의 [장면 설계와 제작](references/scene-design.md)에서 형상·운동 원리를 조합하고 `meta.beats`에 핵심 시각과 관찰할 대상을 정합니다. `scripts/check.js`는 해당 시각의 구도와 가림을 검사하고 `scripts/compare.js`는 Blender 이전 후 위치와 측정 누락을 보고합니다.
 
-개발 중에는 스킬 폴더에서 `node --test scripts/tests/review.test.js scripts/tests/runtime.test.js scripts/tests/delivery.test.js`로 확인합니다. 실행 전 scripts 폴더에서 `npm ci`로 의존성을 준비합니다. 기존 영상은 이전 런타임을 유지하며 새 기능이 필요할 때만 프로젝트별 변경을 보존하고 런타임을 갱신합니다.
+실사 모드는 [대상별 촬영 사진](references/photo-references.md)을 Google 이미지에서 찾아 직접 보고, 실제 장소는 스트리트 뷰로 확인합니다. 검색이 제한되면 허용된 자료와 확인하지 못한 범위를 기록합니다. `photo-references.json`에 관찰과 반영 결과를 적고, [실사 검수](references/verification.md#실사-원본-검수)에서 사진과 근접 장면·컷 전후·초점 변화를 대조합니다. 자동 검사는 기록 누락을 알립니다. 최종 판정은 `out/check/photoreal.md`의 원본과 실제 재생을 보고 합니다.
+
+여섯 스타일 모두 [스타일별 완성도 검수](references/quality-review.md)를 적용합니다. 수정하기 전 화면을 보존하고 같은 시각의 전후를 슬라이더로 비교합니다. 실제로 본 원본과 움직임을 근거로 다섯 항목을 채점합니다. 기본 목표 90점에서는 스타일 고유 인상이 20점 중 18점 이상이어야 합니다. 입력한 필수 표현이나 핵심 장면이 실패하면 합계가 높아도 미통과입니다. 부분 검사나 근거 누락은 점수를 보류합니다.
+
+개발 중에는 스킬 폴더에서 `npm --prefix scripts test`로 확인합니다. 실행 전 scripts 폴더에서 `npm ci`로 의존성을 준비합니다. 기존 영상은 이전 런타임을 유지하며 새 기능이 필요할 때만 프로젝트별 변경을 보존하고 런타임을 갱신합니다.
 
 > HTML은 Three.js가 브라우저에서 그립니다. 빠른 MP4는 같은 장면을 녹화합니다. Blender는 조명과 재질을 옮겨 프레임마다 계산하므로 시간이 더 들고 전용 셰이더는 다르게 보일 수 있습니다.
 
@@ -51,6 +55,11 @@ node scripts/assets.js list                                      # 에셋 목록
 node scripts/new-project.js <폴더> --title "제목" --duration 20 --style photoreal  # 실사 예시
 node scripts/serve.js <프로젝트> --open                            # 브라우저 미리보기(장면 칩·시간 이동)
 node scripts/check.js <프로젝트>                                   # 자동 검사 + Contact Sheet
+node scripts/revision-compare.js <프로젝트> --save v01             # 수정 전 검사 보관
+node scripts/revision-compare.js <프로젝트> --against v01          # 재검사 후 out/check/compare.html
+node scripts/playback-check.js <프로젝트>                          # 완성 HTML 오프라인 전체 재생
+node scripts/quality-review.js <프로젝트> --prepare --target 90    # 전달본 생성 후 평가 양식 만들기
+node scripts/quality-review.js <프로젝트>                           # 실제 관찰 기록을 입력한 뒤 판정
 node scripts/render-preview.js <프로젝트>                          # Three.js 초안 영상 MP4
 node scripts/blender-upgrade.js <프로젝트> --quality semi|draft     # 내보내기 → Blender(EEVEE) 업그레이드 → 합성 MP4
 node scripts/compare.js <프로젝트>                                 # 원본 대 Blender 비교 보고서

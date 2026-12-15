@@ -2,6 +2,9 @@
   "name": "ai-3d-motion-director-scripts",
   "private": true,
   "type": "commonjs",
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
   "dependencies": {
     "es-module-lexer": "1.7.0",
     "playwright-core": "^1.49.0"

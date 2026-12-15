@@ -20,7 +20,8 @@ export default {
     // 형태 다듬기(references/form-refinement.md): 모양은 runtime/kit/form.js 의 formKit(ctx, style) 로, 표면·흩뿌림 수준은 form.detail, 장소는 look.setting
     // form: { detail: 'high' }, look: { setting: 'outdoor' },
     // dof: { fstop: 2 },   // 피사계 심도(세미리얼 근접·미니어처 0.1~0.3). iso 는 직교 카메라: camera: 'ortho', orthoHeight: 12
-    look: { environment: 'studio-dark', mood: '어두운 스튜디오, 따뜻한 키 라이트' },
+    // styleGoals에는 사용자가 강조한 표현을 하나씩 적는다. 각 조건은 원본과 재생에서 따로 확인한다.
+    look: { environment: 'studio-dark', mood: '어두운 스튜디오, 따뜻한 키 라이트', styleGoals: [] },
   },
   scenes: [
     { id: 's1', label: '등장', start: 0, end: __DURATION__ },

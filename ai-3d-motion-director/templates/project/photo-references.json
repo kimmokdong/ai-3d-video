@@ -1,0 +1,19 @@
+{
+  "$comment": "실사 사진 대조 기록. references/photo-references.md를 따라 targets에 대상을 정한 다음 photos의 행을 복제해 채운다. 직접 본 사진만 opened를 true로 바꾼다.",
+  "search": "",
+  "location": "",
+  "targets": [],
+  "photos": [
+    {
+      "target": "",
+      "query": "",
+      "source": "",
+      "kind": "photo",
+      "opened": false,
+      "observation": "",
+      "application": "",
+      "comparison": ""
+    }
+  ],
+  "limitations": ""
+}
