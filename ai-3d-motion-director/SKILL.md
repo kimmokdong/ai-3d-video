@@ -1,131 +1,73 @@
 ---
 name: ai-3d-motion-director
-description: 별칭 "3D영상". AI 3D 영상감독. 사용자가 만들고 싶은 영상의 소재를 한 줄로 말하면, AI가 목적·대상·메시지를 판단하고(꼭 필요할 때만 1~2개 질문), 연출을 직접 설계해 Three.js 3D 모션그래픽(세미리얼 기본, 3D 카툰·일본 애니메이션풍·미니어처 모형·아이소메트릭 스타일 선택 가능)을 효과음·배경음악과 함께 만들고, 브라우저 미리보기에서 자연어로 수정받은 뒤, 확정된 연출을 Three.js 초안 영상(MP4)으로 바로 쓰거나, 더 높은 품질이 필요하면 Blender EEVEE로 옮겨 고품질 MP4로 완성한다. "화산 폭발 과정을 영상으로", "심장이 뛰며 혈액이 도는 모습", "고대 로마를 카메라가 날아다니는 영상", "빛이 프리즘을 지나 나뉘는 장면", "스마트폰 분해 광고", "바닷속으로 내려가는 영상", "3D 영상 만들어 줘", "입체 애니메이션", "Blender로 고품질 렌더", "그래픽만 더 좋게", "만든 3D 영상 수정"처럼 말하면 사용한다. 사용자가 "모션그래픽"이라고 부르거나 8가지 2D/HTML 스타일 중 고르는 영상은 이 스킬이 아니라 bangmotion-visual-director(별칭 "모션그래픽")를 쓴다. 별칭 없이 "영상 만들어 줘"라고만 하면 입체 구조·공간·카메라 이동이 중요한 주제는 이 스킬, 평면 그래픽이 어울리는 주제는 bangmotion-visual-director 를 쓰고 어느 쪽으로 정했는지 한 줄로 알린다. 슬라이드(별칭 "슬라이드", slide)·웹페이지·게임 제작에는 쓰지 않는다.
+description: 사용자가 말한 장면을 설계하고 실제 3D 공간과 움직임으로 구현하는 AI 3D 영상감독. 별칭 "3D영상". 입체 애니메이션, 공간 탐험, 구조·과정 시각화, 감상·홍보 영상, 기존 3D 영상 수정, 실사(포토리얼)부터 애니메이션까지 실시간 3D 단일 HTML 제작에 쓴다. 요청 시 빠른 MP4 또는 Blender EEVEE 고품질 MP4를 출력한다. "영상 만들어 줘"처럼 모호할 때는 공간·구조·카메라 이동이 중요하면 이 스킬을 고르고 선택을 알린다. 사용자가 "모션그래픽" 별칭이나 평면 HTML 영상을 지정하면 bangmotion-visual-director를 우선한다. 게임·웹페이지·슬라이드 제작은 제외한다.
 ---
 
-# AI 3D 영상감독 (AI 3D Motion Director)
+# AI 3D 영상감독
 
-사용자는 **무엇을 보여 주고 싶은지만** 말한다. 어떻게 만들지(연출·카메라·재질·렌더)는 이 스킬이 책임진다.
+사용자가 보여 주고 싶은 **순간과 경험**을 기준으로 기획하고 제작한다. 평소 말로 진행 상황을 전하고 전문 용어나 기술 선택을 요구하지 않는다. 이 문서에서 `<스킬>`은 이 파일의 폴더다. 예제는 기술 참고용이다. 소재가 달라지면 공간·형태·동작·시점을 새로 설계한다.
 
+## 1. 요청에 맞춰 시작점 선택
+
+- 신규 제작은 [대화 규칙](references/director-dialogue.md)에 따라 소재, 목적, 관객, 핵심 메시지, 길이, 구성, 시각 방향, 설명 방식을 판단한다. 답이 결과를 크게 바꾸는 경우에만 일상어로 0~2개를 한 번에 묻는다. 맡기겠다고 하면 가정을 한 줄로 밝히고 진행한다.
+- 기존 영상 수정은 먼저 `director.md`와 [수정 지침](references/revision-guide.md)을 읽고 요청이 가리키는 대상·시각·변경 범위를 찾는다. 확정한 나머지 요소를 보존한다. 소리만 바꾸면 소리만 다시 만든다.
+- 출력·화질만 요청하면 기존 장면과 연출을 유지하고 필요한 검증·출력 단계로 바로 간다. 기획·분석만 요청하면 그 범위에서 마친다.
+- **스타일과 출력은 따로 정한다.** “실사처럼”, “촬영한 느낌”, “포토리얼”은 `photoreal`이다. 출력 지정이 없으면 **더블클릭으로 보는 단일 HTML**이 기본이다. 사실감·고화질·영상이라는 단어만으로 MP4나 Blender를 실행하지 않는다. 명시된 형식과 기존 프로젝트의 확정 사항을 우선한다.
+- 준비물은 [설정](references/setup.md) 참고. Node 20+, Chrome 또는 Edge가 필요하다. 소리 믹스와 MP4에는 ffmpeg, Blender 출력에는 Blender 4.2+도 필요하다. scripts 폴더에 playwright-core나 es-module-lexer가 없으면 그 폴더에서 `npm ci`. 사용 불가능한 단계와 가능한 결과물을 알린다.
+
+## 2. 원하는 장면을 눈으로 판정할 수 있게 설계
+
+[장면 설계와 제작](references/scene-design.md)에 따라 요청에서 **반드시 보일 것, 변하는 것, 유지할 것**을 분리한다. 가장 중요한 변화의 전후가 관객에게 어떻게 다르게 보여야 하는지 먼저 정한다. 정적인 풍경·추상 장면에는 억지로 주인공이나 사건을 넣지 않는다.
+
+1. [연출 설계](references/directing-system.md)를 참고해 `director.md`에 내용과 연출을 나눠 적는다. 내용에는 요청 근거·장면·시간·핵심 동작·글자·내용 소리를, 연출에는 공간·카메라·스타일·강조·전환을 담는다. 사용자에게는 흐름과 길이만 짧게 요약한다.
+2. [스타일](references/styles.md)에서 실사 · 세미리얼 · 일본 애니메이션풍 · 3D 카툰 · 미니어처 · 아이소메트릭 중 고른다. 실사는 장면별 실제 크기와 렌즈, 재질·반사, 광원과 노출, 관성·접촉, 거리 표현을 설계한다. 소재가 무엇이든 같은 기준을 쓴다. 선택을 도울 때 `gallery/styles.png`와 추천 이유를 보여 준다. 스타일만 바꿀 때 장면의 내용과 출력은 유지한다.
+3. [에셋](references/assets.md)과 [형태 다듬기](references/form-refinement.md)를 참고한다. 보관함과 직접 제작이 기본이다. 외부 모델 검색이나 사용자 제공 모델 사용은 따로 요청했을 때만 한다. 사실풍에서 사람·동물은 사용자가 리깅된 에셋을 준비한 경우에만 넣는다. 그 제약이 요청의 핵심과 충돌하면 제작 전에 알린다.
+4. 공간을 이해해야 하면 연속 이동, 시간·시점·규모를 뛰어넘어야 하면 매치 컷이나 동작 연결을 고려한다. 원테이크 등 명시한 조건을 우선한다. 관객이 놓치면 안 되는 시각과 확인할 내용을 `meta.beats`에 옮긴다.
+
+## 3. 실제 3D 장면 제작
+
+```bash
+node <스킬>/scripts/new-project.js <프로젝트> --title "제목" --duration 20 --style <스타일ID>
+node <스킬>/scripts/assets.js list
 ```
-소재 입력 → (필요할 때만) 질문 → 연출 설계 → Three.js 제작 → 미리보기 → 자연어 수정 → 연출 확정
-   → (가) Three.js 초안 영상을 그대로 사용  또는  (나) Blender EEVEE 고품질 완성본
+
+[장면 코드 계약](references/scene-contract.md)에 따라 `scene.js`를 작성한다. 오브젝트·조명·효과·글자에 고유 id를 부여한다. 내용과 스타일이 독립적으로 수정되게 공통 시점·위치·소리는 같은 상수에서 가져온다. 모든 시각은 초 단위이고, `renderAt(t)`는 순서와 무관하게 같은 화면을 내야 한다. 무작위는 생성 시 `ctx.rng`로 정하고 프레임마다 누적하지 않는다.
+
+- 먼저 가장 위험한 구간의 실루엣·구도·전후 동작을 실제 3D로 시험한다. 필요하면 `check.js <프로젝트> --times 0,1.2,1.5` 형태로 해당 구간부터 본다. 주요 대상이 읽히면 표면·조명·환경 반응을 보강한다.
+- [형상과 동작 도구](references/scene-design.md)에서 단면 연결, 경로 압출, 진행 방향 정렬, 비행, 감쇠와 파동 등 필요한 원리를 조합한다. 도구로 표현되지 않는 대상은 구조를 분석해 직접 구현한다. [화질 기준](references/quality-3d.md)과 [사실감](references/realism.md)은 장면에 맞는 항목만 적용한다.
+- [소리](references/sound-guide.md)는 기본으로 음악·효과음을 넣는다. 무음 요청을 존중한다. `sound.json`의 내용·스타일 큐와 출처·라이선스를 남기고 `node <스킬>/scripts/sound.js <프로젝트>`로 믹스한다. 내레이션은 대본과 실제 음성 파일 준비 상태를 구분한다.
+- 검증된 [연출 카드](references/library-guide.md)와 [참고 기법](references/bangmotion-directing-library.md)은 선택적으로 활용한다. 사용자가 승인한 재사용 가능한 기법만 공용 라이브러리에 등록한다. 다른 스킬을 변경하지 않는다.
+
+## 4. 검사하고 수정
+
+```bash
+node <스킬>/scripts/check.js <프로젝트>
+node <스킬>/scripts/serve.js <프로젝트> --open
 ```
 
-이 문서에서 `<스킬>` 은 이 SKILL.md 가 있는 폴더다. 그래픽 스타일은 5가지 — **세미리얼(기본)** · 3D 카툰 · 일본 애니메이션풍 · 미니어처 모형 · 아이소메트릭(`references/styles.md`). 큰 갈래는 셋이다 — **실사형**(실사 형태 + Blender 실사 업그레이드) · **일본 애니메이션풍**(실사형과 같은 형태·업그레이드 + Blender 애니 마감) · **3D 카툰**(형태부터 통통하게 + 계단 음영·외곽선). 미니어처·아이소메트릭은 실사형의 시점·느낌 변형이다. 주제가 정하지 못할 때만 갤러리(`gallery/`)를 보여 주고 묻는다.
-연출은 두 층으로 설계한다: **(가) 내용 뼈대**(스타일 무관: 장면 순서·메시지·시간·글자·내레이션·소리 신호) + **(나) 스타일 연출**(카메라·움직임·전환·강조). 스타일을 바꾸면 (가)는 두고 (나)만 다시 만든다.
-소리(효과음·배경음악·믹스)는 기본으로 넣는다(`references/sound-guide.md`, 번들 CC0 효과음 `sound/`).
-결과물은 두 단계다: **Three.js = 초안**(그 자체로 영상으로 뽑아 쓸 수 있다), **Blender EEVEE = 완성**(더 높은 품질이 필요할 때만). Cycles 렌더는 이 스킬에서 쓰지 않는다.
-기존 `bangmotion-visual-director` 스킬은 읽기만 한다(연출기법·품질 규칙을 복사해 재사용). 그 스킬을 수정·삭제하지 않는다.
+`out/check/report.json`과 `sheet.png`를 열고 [검증 절차](references/verification.md)를 따른다. 요청의 각 핵심 순간을 실제 화면과 대조한다. 움직임은 전후 프레임으로, 화면 전체 연출은 전체 구도로 확인한다. 대상 중심의 측정과 실제 가림·의미 전달을 구분한다. 미측정 항목을 통과로 세지 않는다. 스타일 사각지대 경고는 `style_blind.png`를 보고 원인을 고친다. 여러 스타일을 만들면 `scripts/style-diff.js`로 쌍을 검사하고 같은 시각의 그림을 직접 비교한다.
 
-## 사용자에게 보이는 말투
-- 일상어로 말한다. 카메라 기법·Blender·렌더 엔진·키프레임 같은 용어를 사용자에게 묻거나 요구하지 않는다. 진행 보고에서도 "카메라가 천천히 다가가며", "빛과 그림자를 더 곱게 다시 그리는 중"처럼 쓴다.
-- 기술 문제가 생겼을 때만 원인과 해결 방향을 쉬운 말로 한두 줄 설명한다.
+기술 오류와 핵심 누락을 먼저 해결한다. 시각 수정은 최대 3회, 같은 방식이 두 번 실패하면 접근을 바꾼다. 검증한 장면과 남은 한계를 기록한다. 미리보기 주소와 장면 번호·시간, Space 재생, 1~9 이동, M 음소거를 안내한다. 수정할 때 해당 부분과 앞뒤 장면을 재검사하고 변경 이력을 남긴다.
 
-## 단계별 실행
+## 5. 출력과 인계
 
-### 0. 준비 (처음 한 번, 사용자에게 묻지 않음)
-`<스킬>/scripts` 에 `node_modules` 가 없으면 `npm install` 실행. 필요: Node 18+, Chrome 또는 Edge, ffmpeg, Blender 4.2+(5.x 권장). 없는 것은 `references/setup.md` 대로 안내하고, 없는 단계만 건너뛴다(예: Blender 없음 → Three.js 초안 영상까지 완성 후 알림).
+| 선택 | 검사 후 실행 | 전달 |
+|---|---|---|
+| HTML 기본, 웹 재생, HTML만 | `node <스킬>/scripts/export-html.js <프로젝트>` | `out/scene.html` 한 파일 |
+| 빠른 MP4, 편집·업로드용 동영상 | `node <스킬>/scripts/render-preview.js <프로젝트>` | `out/threejs-preview.mp4` |
+| Blender 고품질 MP4 | [Blender 이전](references/blender-transfer.md)에 따라 아래 순서로 진행 | `out/blender-upgrade_semi.mp4`와 비교 결과 |
 
-### 1. 요청 분석 → 질문(0~2개)
-`references/director-dialogue.md` 를 읽고 7항목(소재·목적·대상·핵심 메시지·길이·장면 구성·3D 수준)을 판단한다.
-- 입력에 이미 있는 정보는 다시 묻지 않는다. AI가 합리적으로 정할 수 있으면 정한다.
-- 결과를 크게 바꾸는데 추측이 위험한 것만, **한 번에 묶어서** 묻는다(AskUserQuestion 이 있으면 그것으로). 선택지 3~4개 + "AI 추천대로 진행".
-- "알아서 해 줘"면 묻지 않고 기본값으로 진행하고, 정한 내용을 한 줄로 알린다.
-- **스타일**: 주제가 정하면 묻지 않는다. 정하지 못하면 `gallery/styles.png` 를 보여 주고 4가지 + "AI 추천"으로 묻는다(`references/styles.md` §1).
-- **소리**: 일반적으로 묻지 않는다(목적별 기본값). **설명·수업 영상일 때만** "설명 방식"(음악·효과음만 / 내레이션 / 대화·이야기 / 소리 없음)을 묻는다. TTS 는 범위 밖 — 대본만 `sound.json voice[]` 에 남긴다.
+[HTML 제작 지침](references/html-output.md)에 따라 로컬 리소스, 소리, 출처를 포함하고 실제 파일로 검증한다. HTML과 빠른 MP4는 Three.js 장면을 그대로 쓴다. 일본 애니메이션풍도 선택한 형식에서 마친다. `pipeline.js <프로젝트>`는 검사와 HTML을 한 번에 실행한다. 별도 출력은 `--output mp4` 또는 `--output blender`로 선택한다.
 
-### 2. 연출 설계
-`references/directing-system.md` 의 8단계로 설계하고, 프로젝트 폴더의 `director.md`(연출 설계서)에 **(가) 내용 뼈대 표**(장면·메시지·시간·글자·내레이션/대사·효과음·음악) → **(나) 스타일 연출 표**(`references/styles.md` §2 규칙으로 카메라·움직임·전환·강조) → 품질 시트 → 소리를 쓴다. 필요하면 `references/bangmotion-directing-library.md`(BangMotion 검증 기법)와 `library/`(이 스킬의 3D 연출 라이브러리)를 참고한다. **목록에 없는 연출은 직접 설계해 구현한다.** 사용자에게 연출 기법을 고르게 하지 않는다.
-설계서는 사용자에게 3~6줄 요약(장면 흐름과 길이)만 보여 주고 바로 제작한다.
+### Blender 출력을 선택한 경우만
 
-### 2.5 에셋 준비
-`references/assets.md`를 읽고 설계서의 물체 목록에 화면 크기·에셋 등급·구할 곳을 적는다.
-사실풍에서 화면 높이 15% 이상인 물체는 등급 2 이상, 한 화면의 큰 물체는 같은 수준으로 맞춘다.
-순서표로 보관함 → 작은 코드 도형 → 표면 묶음 → Blender 직접 제작 중 처음 맞는 곳을 고른다. 외부 모델 검색·사용자 제공 에셋은 사용자가 따로 요청할 때만 쓴다.
-**사실풍 콘티에는 사람·동물을 넣지 않는다**(사용자가 리깅된 에셋을 준 경우만 예외). 2단계 연출 설계에서부터 사람·동물 없이 전달되게 짠다.
-`node <스킬>/scripts/assets.js list`로 목록·실측 크기·한계를 확인한다.
-프로젝트 생성 후 `node <스킬>/scripts/assets.js add <프로젝트> <id...>`로 필요한 모델·표면의 사본을 넣는다.
-새 형태만 Blender로 제작하고 미리보기를 직접 연다. Blender가 없으면 기존 보관함을 쓴다.
+EEVEE가 장면을 옮겨 받아 각 프레임을 계산한다. 맞춤 셰이더·입자·글자·유리 등의 이전 경고를 보고 대체 재질이나 레이어 합성을 정한다. 승인한 카메라, 동작, 구도와 길이를 보존한다. 고품질 전체 렌더 전에 기준 프레임을 직접 확인한다. `--quality semi`는 EEVEE 품질 옵션이며 스타일 ID와 독립적이다.
 
-### 3. Three.js 제작
+```bash
+node <스킬>/scripts/blender-upgrade.js <프로젝트> --quality draft --frames ref --re-export
+node <스킬>/scripts/compare.js <프로젝트> --tags upgrade_draft
+node <스킬>/scripts/blender-upgrade.js <프로젝트> --quality semi
+node <스킬>/scripts/compare.js <프로젝트> --tags upgrade_semi
 ```
-node <스킬>/scripts/new-project.js <작업폴더>/<영상-슬러그> --title "제목" --duration 20
-```
-생성된 `scene.js` 를 `references/scene-contract.md` 계약대로 작성한다. 핵심:
-- 모든 오브젝트·조명·효과·글자는 **고유 id** 로 등록(`ctx.add / ctx.light / ctx.fx / ctx.overlay`).
-- 움직임은 `timeline(tl)` 키프레임 또는 `update(t)` 순수 함수. 무작위는 `ctx.rng` 만. 화면 = `renderAt(t)` 의 순수 함수.
-- 재질은 `runtime/kit/materials.js` 프리셋(`mat(ctx, 'aluminum')` 등) — 이름이 Blender 업그레이드 프리셋과 짝이다.
-- 단순 도형 배치로 끝내지 않는다: 둥근 모서리·층 구조·디테일 부품·접촉 그림자·반사 환경(`studio()`), 필요하면 `runtime/kit/assets.js`의 `loadAsset`으로 완성 GLB를 배치하거나 절차적 모델링을 쓴다. 품질 기준은 `references/quality-3d.md`.
-- `meta.style` 로 스타일을 정한다(`semi` 기본 · `toon` · `anime` · `miniature` · `iso`). **`anime`(일본 애니메이션풍)은 형태는 사실 비례로 만들고 칠만 그림처럼** — 하늘·구름·풀밭·물·나무는 `runtime/kit/anime.js` 도구(`animeSky`·`animeCloud`·`animeGrass`·`animeWater`·`animeTree`)로 만든다(`styles.md` §일본 애니메이션풍). **anime 완성본은 Blender 단계까지 간다** — Three.js 2단 칠은 미리보기·구도 확인용이고(그것만으로는 "3D 카툰 같다"는 판정), Blender 가 실사형과 같은 업그레이드를 한 뒤 애니 마감(`blender/ai3d_shinkai.py`: 하늘·풀밭·나무·물·색·공기)을 얹는다. 그래서 산 카드엔 `upgrade: { role: 'mountain' }`, 땅엔 `role: 'ground'` 처럼 역할을 붙인다. toon 외곽선·3단 음영, 피사계 심도(`meta.dof`), 직교 카메라(`meta.camera:'ortho'`)는 런타임이 처리하고 Blender 로 이어진다. 스타일 헬퍼 `runtime/kit/style.js`.
-- **형태 다듬기**(`references/form-refinement.md`): 모양·실루엣 수준(둥근 정도·비례·받침·소품·반복 무늬)은 `runtime/kit/form.js` 로 scene.js 에서 만든다(미리보기에서 보이고 고칠 수 있게). 표면·미세 디테일은 미리보기에 가볍게(노멀맵·성긴 흩뿌림), Blender 에서 완전하게(실제 변위·촘촘한 흩뿌림) — 오브젝트마다 `upgrade: { role, detail }` 힌트.
-- 2층 구조를 코드에도: 내용 뼈대(장면·자막·이동 시점·내용 소리)를 상수/`content.js` 로 분리하고 scene.js 는 스타일 층만(예: `examples/transport-styles/`).
-- **스스로 빛나는 것(간판·화면·진열창·창 안쪽)은 형태 처리가 닿지 않는다** — 그림 한 장으로 때우면 세 형태가 똑같이 보인다. 가까운 실내는 실제 형태(`kit/lit.js room·storefront`), 간판·먼 창은 형태별로 그린 그림(`lit.js sign·windowMat`)으로 만든다(`styles.md` §3-1).
-- 소리: `sound.json`(템플릿 있음)에 음악·환경음·효과음 큐(`layer: content|style`)를 적고 `node <스킬>/scripts/sound.js <프로젝트>` → `out/sound/mix.wav`. 소재 소리는 번들 → 무료 CC0/CC BY 검색 → (있으면) Agent Audio 생성 순. 출처·라이선스는 항목마다 기록.
-- 코딩 위임 규칙(CLAUDE.md 등)이 있으면 그 규칙을 따르되, 지시문에 이 계약과 완료 조건을 넣고 결과를 직접 검증한다.
 
-### 4. 검증 → 미리보기
-```
-node <스킬>/scripts/check.js <프로젝트>          # 자동 검사 + out/check/sheet.png
-```
-**sheet.png 를 직접 열어 보고** `references/verification.md` 체크리스트로 판정한다. `스타일 사각지대` 경고가 나오면 `out/check/style_blind.png` 를 열어 자홍 영역을 형태별 설계로 고친 뒤에만 Blender 로 간다. 같은 내용을 여러 형태로 만들면 형태 쌍마다 `node <스킬>/scripts/style-diff.js <형태A> <형태B>` 로 '표시만 하고 같은 그림'이 없는지 확인한다. 고칠 것이 있으면 고치고 다시 검사(최대 3회, 종료 조건은 verification.md). 통과하면:
-```
-node <스킬>/scripts/serve.js <프로젝트> --open       # 백그라운드로 실행
-node <스킬>/scripts/render-preview.js <프로젝트>     # out/threejs-preview.mp4 (원하면, sound.json 이 있으면 소리 포함·음량 측정)
-```
-사용자에게: 미리보기 주소, 장면 번호표(1. 등장 0–2초 …), 조작법(Space 재생, 장면 칩 클릭, 1~9 키, 🔊/M 소리)을 알리고 "말로 고칠 점을 알려 달라"고 한다. 소리를 바꾸면 `sound.js` 를 다시 돌리고 새로고침.
-
-### 5. 자연어 수정 (반복)
-`references/revision-guide.md` 로 요청을 실제 요소(id·시간·값)에 대응시키고 **그 부분만** 고친다. 요청이 (가) 내용·(나) 스타일·소리 중 어느 층인지 먼저 가른다 — 스타일 변경은 (가)를 유지하고 (나)를 다시 만든다. 이전에 확정한 장면·타이밍은 건드리지 않는다. 수정 후 `check.js` 를 다시 돌려 수정 전후 시트를 비교하고, `director.md` 의 수정 이력에 적는다.
-
-### 6. 연출 확정 → 마무리 방법 고르기
-사용자가 "좋아", "이대로 확정" 하면 두 가지 마무리 방법을 쉬운 말로 제안한다(예상 시간 함께, 계산은 `references/blender-transfer.md` §품질 선택).
-- **(가) 초안 영상 그대로 쓰기** — 지금 미리보기를 그대로 영상 파일로 뽑는다. 빠르고, 대부분의 설명·공유 용도에 충분하다.
-  ```
-  node <스킬>/scripts/render-preview.js <프로젝트>     # out/threejs-preview.mp4
-  ```
-- **(나) 고품질 완성본** — 연출은 그대로 두고 빛·그림자·반사·재질과 그 스타일다운 마감(형태 다듬기)만 더 곱게 Blender(EEVEE)로 다시 그린다. 시간이 더 걸린다(데모 기준 5초 영상 약 9분, 큰 장면은 40초 영상 약 2시간).
-  ```
-  node <스킬>/scripts/blender-upgrade.js <프로젝트> --quality semi
-  node <스킬>/scripts/compare.js <프로젝트>                               # 원본 대 결과 비교 보고서
-  ```
-사용자가 "고화질로 뽑아 줘", "그래픽만 더 좋게"처럼 이미 정했으면 묻지 않고 (나)로 간다. 초안 영상을 먼저 만들어 두고 나중에 (나)를 해도 된다.
-`blender-upgrade.js` 는 내보내기(GLB + 프레임별 애니메이션 채널 + 환경 HDR + 효과·글자 레이어) → 노출 자동 보정 → Blender 복원·업그레이드(스타일 처리: 직교 카메라·DOF·toon 음영/외곽선, 형태 다듬기 — 끄려면 `--no-form`)·렌더 → 레이어 합성 → 소리 섞기·음량 측정(`--no-sound` 로 끔) → `out/blender-<모드>_<품질>.mp4` 까지 한다. 본 렌더 전에 `--quality draft --frames ref` 로 기준 프레임만 빠르게 확인할 수 있다.
-`compare.js` 의 **비교 시트를 직접 열어** 연출 보존(위치·구도·타이밍·장면 순서·핵심 내용)과 품질 향상을 확인한다. 업그레이드가 핵심 내용을 가리면(반사가 화면을 덮음, 색이 바뀜 등) 실패로 보고 고친다.
-사진 같은 실물감이 더 필요하면 렌더 엔진이 아니라 에셋(실제 모델·텍스처)을 바꿔서 얻는다.
-
-### 7. 완료 보고
-결과물 경로(HTML·초안 MP4·(만들었으면) Blender MP4·.blend·비교 보고서·`out/sound/SOUND.md`·`CREDITS.txt`), 만든 연출 요약(스타일 포함), 검증에서 고친 것, **완벽히 옮겨지지 않은 요소와 이유**, 소리(음량 수치·라이선스 요약·헤드폰으로 확인할 5개 시각 — "소리가 좋다"고 하지 않는다), 확인하지 못한 것.
-
-## 지켜야 할 규칙
-- 코드가 실행된다고 완료가 아니다. 실제 렌더링 이미지를 열어 본 뒤에만 "확인했다"고 말한다.
-- 화면 속 수치·사실은 사용자가 준 것 또는 일반적으로 검증된 지식만. 불확실하면 "예시"로 표시하거나 묻는다.
-- 화려함보다 내용 전달. 같은 큰 효과를 반복하지 않는다(특별한 순간 1~2개).
-- 여러 장면은 fade 로 갈아 끼우지 않는다. 하나의 세계 안에서 카메라·오브젝트가 움직여 넘어간다(BangMotion anti-PPT 원칙).
-- 사실감은 한 화면 안에서 고르게: 가까운 풀이 사실적이면 철교·차량·구름·먼 산도 같은 밀도로(`references/realism.md`). 흩뿌린 풀·나무의 뿌리는 절대 움직이지 않는다(바람은 뿌리 기준 회전만) — 업그레이드 요약의 튐 경고가 0이어야 완료.
-- Blender 업그레이드는 연출을 바꾸지 않는다: 길이·장면 순서·카메라 경로·구도·움직임·타이밍·보이는 내용은 유지, 재질·조명·그림자·반사·대기·렌더 품질과 스타일별 형태 다듬기(표면·미세 디테일 — id·위치·실루엣·경계는 유지, `compare.js` 기준 안)만 올린다.
-- 새 연출을 공용 라이브러리(`library/techniques/`)에 등록하는 것은 검증되고 재사용 가능하며 **사용자가 승인한 경우만**(`references/library-guide.md`).
-
-## 파일 안내
-| 경로 | 언제 읽나 |
-|---|---|
-| `references/director-dialogue.md` | 요청을 받으면 먼저. 판단 항목·질문 규칙·기본값·질문 예시 |
-| `references/directing-system.md` | 연출 설계. 설계 8단계, 3D 연출 구성요소와 구현 레시피, BangMotion 기법 대응표 |
-| `references/assets.md` | 물체별 에셋 등급·구할 곳·보관함 사용·Blender 제작·라이선스 |
-| `assets/` | GLB·미리보기·실측 메타데이터·제작 스크립트·CC0 표면 텍스처 |
-| `references/scene-contract.md` | scene.js 를 쓸 때(런타임 API, kit 모듈, 금지 사항) |
-| `references/quality-3d.md` | 세미리얼 3D 품질 기준(형태·재질·조명·카메라·렌더), 품질 시트 |
-| `references/verification.md` | 검증 체크리스트(기술·연출·Blender 이전), 수정 횟수와 종료 조건 |
-| `references/revision-guide.md` | 자연어 수정 요청 → 바꿀 요소 대응표 |
-| `references/styles.md` | 스타일 4종: 고르는 법·질문, 스타일별 연출 규칙((나) 층), 구현·Blender 처리 |
-| `references/realism.md` | 사실감 보강: 풀 바람(뿌리 기준)·인공물 풍화·부피 구름·능선 산·끝 처리, 튐·단색 재질 검사, 렌더 비용 |
-| `references/form-refinement.md` | 형태 다듬기: 미리보기/Blender 분담, 스타일 원칙, 역할·재질·환경별 디테일 레시피 표, 고르는 법, 검증 |
-| `references/sound-guide.md` | 소리: 설명 방식 질문, 목적별 기본값, sound.json, 소재 구하기·라이선스, 믹스·음량, 검증, TTS 연결 자리 |
-| `references/blender-transfer.md` | Blender(EEVEE) 이전 규칙, 좌표·카메라·조명 환산, 효과 처리, 품질 선택·렌더 시간, 한계 |
-| `references/library-guide.md` | 연출 라이브러리 등록 기준과 카드 양식 |
-| `references/architecture.md` | 기존 BangMotion 스킬과의 관계, 재사용/신규 구분, 폴더 구조 |
-| `references/bangmotion-directing-library.md` | BangMotion 연출기법 원문 정리(크다 — 빠른 선택표·필요한 카드만) |
-| `references/setup.md` | 설치·준비물·문제 해결 |
-| `library/` | 검증된 3D 연출 카드와 재사용 코드 |
-| `examples/phone-teardown/` | 5초 전체 파이프라인 검증 데모(결과·보고서 포함) |
-| `examples/transport-styles/` | 같은 내용 뼈대 + 스타일 4종 10초 데모(소리·형태 다듬기 포함), 갤러리 `gallery/` |
+저비용 조정은 최대 2회, 전체 렌더는 1회가 기본이다. 비교 차이는 `out/transfer-notes.md`에 남긴다. 모든 출력에서 실제 전달 파일만 링크하고 핵심 순간, 조작, 소리, 근사 표현과 검증하지 못한 부분을 간결하게 알린다.

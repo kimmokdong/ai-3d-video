@@ -4,6 +4,7 @@ import { EASE } from './ease.js';
 
 /** 스타일 목록. id 는 scene.js meta.style 값, name 은 사용자에게 보이는 이름. */
 export const STYLES = {
+  photoreal: { name: '실사 (포토리얼)', desc: '실측 비례와 렌즈, 소재마다 다른 반사와 빛을 살린 촬영 느낌' },
   semi:      { name: '세미리얼', desc: '실제에 가까운 재질과 빛, 다큐멘터리처럼 낮고 느린 카메라' },
   toon:      { name: '3D 카툰', desc: '선명한 색과 외곽선, 통통 튀는 등장과 말풍선' },
   anime:     { name: '일본 애니메이션풍', desc: '사실적인 형태를 그림처럼 칠한 배경화 — 2단 칠, 하늘빛 그림자, 뭉게구름, 대기 원근' },

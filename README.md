@@ -2,7 +2,7 @@
 
 | 폴더 | 내용 |
 |---|---|
-| `ai-3d-motion-director/` | **AI 3D 영상감독 스킬** 본체(스타일 4종·소리·형태 다듬기 합친 판). 데모 `examples/phone-teardown`, `examples/transport-styles/<semi·toon·miniature·iso>` 결과 포함 |
+| `ai-3d-motion-director/` | **AI 3D 영상감독 스킬** 본체. [장면 설계와 제작](ai-3d-motion-director/references/scene-design.md) · [스타일 6종](ai-3d-motion-director/gallery/styles.html) · 핵심 순간·가림 검사. 데모 `examples/phone-teardown`, `examples/transport-styles/<semi·toon·miniature·iso>` 결과 포함 |
 | `deserted-island/` | 무인도 주변 환경 40초 영상 프로젝트. Three.js 장면(`scene.js`), 연출 설계서(`director.md`), Blender EEVEE 완성본(`out/blender-upgrade_semi.mp4`), 비교 보고서(`out/transfer-report.md`) |
 
 ## 다른 PC 에서 이어서 작업하기
@@ -15,7 +15,7 @@ cd ..
 node scripts/install.js        # Claude Code 에 스킬 설치(~/.claude/skills/ai-3d-motion-director)
 ```
 
-필요한 프로그램: Node 18+, Chrome 또는 Edge, ffmpeg, Blender 4.2+(5.x 권장). 자세한 것은 `ai-3d-motion-director/references/setup.md`.
+단일 HTML 제작은 Node 20+와 Chrome 또는 Edge가 필요합니다. 소리 믹스와 MP4는 ffmpeg, 고품질 MP4는 Blender 4.2+도 사용합니다. 자세한 것은 `ai-3d-motion-director/references/setup.md`.
 
 미리보기: `node ai-3d-motion-director/scripts/serve.js deserted-island --open`
 

@@ -14,9 +14,11 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EASE } from './kit/ease.js';
+import { visibilityMask } from './kit/visibility.js';
 import { createAnimeState, convertSceneToAnime, updateAnime } from './kit/anime.js';
 
-export const VERSION = '1.3.0'; // 1.1: meta.style(semi|toon|miniature|iso), 직교 카메라, 피사계 심도(meta.dof) · 1.2: anime(일본 애니메이션 배경풍) · 1.3: anime 내보내기 = 원래 재질(Blender 실사 업그레이드 + 애니 마감)
+import { STYLES } from './kit/style.js';
+export const VERSION = '1.5.0';
 const ID_RE = /^[a-z][a-z0-9_]{0,47}$/;
 const MATERIAL_PROPS = ['color', 'emissive', 'emissiveIntensity', 'opacity', 'roughness', 'metalness', 'transmission'];
 const LAYERS = ['beauty', 'base', 'fx-add', 'fx-alpha', 'overlay'];
@@ -69,6 +71,7 @@ function mix(a, b, e) {
 export async function boot(def, options = {}) {
   const q = new URLSearchParams(location.search);
   const meta = normalizeMeta(def.meta || {});
+  const subjects = new Set(meta.beats.flatMap(b => b.subjects || []));
   const clean = q.has('clean') || options.clean;
   let layer = LAYERS.includes(q.get('layer')) ? q.get('layer') : 'beauty';
   document.documentElement.classList.toggle('clean', !!clean);
@@ -87,7 +90,8 @@ export async function boot(def, options = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   // 애니메이션 배경풍은 색면이 탁해지지 않게 중립 톤매핑(ACES 는 채도·색상을 바꾼다)
-  renderer.toneMapping = meta.style === 'anime' ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = meta.style === 'anime' ? THREE.NeutralToneMapping
+    : meta.style === 'photoreal' ? THREE.AgXToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = meta.exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -208,6 +212,8 @@ export async function boot(def, options = {}) {
     get: getObject,
     target: cameraTarget,
     warn: (msg) => warnings.push(msg),
+    // 단일 HTML에서는 포장된 리소스를, 편집 중에는 원래 URL을 쓴다.
+    assetURL: url => THREE.DefaultLoadingManager.resolveURL(url),
     loadGLB: async (url) => (await new GLTFLoader().loadAsync(url)).scene,
     textureLoader: new THREE.TextureLoader(),
   };
@@ -331,9 +337,10 @@ export async function boot(def, options = {}) {
     // 렌즈: 세로 센서 24mm 기준 초점거리 f(m), 초점 거리 s(m), 조리개 N.
     // 착란원(센서 위) c = f²·|d−s| / (N·(s−f)·d). BokehShader 의 x 방향 최대 오프셋 = 0.4·aperture·|d−s| (화면 폭 비율)
     // → c/2 ÷ 센서 폭 과 같게: aperture = f² / (N·(s−f)·s) / (0.8·센서 폭)
-    const f = 0.012 / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+    const sensor = (meta.photo?.sensorHeightMm ?? 24) * .001;
+    const f = (sensor / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
     const s = Math.max(f * 1.5, camFocus ?? camera.position.distanceTo(cameraTarget));
-    const sensorW = 0.024 * meta.width / meta.height;
+    const sensorW = sensor * meta.width / meta.height;
     const u = dof.bokeh.uniforms;
     u.focus.value = s;
     u.aperture.value = (f * f) / (meta.dof.fstop * (s - f) * s) / (0.8 * sensorW);
@@ -598,17 +605,18 @@ export async function boot(def, options = {}) {
   }
 
   /** 프레임 단위 상태 샘플링(애니메이션 베이킹). 결과는 export/channels.json 이 된다. */
-  function bake(fps = meta.fps) {
+  function bake(fps = meta.fps, { reviewOnly = false } = {}) {
     const t0 = state.time;
     const frames = Math.round(meta.duration * fps);
-    const nodes = exportNodes();
-    const materials = allMaterials();
+    // 미리보기 검사는 카메라와 대상만 필요하다. 큰 장면에서 모든 채널을 메모리에 쌓지 않는다.
+    const nodes = reviewOnly ? [] : exportNodes();
+    const materials = reviewOnly ? [] : allMaterials();
     const out = { fps, frames, duration: meta.duration, nodes: {}, materials: {}, camera: { type: ortho ? 'ortho' : 'perspective', matrixWorld: [], fov: [], near: camera.near, far: camera.far, focus: [], orthoHeight: [], fstop: dof?.bokeh ? meta.dof.fstop : null }, lights: {}, projections: {} };
     for (const n of nodes) out.nodes[n.name] = { parent: n.parent, loc: [], quat: [], scale: [], vis: [] };
     for (const [name] of materials) out.materials[name] = {};
-    const lights = [...registry.values()].filter((e) => e.kind === 'light');
+    const lights = reviewOnly ? [] : [...registry.values()].filter((e) => e.kind === 'light');
     for (const e of lights) out.lights[e.id] = { type: e.object.type, pos: [], dir: [], color: [], intensity: [], extra: {} };
-    const tracked = [...registry.values()].filter((e) => e.kind === 'object' && e.object && (e.important || e.opts.track));
+    const tracked = [...registry.values()].filter((e) => e.kind === 'object' && e.object && (e.important || e.opts.track || subjects.has(e.id)));
     for (const e of tracked) out.projections[e.id] = [];
     const prevQuat = new Map();
     const box = new THREE.Box3();
@@ -727,7 +735,7 @@ export async function boot(def, options = {}) {
       const o = e.object;
       const mats = new Set();
       o.traverse((m) => { if (m.material) (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => mats.add(x.name)); });
-      objects.push({ id: e.id, kind: e.kind, type: o.type, parent: o.parent && o.parent !== scene ? o.parent.name : null, important: e.important, label: e.label,
+      objects.push({ id: e.id, kind: e.kind, type: o.type, parent: o.parent && o.parent !== scene ? o.parent.name : null, important: e.important, track: !!e.opts.track || subjects.has(e.id), label: e.label,
         upgrade: e.upgrade, materials: [...mats], fx: e.kind === 'fx' ? { mode: e.opts.mode, blend: e.opts.blend, recipe: e.opts.recipe || null, params: e.opts.params || null } : null,
         customShader: o.userData.export !== false && hasCustomShader(o) });
     }
@@ -744,9 +752,9 @@ export async function boot(def, options = {}) {
     return {
       format: 'ai3d-director/1', runtime: VERSION, title: meta.title, duration: meta.duration, fps: meta.fps,
       frames: Math.round(meta.duration * meta.fps), width: meta.width, height: meta.height, coordinate: 'three-y-up', unit: 'meter',
-      look: { ...meta.look, style: meta.style }, style: meta.style, camera: { type: ortho ? 'ortho' : 'perspective', orthoHeight: ortho ? meta.orthoHeight : null }, dof: dof?.bokeh ? { ...meta.dof } : null, toon: meta.style === 'toon' ? { ...meta.toon } : null, toonOutline, anime: anime ? { time: meta.anime.time, brush: meta.anime.brush ?? 0.7, grass: meta.anime.blenderGrass !== false, mist: meta.anime.mist || null, glow: meta.anime.glow ?? null } : null, form: { ...meta.form }, background: sceneBackground && sceneBackground.isColor ? '#' + sceneBackground.getHexString() : meta.background, exposure: meta.exposure, toneMapping: 'ACESFilmic',
+      look: { ...meta.look, style: meta.style }, style: meta.style, camera: { sensorHeightMm: meta.photo?.sensorHeightMm ?? 24, type: ortho ? 'ortho' : 'perspective', orthoHeight: ortho ? meta.orthoHeight : null }, dof: dof?.bokeh ? { ...meta.dof } : null, toon: meta.style === 'toon' ? { ...meta.toon } : null, toonOutline, anime: anime ? { time: meta.anime.time, brush: meta.anime.brush ?? 0.7, grass: meta.anime.blenderGrass !== false, mist: meta.anime.mist || null, glow: meta.anime.glow ?? null } : null, form: { ...meta.form }, background: sceneBackground && sceneBackground.isColor ? '#' + sceneBackground.getHexString() : meta.background, exposure: meta.exposure, toneMapping: meta.style === 'photoreal' ? 'AgX' : anime ? 'Neutral' : 'ACESFilmic',
       fog: scene.fog ? { type: scene.fog.isFogExp2 ? 'exp2' : 'linear', color: '#' + scene.fog.color.getHexString(), near: scene.fog.near, far: scene.fog.far, density: scene.fog.density } : null,
-      scenes, objects, materials, lights, overlays, fx: fx.map((o) => o.id),
+      scenes, beats: meta.beats, objects, materials, lights, overlays, fx: fx.map((o) => o.id),
       layers: { fxAdd: fxEntries().some((e) => e.opts.mode === 'composite' && (e.opts.blend || 'add') === 'add'), fxAlpha: fxEntries().some((e) => e.opts.mode === 'composite' && e.opts.blend === 'normal'), overlay: overlays.length > 0 },
       warnings: [...new Set(warnings)],
     };
@@ -838,6 +846,11 @@ export async function boot(def, options = {}) {
     setSpeed(x) { state.speed = x; emit(); }, setLoop(b) { state.loop = b; emit(); },
     setLayer(name) { if (!LAYERS.includes(name)) throw new Error('알 수 없는 레이어 ' + name); layer = name; renderAt(state.time); },
     exportGLB, bake, manifest, styleAudit,
+    visibilityAt(t, id) {
+      renderAt(t, { draw: false });
+      return visibilityMask(THREE, renderer, scene, camera, getObject(id), meta.width / meta.height);
+    },
+    importantIds: [...registry.values()].filter(e => e.kind === 'object' && e.important).map(e => e.id),
     get scene() { return scene; },   // 읽기 전용 검사용(scripts/style-diff.js)
     exportEnvironment(width) { const e = exportEnvironment(width); renderAt(state.time); return e; },
     project: (id) => projectBox(getObject(id), new THREE.Box3()),
@@ -888,14 +901,22 @@ export async function boot(def, options = {}) {
 }
 
 function normalizeMeta(m) {
+  if (m.beats != null && !Array.isArray(m.beats)) throw Error('meta.beats는 배열이어야 합니다.');
+  const style = m.style ?? 'semi';
+  if (typeof style !== 'string' || !Object.hasOwn(STYLES, style)) throw Error(`알 수 없는 style: ${style}`);
+  // 실제 렌즈의 세로 화각. 명시된 화각과 시점 트랙이 항상 우선한다.
+  const photo = style === 'photoreal' ? { focalMm: 40, sensorHeightMm: 24, ev: 0, ...m.photo } : null;
+  if (photo && (![photo.focalMm, photo.sensorHeightMm].every(x => Number.isFinite(x) && x > 0) ||
+      !Number.isFinite(photo.ev) || Math.abs(photo.ev) > 20)) throw Error('photo 렌즈·센서 높이는 양수, 노출 보정은 ±20 EV 이내여야 합니다.');
+  const fov = m.fov ?? (photo ? 360 / Math.PI * Math.atan(photo.sensorHeightMm / (2 * photo.focalMm)) : 35);
   const aspect = m.aspect || '16:9';
   const [w, h] = aspect === '9:16' ? [1080, 1920] : aspect === '1:1' ? [1080, 1080] : [1920, 1080];
   return {
     title: m.title || 'untitled', duration: m.duration || 5, fps: m.fps || 30, aspect, width: m.width || w, height: m.height || h,
-    background: m.background || '#101318', exposure: m.exposure ?? 1, fov: m.fov || 35, seed: m.seed ?? 7,
+    background: m.background || '#101318', exposure: (m.exposure ?? 1) * 2 ** (photo?.ev ?? 0), fov, seed: m.seed ?? 7,
+    beats: m.beats ?? [],
     look: { environment: 'studio-dark', quality: 'semi', ...(m.look || {}) },
-    // 스타일(references/styles.md): semi 세미리얼(기본) · anime 일본 애니메이션풍 · toon 3D 카툰 · miniature 미니어처 모형 · iso 아이소메트릭
-    style: ['semi', 'toon', 'miniature', 'iso', 'anime'].includes(m.style) ? m.style : (m.style ? (() => { throw new Error(`알 수 없는 style: ${m.style}`); })() : 'semi'),
+    style, photo,
     camera: m.camera === 'ortho' || m.style === 'iso' && m.camera !== 'perspective' ? 'ortho' : 'perspective',
     orthoHeight: m.orthoHeight || 10,
     dof: m.dof ? { fstop: 2.8, maxblur: 0.02, ...m.dof } : null,
@@ -905,7 +926,7 @@ function normalizeMeta(m) {
     anime: { time: 'day', threshold: 0.32, soft: 0.03, paint: 0.07, outline: 0, outlineColor: '#2c3352', bloom: 0.35, diffusion: 0.12, saturation: 1.08, vignette: 0.22,
       gradeWarm: '#fff6ea', gradeCool: '#e8eeff', ...(m.anime || {}) },
     // 형태 다듬기(references/form-refinement.md): Blender 업그레이드의 표면·미세 디테일 수준. 기본은 스타일별(semi high · miniature low · toon/iso none)
-    form: { detail: m.form?.detail || ({ semi: 'high', miniature: 'low', toon: 'none', iso: 'none', anime: 'high' }[m.style || 'semi'] || 'high'), ...(m.form || {}) },
+    form: { detail: m.form?.detail || ({ photoreal: 'high', semi: 'high', miniature: 'low', toon: 'none', iso: 'none', anime: 'high' }[m.style || 'semi'] || 'high'), ...(m.form || {}) },
   };
 }
 function normalizeScenes(list, duration) {

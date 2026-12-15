@@ -3,6 +3,7 @@
 // timeline(tl, ctx): 키프레임. [시간(초), 값, 이징]
 // update(t, ctx): (선택) t 의 순수 함수로 절차적 움직임.
 // 2층 설계: 내용 뼈대(장면·자막·이동 시점·내용 소리)는 상수로 분리해 두면 스타일을 바꿀 때 (나) 층만 고치면 된다(examples/transport-styles).
+import { formKit } from './runtime/kit/form.js';
 import { mat } from './runtime/kit/materials.js';
 import { studio, ground, threePoint } from './runtime/kit/env.js';
 import { orbit } from './runtime/kit/camera.js';
@@ -10,8 +11,12 @@ import { fadeOverlay } from './runtime/kit/motion.js';
 
 export default {
   meta: {
-    title: '__TITLE__', duration: __DURATION__, fps: 30, aspect: '16:9', background: '#0f1216', fov: 35,
-    style: 'semi', // semi 실사형 | anime 일본 애니메이션풍 | toon 3D 카툰 | miniature 미니어처 모형 | iso 아이소메트릭 (references/styles.md)
+    title: '__TITLE__', duration: __DURATION__, fps: 30, aspect: '16:9', background: '#0f1216',
+    // 요청에서 확인해야 할 동작·변화를 적는다. 화면 전체를 보면 subjects 생략. span은 전후 비교 간격(초).
+    beats: [{ t: __DURATION__ * 0.6, label: '주인공의 형태가 빛을 받아 드러난다', subjects: ['hero'] }],
+    style: '__STYLE__', // photoreal 실사 | semi 세미리얼 | anime 일본 애니메이션풍 | toon 3D 카툰 | miniature 미니어처 모형 | iso 아이소메트릭 (references/styles.md)
+    // 실사에서만 적용. fov를 명시하면 해당 화각을 우선한다.
+    photo: { focalMm: 40, sensorHeightMm: 24, ev: 0 },
     // 형태 다듬기(references/form-refinement.md): 모양은 runtime/kit/form.js 의 formKit(ctx, style) 로, 표면·흩뿌림 수준은 form.detail, 장소는 look.setting
     // form: { detail: 'high' }, look: { setting: 'outdoor' },
     // dof: { fstop: 2 },   // 피사계 심도(세미리얼 근접·미니어처 0.1~0.3). iso 는 직교 카메라: camera: 'ortho', orthoHeight: 12
@@ -25,7 +30,10 @@ export default {
     studio(ctx, { intensity: 0.5 });
     ground(ctx, { color: '#16191e' });
     threePoint(ctx, { target: [0, 0.8, 0] });
-    const hero = new THREE.Mesh(new THREE.SphereGeometry(0.8, 96, 64), mat(ctx, 'ceramic', { color: '#e9e4da', name: 'hero_mat' }));
+    const photo = ctx.meta.style === 'photoreal';
+    const surface = mat(ctx, 'ceramic', { color: '#e9e4da', name: 'hero_mat' });
+    if (photo) formKit(ctx).surface(surface, 'ceramic', { repeat: [5, 3], strength: 0.22 });
+    const hero = new THREE.Mesh(new THREE.SphereGeometry(0.8, photo ? 144 : 96, photo ? 96 : 64), surface);
     hero.position.set(0, 0.8, 0);
     hero.castShadow = true;
     ctx.add('hero', hero, { important: true, label: '주인공', upgrade: { subdivide: 0 } });

@@ -114,7 +114,7 @@ function projectPaths(dir) {
 }
 
 /** 프로젝트를 서버로 띄우고 clean 모드 페이지를 연다. */
-async function openProject(dir, { width, height, scale = 1, layer = 'beauty', browser, quiet = false } = {}) {
+async function openProject(dir, { width, height, scale = 1, layer = 'beauty', browser, quiet = false, beforeNavigate } = {}) {
   const paths = projectPaths(dir);
   const server = await startServer(paths.project);
   const ownBrowser = !browser;
@@ -124,8 +124,9 @@ async function openProject(dir, { width, height, scale = 1, layer = 'beauty', br
   page.on('pageerror', (e) => errors.push(String(e.message || e)));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('requestfailed', (r) => errors.push(`요청 실패: ${r.url()}`));
-  await page.goto(`${server.url}/index.html?clean=1&paused=1&layer=${layer}`, { waitUntil: 'load', timeout: 60000 });
   try {
+    if (beforeNavigate) await beforeNavigate(page, server.url);
+    await page.goto(`${server.url}/index.html?clean=1&paused=1&layer=${layer}`, { waitUntil: 'load', timeout: 60000 });
     await page.waitForFunction(() => window.__directorReady === true, null, { timeout: 60000 });
   } catch (e) {
     // 준비 실패 시 브라우저·서버를 닫는다 — 안 닫으면 오류를 찍고도 프로세스가 끝나지 않아 검사가 끝없이 멈춘 것처럼 보인다(2026-11-19)

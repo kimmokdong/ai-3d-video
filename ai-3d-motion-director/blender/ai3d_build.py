@@ -256,8 +256,8 @@ def setup_camera(ch, meta, args, report):
     bpy.context.scene.collection.objects.link(cam)
     bpy.context.scene.camera = cam
     cd.sensor_fit = 'VERTICAL'
-    cd.sensor_height = 24.0
-    cd.sensor_width = 24.0 * meta['width'] / meta['height']
+    cd.sensor_height = (meta.get('camera') or {}).get('sensorHeightMm', 24.0)
+    cd.sensor_width = cd.sensor_height * meta['width'] / meta['height']
     cd.clip_start = max(0.01, ch['camera']['near'])
     cd.clip_end = ch['camera']['far']
     cam.rotation_mode = 'QUATERNION'
@@ -295,7 +295,7 @@ def setup_camera(ch, meta, args, report):
                 cd.keyframe_insert('ortho_scale', frame=f)
         else:
             fv = list_value(fov, f)
-            cd.lens = 12.0 / math.tan(math.radians(fv) / 2)
+            cd.lens = (cd.sensor_height / 2) / math.tan(math.radians(fv) / 2)
             if lens_anim or f == 0:
                 cd.keyframe_insert('lens', frame=f)
         cd.dof.focus_distance = list_value(focus, f)
@@ -328,7 +328,8 @@ def setup_lights(ch, manifest, mode, report):
         lo.rotation_mode = 'QUATERNION'
         animated = [k for k in ('pos', 'dir', 'color', 'intensity') if not is_const(rec, k)]
         cast = next((l.get('castShadow') for l in manifest.get('lights', []) if l['id'] == lid), True)
-        ld.use_shadow = bool(cast) or mode == 'upgrade'  # 복원은 원본과 같게, 업그레이드는 모든 조명에 그림자
+        hint = next((l.get('upgrade') or {} for l in manifest.get('lights', []) if l['id'] == lid), {})
+        ld.use_shadow = bool(hint.get('shadow', True)) if mode == 'upgrade' else bool(cast)
         ex = rec.get('extra', {})
         if kind == 'SUN':
             ld.angle = math.radians(2.0 if mode == 'restore' else 4.0)
@@ -460,9 +461,10 @@ def compensate_background(sc, manifest):
 
 
 def project_reference(manifest, frames, sc):
-    """비교용: 중요 오브젝트의 화면 투영(Three.js 의 projections 와 같은 정의: 월드 bbox 8모서리)."""
+    """Three.js Box3.setFromObject(..., true)와 같이 실제 월드 정점의 최솟값·최댓값을 쓴다."""
+    import numpy as np
     W, H = manifest['width'], manifest['height']
-    ids = [o['id'] for o in manifest['objects'] if o.get('important')]
+    ids = manifest.get('trackedIds', [o['id'] for o in manifest['objects'] if o.get('important') or o.get('track')])
     out = {i: {} for i in ids}
     cam = sc.camera
     deps = bpy.context.evaluated_depsgraph_get()
@@ -479,8 +481,15 @@ def project_reference(manifest, frames, sc):
                 if o.type != 'MESH' or o.hide_render:
                     continue
                 ev = o.evaluated_get(deps)
-                for c in ev.bound_box:
-                    pts.append(ev.matrix_world @ Vector(c))
+                # 로컬 경계상자만 회전하면 비대칭 물체의 중심이 어긋난다.
+                vertices = ev.data.vertices
+                if not len(vertices):
+                    continue
+                coords = np.empty(len(vertices) * 3, dtype=np.float32)
+                vertices.foreach_get("co", coords)
+                matrix = np.asarray(ev.matrix_world, dtype=np.float32)
+                world = coords.reshape(-1, 3) @ matrix[:3, :3].T + matrix[:3, 3]
+                pts.extend((Vector(world.min(axis=0)), Vector(world.max(axis=0))))
             if not pts:
                 out[i][f] = None
                 continue
@@ -530,7 +539,7 @@ def main():
     # 형태 다듬기(references/form-refinement.md): 스타일다운 표면·미세 디테일·흩뿌림. 스타일 처리(toon 음영·외곽선)보다 먼저.
     t_form = time.time()
     # 일본 애니메이션풍(anime) = 실사 형태·재질·사실감 보강을 그대로 하고, 렌더 설정 뒤에 하늘·풀밭·색·공기 마감(ai3d_shinkai)을 얹는다
-    real = 'semi' if style == 'anime' else style
+    real = 'semi' if style in ('anime', 'photoreal') else style
     report['form_applied'] = form.apply_form(manifest, real, args.mode, ch['frames'], proj, enabled=not args.no_form)
     report['form_seconds'] = round(time.time() - t_form, 2)
     # 사실감 보강(references/realism.md): 바깥 장면의 인공물 풍화·부피 구름·능선 산·풀 바람(뿌리 기준) + 튐/단색 재질 검사
@@ -578,8 +587,12 @@ def main():
         out = os.path.abspath(args.out or os.path.join(proj, 'blender', f'render_{args.quality}'))
         os.makedirs(out, exist_ok=True)
         t0 = time.time()
+        cuts = {b['frame'] for b in manifest.get('review', {}).get('beats', []) if b.get('cut')}
+        blur = sc.render.use_motion_blur
         for n, f in enumerate(frames):
             sc.frame_set(f)
+            # 컷 경계 양쪽에서 카메라가 중간 공간을 가로지르는 잔상을 없앤다.
+            sc.render.use_motion_blur = blur and f not in cuts and f + 1 not in cuts
             sc.render.filepath = os.path.join(out, f'{f:05d}.png')
             bpy.ops.render.render(write_still=True)
             el = time.time() - t0
@@ -587,14 +600,19 @@ def main():
         report['render_seconds'] = round(time.time() - t0, 2)
         report['seconds_per_frame'] = round((time.time() - t0) / max(1, len(frames)), 3)
         report['out'] = out
-        # 애니풍 색 쏠림 검사(2026-11-20): 가운데 프레임이 한 색상(예: 남색)으로 덮였으면 경고 — 빠른 확인(ref)에서 먼저 잡는다
+        # 핵심 순간과 장면 경계까지 확인한다. 의도된 단색 연출은 시트에서 최종 판정한다.
         if args.mode == 'upgrade' and style == 'anime' and frames:
             mid = frames[len(frames) // 2]
-            ga = shinkai.grade_audit(os.path.join(out, f'{mid:05d}.png'), 0.6 if (manifest.get('anime') or {}).get('time') == 'night' else 0.75)
-            report['anime_grade'] = ga
-            if ga.get('warn'):
-                report['warnings'].append(f"애니풍 색이 한쪽으로 쏠림: 색상 {ga['top_hue_deg']}° 가 칠해진 화소의 {ga['share'] * 100:.0f}% "
-                                          f"(프레임 {mid}) — manifest.anime 의 time·glow 를 확인하고 PALETTE 를 고친다")
+            limit = 0.6 if (manifest.get('anime') or {}).get('time') == 'night' else 0.75
+            report['anime_grades'] = {}
+            for frame in sorted(set(frames).intersection(ref) | {mid}):
+                ga = shinkai.grade_audit(os.path.join(out, f'{frame:05d}.png'), limit)
+                report['anime_grades'][frame] = ga
+                if ga.get('error'):
+                    report['warnings'].append(f"색 측정 불가 (프레임 {frame}): {ga['error']}")
+                elif ga.get('warn'):
+                    report['warnings'].append(f"애니풍 색 쏠림 (프레임 {frame}) — {ga['top_hue_deg']}°가 유채색 화소의 {ga['share']:.0%}")
+            report['anime_grade'] = report['anime_grades'][mid]
     report['total_seconds'] = round(time.time() - t_start, 2)
     summary = args.summary or os.path.join(proj, 'blender', f'summary_{args.quality}.json')
     os.makedirs(os.path.dirname(summary), exist_ok=True)

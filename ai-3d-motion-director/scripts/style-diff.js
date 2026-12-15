@@ -55,13 +55,17 @@ main(async () => {
     pairs.push(p); if (p.same) same.push(p);
   }
   const onlyA = Object.keys(a.list).filter((n) => !b.list[n]).length, onlyB = Object.keys(b.list).filter((n) => !a.list[n]).length;
-  const share = pairs.length ? same.length / pairs.length : 0;
-  const report = { a: { project: path.resolve(A), style: a.style }, b: { project: path.resolve(B), style: b.style }, threshold: thr, compared: pairs.length, same: same.length, share: +share.toFixed(3), onlyA, onlyB, pairs };
+  const share = pairs.length ? +(same.length / pairs.length).toFixed(3) : null;
+  const report = { a: { project: path.resolve(A), style: a.style }, b: { project: path.resolve(B), style: b.style }, threshold: thr, compared: pairs.length, same: same.length, share, onlyA, onlyB, pairs };
   const out = path.join(path.resolve(A), 'out', 'check', 'style_diff.json');
   await writeJSON(out, report);
+  if (!pairs.length) {
+    console.log('[결과] 측정 불가 · 비교할 공통 재질 그림이 없습니다. 같은 시각의 시트를 직접 비교하세요.');
+    return;
+  }
   console.log(`[정보] ${a.style} 대 ${b.style}: 이름이 같은 styleAware 그림 ${pairs.length}쌍 비교, 사실상 같은 그림 ${same.length}쌍(${(share * 100).toFixed(0)}%) · 한쪽에만 있는 재질 ${onlyA}/${onlyB}`);
   if (same.length) console.log(`[정보] 같은 그림: ${same.slice(0, 12).map((p) => `${p.name}(상관 ${p.corr})`).join(', ')}${same.length > 12 ? ' …' : ''}`);
   if (same.length) console.log(`[경고] styleAware 로 표시했지만 ${a.style}·${b.style} 에서 같은 그림 ${same.length}개 — 형태별 그리기(kit/lit.js LIT_LOOK 등)를 실제로 다르게 하세요. 색 보정만 다른 것은 형태 차이가 아닙니다.`);
-  else console.log('[결과] 형태별 그림이 모두 서로 다릅니다.');
+  else console.log('[결과] 비교한 재질 그림 중 같은 그림이 없습니다.');
   console.log(`[완료] ${out}`);
 });

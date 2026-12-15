@@ -1,5 +1,7 @@
 # Blender 이전·그래픽 업그레이드
 
+출력이 Blender 고품질 MP4일 때 적용한다. 실사 `photoreal`은 AgX와 실사 재질·형태 보강을 쓴다. 세로 센서 높이와 화각을 넘겨 초점거리를 복원한다. `--quality semi`는 EEVEE 품질 단계다. HTML 전용 효과는 GLB로 옮길 수 있는지 확인하고 불일치는 비교 시트에 남긴다.
+
 위치: Three.js 미리보기는 **초안**(`render-preview.js` 로 그대로 영상으로 쓸 수 있다), Blender EEVEE 렌더는 **고품질 완성본**이다. 사용자가 더 높은 품질을 원할 때만 이 단계를 한다. Cycles 렌더는 이 스킬에서 쓰지 않는다.
 원칙: **연출은 유지하고 그래픽만 올린다.** 길이·장면 순서·카메라 경로·구도·움직임·타이밍·전환·보이는 내용은 그대로, 재질·조명·그림자·반사·굴절·대기·렌더 품질만 바꾼다.
 모든 요소가 자동으로 완벽히 옮겨진다고 가정하지 않는다. 옮긴 뒤 반드시 `compare.js` 로 확인한다.
@@ -52,7 +54,7 @@ scene.js ─export-scene.js─▶ export/
 | PointLight / SpotLight (cd) | Point / Spot (W) | ×4π. Spot 크기 = 2×angle, blend = (cos(a(1−p))−cos a)/(1−cos a) |
 | RectAreaLight | Area | 크기 그대로, 세기 ×1 (검증 안 됨 — 쓰면 compare 로 확인) |
 | Ambient/HemisphereLight | 월드 조명 세기에 합산 | 근사 |
-| castShadow | 복원 모드는 그대로, 업그레이드 모드는 모든 조명에 그림자(부드러운 크기) |
+| castShadow | 복원 모드는 그대로, 업그레이드는 기본 켜짐. 개별 조명의 등록 옵션 `upgrade:{shadow:false}`로 끌 수 있다. |
 복원 모드 검증 결과(스마트폰 데모): 투영 위치 오차 최대 0.06px, 자동 노출 보정 +0.4EV 이내.
 
 ## 3. GLB 로 넘어가지 않는 것과 처리

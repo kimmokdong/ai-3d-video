@@ -1,7 +1,8 @@
 # scene.js 계약 (런타임 v1)
 
 프로젝트 = `index.html` + `scene.js` + `director.md` + `runtime/`(스킬에서 복사) + `vendor/three/`(r170). `new-project.js` 가 만든다.
-스킬의 런타임이 바뀌면 `node <스킬>/scripts/new-project.js <프로젝트> --update-runtime`.
+기존 프로젝트는 이전 런타임으로 계속 사용할 수 있다. 새 기능이 필요하면 프로젝트별 변경을 보존한 뒤 `node <스킬>/scripts/new-project.js <프로젝트> --update-runtime`을 실행한다. 이 명령은 기존 runtime/을 교체한다.
+핵심 순간과 형상·동작 도구의 예제는 [장면 설계와 제작](scene-design.md) 참고.
 
 ## 1. 모양
 ```js
@@ -9,13 +10,17 @@ import { mat } from './runtime/kit/materials.js';
 import { studio, ground, threePoint, fog, wetReflector } from './runtime/kit/env.js';  // wetReflector: 젖은 바닥 반사(미리보기 전용, 세로로 번지는 반사)
 import { orbit, spline, breathe } from './runtime/kit/camera.js';
 import { explode, popIn, popOut, fadeOverlay } from './runtime/kit/motion.js';
+import { loft, sweep } from './runtime/kit/shape.js';
+import { pathMotion, flight, response } from './runtime/kit/kinematics.js';
 import { particles, glow, ring, rain } from './runtime/kit/fx.js';      // rain(ctx, id, { box, count, speed, wind, splashes, groundY }) — 빗줄기 + 바닥 파문(효과 레이어)
 import { phase, smoothstep, lerp } from './runtime/kit/ease.js';
 import { litKit } from './runtime/kit/lit.js';             // 간판·화면·진열창·실내를 형태별로(스타일 사각지대 방지)
 
 export default {
   meta: { title, duration, fps: 30, aspect: '16:9', background: '#0d1015', fov: 35, exposure: 1,
-          style: 'semi' | 'toon' | 'anime' | 'miniature' | 'iso', // references/styles.md (기본 semi)
+          beats: [{t:1.2, label:'두 물체가 나란히 보인다', subjects:['first','second'], span:0.1}],
+          style: 'photoreal' | 'semi' | 'toon' | 'anime' | 'miniature' | 'iso', // references/styles.md (기본 semi)
+          photo: { focalMm: 40, sensorHeightMm: 24, ev: 0 }, // 실사 전용, fov 미지정 시 렌즈로 화각 계산
           anime: { time: 'day' },                                  // (anime) 팔레트 day|sunset|night, threshold·soft·paint·outline·bloom·diffusion·saturation·vignette (kit/anime.js) · Blender 마감: brush(붓 질감 0~1, 기본 0.7)·blenderGrass(false 면 풀밭 안 깜)
           dof: { fstop: 2, maxblur: 0.02 },                        // (선택) 피사계 심도. 원근 카메라 전용
           camera: 'perspective' | 'ortho', orthoHeight: 12,         // 직교(iso 기본). 보이는 세로 높이(m)
@@ -31,7 +36,7 @@ export default {
 ## 2. ctx (build 에서)
 | API | 설명 |
 |---|---|
-| `ctx.add(id, object3D, { parent, important, label, upgrade })` | 메시·그룹 등록. `parent` 는 부모 id. `important: true` = 화면 이탈 검사·Blender 위치 비교 대상(장면의 주인공들) |
+| `ctx.add(id, object3D, { parent, important, track, label, upgrade })` | 메시·그룹 등록. `parent`는 부모 id. `important:true`는 영상 전체에 걸쳐 화면 이탈과 위치 검사. `track:true`는 위치만 추적. `meta.beats[].subjects`에 적은 id도 자동 추적한다. |
 | `ctx.light(id, light, opts)` | 조명. Directional/Spot 의 `target` 은 자동 등록 — `light.target.position` 으로 방향 지정 |
 | `ctx.fx(id, object3D, { mode, blend, recipe, params })` | 효과. `mode: 'composite'`(기본, Three.js 로 레이어 렌더 후 합성) / `'transfer'`(일반 메시처럼 GLB 이전) / `'recreate'`(Blender 레시피) · `blend: 'add'`(빛·불꽃) / `'normal'`(연기) |
 | `ctx.overlay(id, { html, className, x, y, anchor, offset, style })` | 화면 글자(HTML). 1920×1080 논리 좌표. `anchor: '오브젝트 id'` 면 그 3D 위치를 따라다니는 라벨. 클래스: `ov-title`(84px) / `ov-caption`(44px) / `ov-label`(34px) / `ov-bubble`(말풍선, anchor 와 함께) / `ov-diagram`(지시선 이름표, `dy:-101` 이면 점이 앵커에) / `ov-zone`(구역 이름) / 스타일 자막 `cap-toon` `cap-mini` `cap-iso`(+`-title`) |
@@ -39,6 +44,7 @@ export default {
 | `ctx.get(id)` | 등록된 오브젝트 |
 | `ctx.rng()` | 고정 시드 난수(build 에서만) |
 | `ctx.target` | 카메라가 바라보는 점(Vector3). update 에서 바꿀 수 있다 |
+| `ctx.assetURL(url)` | 직접 로드하는 리소스의 오프라인 주소 해석. [HTML](html-output.md) 참고 |
 | `ctx.loadGLB(url)` | 외부 GLB 에셋(프로젝트 폴더 안 상대 경로). 불러온 장면을 `ctx.add` 로 등록 |
 | `ctx.THREE, ctx.scene, ctx.camera, ctx.renderer, ctx.meta` | 원본 객체 |
 

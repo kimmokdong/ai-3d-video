@@ -3,7 +3,7 @@
 ## 1. 기존 bangmotion-visual-director 분석 요약
 | 구성 | 내용 | 신규 스킬에서 |
 |---|---|---|
-| 8종 스타일 도감·갤러리·선택 서버 | HTML/CSS/SVG/Three.js 5초 데모, `selection.json` | 그대로 쓰지 않음. 이 스킬은 3D 스타일 4종(`styles.md`)과 자체 갤러리(`gallery/`, 데모 4편에서 생성) |
+| 8종 스타일 도감·갤러리·선택 서버 | HTML/CSS/SVG/Three.js 5초 데모, `selection.json` | 3D 스타일 6종(`styles.md`)과 자체 갤러리(`gallery/`) |
 | `shared/runtime.js` 재생 계약 `render(t)` 순수 함수, `?t=`, `__demo.seek` | 결정적 재생 | **원리 재사용** → 3D 용 `runtime/director.js`(id 레지스트리·키프레임·베이킹 추가). `window.__demo` 호환 유지 |
 | `references/bangmotion-directing-library.md` | bang-motion 원문 기반 연출기법 카드 | **복사 재사용**(수정 없음). 3D 대응표는 `directing-system.md §4` |
 | `references/graphic-quality-director.md` | 6분야 품질 시트 + 시각 QA | **체계 재사용** → 세미리얼 3D 전용 `quality-3d.md`, `verification.md` |
@@ -14,7 +14,9 @@
 기존 스킬 파일은 읽기만 했다. 신규 스킬은 독립 폴더이며 기존 스킬 없이도 실행된다(필요한 것은 복사해 들고 있다).
 
 ## 2. 신규 개발
-- 대화형 감독: `director-dialogue.md`(판단 7항목, 질문 0~2개 규칙)
+- 대화형 감독: `director-dialogue.md`(판단 8항목, 질문 0~2개 규칙)
+- 장면 설계와 동작 도구: `scene-design.md`, `runtime/kit/shape.js`, `runtime/kit/kinematics.js`
+- 검사 시점과 투영·가림: `scripts/review.js`, `runtime/kit/visibility.js`
 - 연출 설계 시스템: `directing-system.md`(8단계, 3D 구성요소, 신규 연출 원칙)
 - 3D 런타임: id 레지스트리, 키프레임 DSL, 절차적 update, 레이어(base/fx/overlay), 미리보기 플레이어, GLB·채널·환경 HDR 내보내기
 - kit: 재질 프리셋(Blender 와 이름 공유), 환경, 카메라 경로, 분해·등장, 결정적 입자
@@ -44,7 +46,7 @@ Blender 모듈은 독립 실행된다: `blender -b -P blender/ai3d_build.py -- -
 ```
 <프로젝트>/
 ├── index.html  scene.js  director.md  sound.json  (+ content.js, runtime/, vendor/)
-├── out/        check/, threejs-preview.mp4, blender-*.mp4, compare/, transfer-report.md, sound/(mix.wav, SOUND.md, CREDITS.txt, waveform.png, final-*.json)
+├── out/        scene.html(기본), check/, threejs-preview.mp4, blender-*.mp4, compare/, transfer-report.md, sound/(mix.wav, SOUND.md, CREDITS.txt, waveform.png, final-*.json)
 ├── export/     scene.glb, channels.json, manifest.json, environment.hdr, reference/, layers/
 └── blender/    scene_<모드>_<품질>.blend, <모드>_<품질>/(frames, summary.json, calib)
 ```

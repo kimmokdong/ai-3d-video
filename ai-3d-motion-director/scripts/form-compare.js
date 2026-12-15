@@ -13,7 +13,7 @@ const { ROOT, projectPaths, findBlender, runBlender, launchBrowser, contactSheet
 const { exportProject } = require('./export-scene');
 
 const BUILD = path.join(ROOT, 'blender', 'ai3d_build.py');
-const NAME = { semi: '세미리얼', toon: '애니메이션풍', miniature: '미니어처 모형', iso: '아이소메트릭' };
+const NAME = { photoreal: '실사', semi: '세미리얼', anime: '일본 애니메이션풍', toon: '3D 카툰', miniature: '미니어처 모형', iso: '아이소메트릭' };
 
 main(async () => {
   const o = parseArgs(process.argv.slice(2), { values: ['frames', 'scale', 'samples', 'thumbs', 'styles', 'exposure'], flags: ['re-export'] });

@@ -29,6 +29,8 @@ async function ensureExport(paths, force) {
     }
   }
   assetFiles(path.join(paths.project, 'assets'));
+  assetFiles(path.join(paths.project, 'runtime'));
+  inputs.push(path.join(__dirname, 'review.js'), path.join(__dirname, 'export-scene.js'));
   const stale = !fsSync.existsSync(glb) || !fsSync.existsSync(path.join(paths.exportDir, 'manifest.json')) ||
     inputs.some((file) => fsSync.statSync(file).mtimeMs > fsSync.statSync(glb).mtimeMs);
   if (stale || force) {
@@ -105,13 +107,13 @@ main(async () => {
   manifest.exportFps = channels.fps;
   const mode = o.mode || 'upgrade';
   const qualities = [quality];
-  const opts = { view: o.view || 'ACES 1.3', noForm: !!o['no-form'] };
+  const opts = { view: o.view || (manifest.style === 'photoreal' ? 'AgX' : 'ACES 1.3'), noForm: !!o['no-form'] };
   const results = [];
   for (const q of qualities) {
     const tag = `${mode}_${q}`;
     const work = path.join(paths.blenderDir, tag);
     const framesDir = path.join(work, 'frames');
-    console.log(`\n[진행] ${tag} — ${q === 'semi' ? 'EEVEE(세미리얼 고품질)' : 'EEVEE 빠른 확인'}`);
+    console.log(`\n[진행] ${tag} — ${q === 'semi' ? 'EEVEE(고품질)' : 'EEVEE 빠른 확인'}`);
     let exposure = 0, calib = null;
     if (manifest.style === 'anime' && (!o.exposure || o.exposure === 'auto')) {
       console.log('[정보] 일본 애니메이션풍: 노출 자동 보정 생략(애니 마감이 하늘·해·색을 새로 정한다)');
@@ -122,7 +124,9 @@ main(async () => {
     } else exposure = Number(o.exposure);
     if (o.estimate) {
       const frames = o.frames === 'ref' ? manifest.referenceFrames.length : manifest.frames;
-      console.log(`[정보] 예상: ${frames}프레임 × (해상도 100% 기준 대략 ${(calib ? calib.secondsPerFrameAt25 * 3 : 0).toFixed(1)}s) — 실제 시간은 첫 프레임 진행 로그로 확인`);
+      console.log(calib?.secondsPerFrameAt25
+        ? `[정보] 예상: ${frames}프레임 × (해상도 100% 기준 대략 ${(calib.secondsPerFrameAt25 * 3).toFixed(1)}s) — 실제 시간은 첫 프레임 진행 로그로 확인`
+        : `[정보] ${frames}프레임 · 시간 측정 전입니다. --quality draft --frames ref 로 먼저 확인하세요.`);
       continue;
     }
     await fs.rm(framesDir, { recursive: true, force: true });
@@ -139,6 +143,7 @@ main(async () => {
       },
     });
     const summary = await readJSON(path.join(work, 'summary.json'));
+    for (const msg of summary.warnings || []) console.log('[경고] ' + msg);
     summary.calibration = calib;
     summary.exposure_auto = exposure;
     await fs.writeFile(path.join(work, 'summary.json'), JSON.stringify(summary, null, 1));

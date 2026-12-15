@@ -19,6 +19,7 @@ import { mulberry32 } from '../director.js';
 
 /** 형태별 그리기 규칙(표). 새 형태를 추가하면 여기 한 줄을 더한다. */
 export const LIT_LOOK = {
+  photoreal: { glowBlur: 0, tubes: true, dirt: 0.18, round: 0, outline: 0, sat: 0.92, signE: 1.12, winE: 0.72, font: '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' },
   semi:  { glowBlur: 0,    tubes: true,  dirt: 0.25, round: 0,    outline: 0,    sat: 1.0,  signE: 1.3, winE: 0.9, font: '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' },
   anime: { glowBlur: 0.08, tubes: false, dirt: 0,    round: 0.06, outline: 0,    sat: 1.15, signE: 2.0, winE: 1.1, font: '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif' },
   toon:  { glowBlur: 0,    tubes: false, dirt: 0,    round: 0.22, outline: 0.22, sat: 1.3,  signE: 1.6, winE: 1.0, font: '"Jua","Malgun Gothic","Apple SD Gothic Neo",sans-serif' },
@@ -33,7 +34,7 @@ const satHex = (hex, k) => { if (k === 1) return hex; const c = new THREE.Color(
 const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
 const cyl = (r, h, x, y, z, n = 12) => new THREE.CylinderGeometry(r, r, h, n).translate(x, y, z);
 
-export function litKit(ctx, style = 'semi') {
+export function litKit(ctx, style = ctx?.meta?.style ?? 'semi') {
   const K = lookOf(style), toon = style === 'toon', cache = new Map();
   const once = (key, make) => { if (!cache.has(key)) cache.set(key, make()); return cache.get(key); };
   const seedOf = (s) => [...String(s)].reduce((a, c) => a + c.charCodeAt(0), 7);
@@ -95,7 +96,7 @@ export function litKit(ctx, style = 'semi') {
       const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, base[0]); gr.addColorStop(1, base[1]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       if (kind === 'blinds') for (let y = 0; y < h; y += 7) { g.fillStyle = 'rgba(70,40,20,0.35)'; g.fillRect(0, y, w, 2); }
       else { g.fillStyle = 'rgba(30,20,15,0.55)'; for (let i = 0; i < 3; i++) g.fillRect(r() * w * 0.8, h * (0.45 + r() * 0.3), w * (0.12 + r() * 0.2), h); }
-      if (style === 'semi') { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 0, w, h * 0.08); }
+      if (style === 'semi' || style === 'photoreal') { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 0, w, h * 0.08); }
       g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(w / 2 - 2, 0, 4, h);
     });
   }

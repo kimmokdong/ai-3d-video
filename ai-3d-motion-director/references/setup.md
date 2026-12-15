@@ -2,13 +2,13 @@
 
 | 준비물 | 용도 | 없을 때 |
 |---|---|---|
-| Node.js 18+ | 모든 스크립트 | 필수. https://nodejs.org |
+| Node.js 20+ | 모든 스크립트 | 필수. https://nodejs.org |
 | Chrome 또는 Edge | 미리보기 캡처·검증·내보내기(헤드리스 WebGL) | 필수 |
-| ffmpeg | MP4·합성 | Windows: `winget install Gyan.FFmpeg` / macOS: `brew install ffmpeg`. 없으면 HTML 미리보기까지만 |
+| ffmpeg | MP4·합성 | Windows: `winget install Gyan.FFmpeg` / macOS: `brew install ffmpeg`. 없어도 HTML 제작 가능 |
 | Blender 4.2+ (5.x 권장) | 그래픽 업그레이드 | Windows: `winget install BlenderFoundation.Blender`. 기본 설치 위치를 자동으로 찾고, 다른 곳이면 환경변수 `BLENDER_PATH` |
 | GPU | Blender EEVEE 렌더(그래픽 카드로 그린다) | 내장 그래픽이면 느리다 — 초안 영상(`render-preview.js`)을 그대로 쓰거나 `--scale 50` |
 
-설치: `node scripts/install.js` (Claude Code `~/.claude/skills/ai-3d-motion-director`, `--codex`, `--all`). 설치 폴더의 `scripts/` 에서 `npm install`(playwright-core) 까지 한다.
+설치: `node scripts/install.js` (Claude Code `~/.claude/skills/ai-3d-motion-director`, `--codex`, `--all`). 설치 폴더의 `scripts/` 에서 `npm install`(playwright-core와 es-module-lexer) 까지 한다.
 
 ## 문제 해결
 | 증상 | 원인·해결 |

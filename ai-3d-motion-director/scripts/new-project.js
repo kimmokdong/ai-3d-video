@@ -1,14 +1,14 @@
 'use strict';
-// 새 영상 프로젝트 만들기.  node scripts/new-project.js <폴더> --title "제목" [--duration 10]
+// 새 영상 프로젝트 만들기.  node scripts/new-project.js <폴더> --title "제목" [--duration 10] [--style photoreal]
 // 기존 프로젝트의 runtime/vendor 만 최신으로:  node scripts/new-project.js <폴더> --update-runtime
 const fs = require('node:fs');
 const path = require('node:path');
 const { ROOT, copyDir, parseArgs, main } = require('./lib');
 
 main(async () => {
-  const o = parseArgs(process.argv.slice(2), { values: ['title', 'duration'], flags: ['update-runtime', 'force'] });
+  const o = parseArgs(process.argv.slice(2), { values: ['title', 'duration', 'style'], flags: ['update-runtime', 'force'] });
   const dir = o._[0];
-  if (!dir) throw new Error('사용법: node scripts/new-project.js <폴더> --title "제목" [--duration 10]');
+  if (!dir) throw new Error('사용법: node scripts/new-project.js <폴더> --title "제목" [--duration 10] [--style photoreal]');
   const dest = path.resolve(dir);
   const exists = fs.existsSync(path.join(dest, 'index.html'));
   const copyRuntime = () => {
@@ -25,12 +25,17 @@ main(async () => {
     return;
   }
   if (exists && !o.force) throw new Error(`이미 프로젝트가 있습니다: ${dest} (runtime 만 갱신하려면 --update-runtime)`);
-  const title = o.title || path.basename(dest);
+  const style = o.style ?? 'semi';
+  // 브라우저와 같은 목록에서 검사한다.
+  const { STYLES } = await import('../runtime/kit/style.js');
+  if (!Object.hasOwn(STYLES, style)) throw Error(`알 수 없는 스타일 ${style} (${Object.keys(STYLES).join(', ')})`);
+  const title = (o.title || path.basename(dest)).replace(/[<>"'`\\\r\n]/g, '');
   const duration = String(Number(o.duration) > 0 ? Number(o.duration) : 10);
   fs.mkdirSync(dest, { recursive: true });
   for (const f of ['index.html', 'scene.js', 'director.md', 'sound.json']) {
     const text = fs.readFileSync(path.join(ROOT, 'templates', 'project', f), 'utf8')
-      .replaceAll('__TITLE__', title.replace(/[<>"`]/g, '')).replaceAll('__DURATION__', duration);
+      .replaceAll('__DURATION__', duration).replaceAll('__STYLE__', style)
+      .replaceAll('__STYLE_NAME__', STYLES[style].name).replaceAll('__TITLE__', () => title);
     fs.writeFileSync(path.join(dest, f), text);
   }
   copyRuntime();

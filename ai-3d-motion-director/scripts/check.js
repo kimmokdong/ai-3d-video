@@ -7,6 +7,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { openProject, captureAt, contactSheet, imageStats, writeJSON, parseArgs, main } = require('./lib');
+const { reviewPlan, inspectBeats, motionWarnings } = require('./review');
 
 main(async () => {
   const o = parseArgs(process.argv.slice(2), { values: ['times', 'columns', 'fps'], flags: [] });
@@ -35,13 +36,29 @@ main(async () => {
     else notes.push(`결정성 통과 (t=${mid}s 재렌더 차 ${diff.toFixed(5)})`);
 
     // 프레임 단위 상태 샘플링(중요 오브젝트 투영, 카메라 경로)
-    const fps = Number(o.fps) || 10;
+    const fps = Number(o.fps) || meta.fps;
     const bake = await page.evaluate((f) => {
-      const b = window.__director.bake(f);
-      return { frames: b.frames, projections: b.projections, cam: b.camera.matrixWorld };
+      const b = window.__director.bake(f, {reviewOnly:true});
+      return { fps: b.fps, frames: b.frames, projections: b.projections, camera: { matrixWorld: b.camera.matrixWorld },
+        important: window.__director.importantIds ?? Object.keys(b.projections) };
     }, fps);
+    const plan = reviewPlan(meta, scenes, bake, o.times ? o.times.split(',').map(Number) : undefined);
+    const masks = await page.evaluate(({plan, fps}) => {
+      const masks = {};
+      const d = window.__director;
+      for (const b of plan.beats) if (plan.frames.includes(b.frame) && d.visibilityAt) {
+        const row = masks[b.frame] ||= {};
+        for (const id of b.subjects) row[id] ??= d.visibilityAt(b.frame / fps, id);
+      }
+      return masks;
+    }, {plan, fps});
+    const review = inspectBeats(plan, meta, bake.projections, masks);
+    issues.push(...review.issues, ...motionWarnings(bake, meta, plan));
+    notes.push('구도 측정 ' + review.measured + '/' + review.tracked.length + '개 · 핵심 순간 ' + plan.beats.length + '개 · 자동 추가 ' + plan.automatic.length + '개');
+    for (const b of plan.beats) notes.push('직접 확인 ' + (b.frame / fps).toFixed(3) + 's · ' + b.label);
     const W = meta.width, H = meta.height, mx = W * 0.04, my = H * 0.04;
     for (const [id, list] of Object.entries(bake.projections)) {
+      if (!bake.important.includes(id)) continue; // 잠깐 등장하는 대상은 지정 시점에만 화면 안에 있으면 된다.
       let off = [], clipped = [], tiny = [], behind = [];
       list.forEach((p, i) => {
         const t = +(i / fps).toFixed(2);
@@ -59,31 +76,15 @@ main(async () => {
       if (clipped.length > list.length * 0.3) issues.push({ level: 'warn', what: `중요 오브젝트 "${id}" 가 화면 가장자리에서 자주 잘림`, at: span(clipped) });
       if (tiny.length > list.length * 0.5) issues.push({ level: 'warn', what: `중요 오브젝트 "${id}" 가 너무 작게 보임(화면 높이 3% 미만)`, at: span(tiny) });
     }
-    // 카메라 순간이동: 프레임 간 이동량이 중앙값의 6배 이상이고 절대량도 큰 경우
-    const pos = [];
-    for (let i = 0; i < bake.frames; i++) pos.push([bake.cam[i * 16 + 12], bake.cam[i * 16 + 13], bake.cam[i * 16 + 14]]);
-    const steps = pos.slice(1).map((p, i) => Math.hypot(p[0] - pos[i][0], p[1] - pos[i][1], p[2] - pos[i][2]));
-    const sorted = steps.slice().sort((x, y) => x - y);
-    const med = sorted[Math.floor(sorted.length / 2)] || 0;
-    const scale = Math.max(...pos.map((p) => Math.hypot(...p))) || 1;
-    steps.forEach((s, i) => { if (s > Math.max(med * 6, scale * 0.08)) issues.push({ level: 'warn', what: '카메라 순간이동(튐) 의심', at: `${(i / fps).toFixed(2)}→${((i + 1) / fps).toFixed(2)}s`, step: +s.toFixed(3) }); });
-
-    // 대표 프레임 + Contact Sheet
-    let times = o.times ? o.times.split(',').map(Number) : null;
-    if (!times) {
-      const set = new Set([0]);
-      for (const s of scenes) { set.add(+s.start.toFixed(2)); set.add(+((s.start + s.end) / 2).toFixed(2)); }
-      set.add(+(D - 1 / meta.fps).toFixed(3));
-      times = [...set].sort((x, y) => x - y);
-      while (times.length > 12) times = times.filter((_, i) => i % 2 === 0 || i === times.length - 1);
-    }
+    const times = plan.frames.map(f => f / fps);
     const cells = [];
     for (const t of times) {
       const buf = await captureAt(page, t);
-      const file = path.join(outDir, `t${t.toFixed(2).replace('.', '_')}.png`);
+      const file = path.join(outDir, `t${t.toFixed(fps > 100 ? 4 : 2).replace('.', '_')}.png`);
       await fs.writeFile(file, buf);
       const sc = scenes.find((s) => t >= s.start && t < s.end) || scenes[scenes.length - 1];
-      cells.push({ buffer: buf, label: `${t.toFixed(2)}s · ${sc.label}`, file });
+      const labels = plan.beats.filter(b => b.frame === Math.round(t * fps)).map(b => b.label);
+      cells.push({ buffer: buf, label: `${t.toFixed(2)}s · ${labels.join(' / ') || sc.label}`, file });
     }
     const stats = await imageStats(browser, cells.map((c) => c.buffer));
     stats.forEach((s, i) => { if (s.std < 0.025) issues.push({ level: 'warn', what: `거의 단색 화면(빈 화면 의심)`, at: `${times[i]}s`, std: +s.std.toFixed(4) }); });
@@ -98,7 +99,9 @@ main(async () => {
     ov.forEach((list, i) => list.forEach((r) => { if (r.x0 < r.W * 0.03 || r.y0 < r.H * 0.03 || r.x1 > r.W * 0.97 || r.y1 > r.H * 0.97) issues.push({ level: 'warn', what: `글자 "${r.text}" 가 화면 가장자리(3%) 밖`, at: `${times[i]}s` }); }));
 
     // 스타일 사각지대: 형태 처리가 닿지 않는 요소(스스로 빛나는 그림·빛을 안 받는 재질·그려 넣은 질감)가 화면 밝기를 얼마나 차지하나
-    const audits = await page.evaluate((ts) => ts.map((t) => window.__director.styleAudit(t)), times);
+    const audits = await page.evaluate((ts) => window.__director.styleAudit ? ts.map((t) => window.__director.styleAudit(t)) : [], times);
+    if (!audits.length) issues.push({level:'warn', what:'이전 런타임에서 스타일 사각지대 측정 불가. 시트를 직접 확인하세요.'});
+    else {
     // 그림을 저장할 시각: 사각지대가 가장 큰 때. 모두 0% 면 그려 넣은 질감이 가장 큰 때, 그것도 0 이면 가운데 시각(예전엔 0초 첫 장면이 저장돼 쓸모없었다, 2026-11-20)
     let worst = audits.reduce((a, b) => (b.blindLight > a.blindLight ? b : a), audits[0]);
     if (!(worst.blindLight > 0.001)) { const pic = audits.reduce((a, b) => (b.pictureLight > a.pictureLight ? b : a), audits[0]); worst = pic.pictureLight > 0.001 ? pic : audits[Math.floor(audits.length / 2)]; }
@@ -114,16 +117,19 @@ main(async () => {
       // 같은 내용을 여러 형태로 만들 때(폴더가 semi·anime·toon 처럼 나란히 있으면): 다른 형태의 style_blind.png 와 같은 시각의 styleAware 화소를 비교하라고 알림
       if (shot.styleAware.length) notes.push('여러 형태를 만들면 형태마다 check 를 돌린 뒤 node <스킬>/scripts/style-diff.js <형태A 프로젝트> <형태B 프로젝트> 로 styleAware 그림이 실제로 다른지 확인');
       for (const a of audits) delete a.image; }
+    }
     const sheet = await contactSheet(browser, cells, { columns: Number(o.columns) || 4, cellWidth: 560, title: `${meta.title} — Three.js 미리보기 점검`, out: path.join(outDir, 'sheet.png') });
     const info = await page.evaluate(() => window.__director.info());
     notes.push(`오브젝트 ${info.objects}개 · 트랙 ${info.tracks}개 · 삼각형 ${info.triangles.toLocaleString()} · 드로우콜 ${info.calls}`);
     for (const e of [...new Set(errors)]) issues.unshift({ level: 'error', what: `페이지 오류: ${e}` });
-    const report = { project: paths.project, meta, notes, issues, sheet, frames: cells.map((c) => c.file), styleAudit: audits };
+    const status = issues.some(i => i.level === 'error') ? '실패' : !review.measured ? '측정 불가' : issues.length ? '경고' : '통과';
+    const report = { project: paths.project, meta, notes, issues, sheet, frames: cells.map((c) => c.file), styleAudit: audits,
+      review: { ...review, plan, fps, status, visualReview: '직접 확인 필요' } };
     await writeJSON(path.join(outDir, 'report.json'), report);
     for (const n of notes) console.log(`[정보] ${n}`);
     for (const i of issues) console.log(`[${i.level === 'error' ? '오류' : '경고'}] ${i.what}${i.at ? ` @ ${i.at}` : ''}`);
     console.log(`[완료] Contact Sheet: ${sheet}`);
-    console.log(issues.some((i) => i.level === 'error') ? '[결과] 오류 있음 — 고친 뒤 다시 검사' : `[결과] 자동 검사 통과(경고 ${issues.length}건). Contact Sheet 를 눈으로 확인하세요.`);
+    console.log('[결과] 기술·구도 검사 ' + status + ' · 연출 의도는 시트에서 직접 확인하세요.');
     if (issues.some((i) => i.level === 'error')) process.exitCode = 2;
   } finally { await h.close(); }
 });

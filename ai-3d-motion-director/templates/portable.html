@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src data: blob:; font-src data: blob:; worker-src blob:">
+<title>{{title}}</title>
+<link rel="icon" href="data:,">
+<!--
+{{credits}}
+-->
+<style>
+{{css}}
+body {background:#090909; color:#fffaf0; user-select:none; -webkit-user-select:none}
+#app {cursor:pointer}
+#message {position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none;background:#121110;font-size:15px}
+[hidden] {display:none!important}
+nav {position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:clamp(5px,1vw,18px);padding:44px 3vw max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(11,8,4,.84));transition:opacity .25s;pointer-events:none}
+nav>* {pointer-events:auto}
+body.idle nav {opacity:0}
+body.idle nav>*,time {pointer-events:none}
+body.idle #app {cursor:none}
+button {border:0;background:transparent;color:inherit;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;cursor:pointer}
+button:hover {background:#fff2}
+button:focus-visible,input:focus-visible {outline:2px solid #ffe5a7;outline-offset:2px}
+svg {width:21px;height:21px;fill:currentColor}
+#play svg {width:24px;height:24px}
+time {font:500 13px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff9eb}
+input {flex:1;min-width:25px;height:32px;cursor:pointer;margin:0;appearance:none;background:linear-gradient(to right,#f4d89d var(--played,0%),#fff6 0) center/100% 4px no-repeat}
+input::-webkit-slider-thumb {appearance:none;width:13px;height:13px;background:#fff9eb;border-radius:50%}
+input::-moz-range-thumb {width:13px;height:13px;border:0;background:#fff9eb;border-radius:50%}
+@media(max-width:460px){button{width:35px}time{font-size:11px}#total{display:none}}
+</style>
+<script type="importmap">{{map}}</script>
+</head>
+<body>
+<main id="app" aria-label="3D 재생 화면"></main>
+<div id="message" role="status">장면을 준비하고 있습니다…</div>
+<nav hidden aria-label="재생 조작">
+<button id="play"><svg viewBox="0 0 24 24"><path/></svg></button>
+<time id="now">0:00.0</time>
+<input type="range" min="0" value="0" step="0.001" aria-label="재생 위치">
+<time id="total">0:00.0</time>
+<button id="sound" hidden title="소리 켜기 (M)" aria-label="소리 켜기 (M)"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"><path d="M3 9h4l5-4v14l-5-4H3z M15 9l6 6m0-6l-6 6"/></svg></button>
+<button id="full" title="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zm18 0v7h-2V5h-5V3zM3 21v-7h2v5h5v2zm18 0h-7v-2h5v-5h2z"/></svg></button>
+</nav>
+<script type="module">
+const $ = s=>document.querySelector(s);
+const message = $('#message'), nav=$('nav'), bar=$('input'), play=$('#play'), full=$('#full');
+try {
+  const THREE=await import('{{three}}');
+  const files={{resources}};
+  // 프로젝트를 기준으로 인코딩된 경로와 한글 파일 이름을 같은 키로 맞춘다.
+  THREE.DefaultLoadingManager.setURLModifier(url=>{
+    if (/^(data|blob):/.test(url))return url;
+    const u=new URL(url,'https://scene.invalid/');
+    const name=decodeURIComponent(u.pathname.slice(1));
+    if(u.origin!=='https://scene.invalid'||!Object.hasOwn(files,name))throw Error('내장 파일 없음 '+name);
+    return files[name];
+  });
+  const [{boot},{default:scene}]=await Promise.all([import('{{boot}}'),import('{{scene}}')]);
+  const api=await boot(scene,{clean:true});
+  const clock=t=>Math.floor(Math.round(t*10)/600)+':'+((Math.round(t*10)%600)/10).toFixed(1).padStart(4,'0');
+  const music={{sound}}, speaker=$('#sound');
+  if(music){
+    const audio=document.createElement('audio');
+    audio.src=music; audio.preload='auto';audio.hidden=true;
+    document.body.append(audio);
+    let enabled=false;
+    function sync(){
+      if((enabled||!api.playing)&&Math.abs(audio.currentTime-api.time)>.09) audio.currentTime=api.time;
+      if(enabled&&api.playing){
+        if(audio.paused&&!audio.ended) audio.play().catch(e=>{if(e.name!=='AbortError'){enabled=false;label();}});
+      } else if(!audio.paused)audio.pause();
+    }
+    function label(){
+      speaker.title=enabled?'소리 끄기 (M)':'소리 켜기 (M)';
+      speaker.setAttribute('aria-label',speaker.title); speaker.setAttribute('aria-pressed',String(enabled));
+      speaker.querySelector('path').setAttribute('d','M3 9h4l5-4v14l-5-4H3z '+(enabled?'M15 8q4 4 0 8m3-11q7 7 0 14':'M15 9l6 6m0-6l-6 6'));
+    }
+    speaker.hidden=false;
+    speaker.onclick=()=>{enabled=!enabled;label();sync()};
+    api.on(sync);label();
+  }
+  bar.max=api.duration;
+  $('#total').textContent=clock(api.duration);
+  let timer, lastPlaying, dragging=false, wasPlaying=false;
+  function wake(){
+    document.body.classList.remove('idle');
+    clearTimeout(timer);
+    if(api.playing) timer=setTimeout(()=>{
+      if(!nav.matches(':hover')&&!nav.querySelector(':focus-visible')) document.body.classList.add('idle');
+    },1800);
+  }
+  function toggle(){
+    if(api.playing) api.pause();
+    else {if(api.time>=api.duration) api.seek(0); api.play()}
+  }
+  api.on(st=>{
+    if(lastPlaying!==st.playing){
+      play.title=st.playing?'일시정지 (Space)':'재생 (Space)';
+      play.setAttribute('aria-label',play.title);
+      $('#play path').setAttribute('d',st.playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 3v18l14-9z');
+      lastPlaying=st.playing;
+      wake();
+    }
+    $('#now').textContent=clock(st.time);
+    if(!dragging) bar.value=st.time;
+    bar.style.setProperty('--played',st.time/api.duration*100+'%');
+  });
+  $('#app').onclick=play.onclick=toggle;
+  full.hidden=!document.fullscreenEnabled;
+  full.onclick=async()=>{
+    try {if(document.fullscreenElement) await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+    catch {full.hidden=true}
+  };
+  document.onfullscreenchange=()=>{
+    full.title=document.fullscreenElement?'전체 화면 종료 (F)':'전체 화면 (F)';
+    full.setAttribute('aria-label',full.title);
+  };
+  bar.onpointerdown=()=>{dragging=true;wasPlaying=api.playing;api.pause()};
+  bar.oninput=()=>api.seek(+bar.value);
+  function finish(){
+    if(!dragging)return;
+    dragging=false;
+    if(wasPlaying)api.play();
+    wake();
+  }
+  window.addEventListener('pointerup',finish);
+  window.addEventListener('pointercancel',finish);
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==='Space')toggle();
+    else if(e.code==='KeyM'&&!speaker.hidden)speaker.click();
+    else if(/^Digit[1-9]$/.test(e.code)&&api.scenes[Number(e.key)-1])api.playScene(api.scenes[Number(e.key)-1].id);
+    else if(e.code==='KeyF')full.click();
+    else if(e.code==='ArrowLeft'||e.code==='ArrowRight')api.seek(Math.max(0,Math.min(api.duration,api.time+(e.code==='ArrowLeft'?-1:1)/api.fps)));
+    else return;
+    e.preventDefault();wake();
+  });
+  for(const event of ['pointermove','pointerdown','focusin'])document.addEventListener(event,wake);
+  message.hidden=true;
+  nav.hidden=false;
+  api.setLoop(true);api.play();wake();window.__portableReady=true;
+} catch (error) {
+  window.__portableError=String(error.message||error).slice(0,300);
+  console.error(error);
+  message.textContent='3D 장면을 열지 못했습니다. WebGL 2와 그래픽 가속을 확인해 주세요. ' + window.__portableError;
+}
+</script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 /** 스타일별 형태 규칙. round = 짧은 변 대비 모서리 반지름 비율, roundMax = 반지름 상한(m), curve = 곡면 분할 배수,
  *  chunk = 비례 과장(애니메이션풍 통통함), surface = 미리보기 표면 노멀맵 종류, scatter = 흩뿌림 밀도 배수 */
 export const FORM = {
+  photoreal: { round: 0.018, roundMax: 0.012, seg: 5, curve: 1.4, chunk: 1, surface: 'real', scatter: 1.35, detail: 'high' },
   semi:      { round: 0.08, roundMax: 0.06, seg: 3, curve: 1.0,  chunk: 1.0,  surface: 'real',  scatter: 1.0, detail: 'high' },
   toon:      { round: 0.30, roundMax: 0.45, seg: 4, curve: 1.25, chunk: 1.12, surface: null,    scatter: 0,   detail: 'none' },
   miniature: { round: 0.16, roundMax: 0.12, seg: 2, curve: 0.75, chunk: 1.05, surface: 'model', scatter: 0.5, detail: 'low' },
@@ -28,7 +29,7 @@ export const PRESET_RECIPE = {
 
 const texCache = new Map();
 
-export function formKit(ctx, style = 'semi') {
+export function formKit(ctx, style = ctx?.meta?.style ?? 'semi') {
   const R = FORM[style] || FORM.semi;
   const rng0 = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
@@ -41,7 +42,7 @@ export function formKit(ctx, style = 'semi') {
       const rule = Math.min(R.roundMax ?? 1, m * (opts.round ?? R.round));
       let r = style === 'iso' ? Math.min(R.bevel, m * 0.25)
         : opts.r == null ? rule
-          : style === 'semi' || style === 'anime' ? opts.r : Math.max(opts.r, rule);
+          : style === 'semi' || style === 'photoreal' || style === 'anime' ? opts.r : Math.max(opts.r, rule);
       if (opts.round === 0) r = 0;
       if (r <= 1e-4) return new THREE.BoxGeometry(w, h, d);
       return new RoundedBoxGeometry(w, h, d, R.seg, Math.min(r, m / 2) * 0.999);

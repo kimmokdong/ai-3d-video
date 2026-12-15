@@ -26,6 +26,8 @@ function encodeHDR(width, height, data) {
   return Buffer.concat([header, px]);
 }
 
+const { reviewPlan } = require('./review');
+
 async function exportProject(dir, { fps, layers = true, refTimes, quiet = false } = {}) {
   const h = await openProject(dir, { quiet });
   const { page, meta, errors, paths } = h;
@@ -60,17 +62,9 @@ async function exportProject(dir, { fps, layers = true, refTimes, quiet = false 
       manifest.look.environmentMap = 'environment.hdr';
       manifest.look.envIntensity = env.intensity;
     }
-    const scenes = manifest.scenes;
-    // 비교 기준 시각: 시작·장면 경계 중간·끝 (프레임 격자에 맞춤)
-    let times = refTimes;
-    if (!times) {
-      const set = new Set([0]);
-      for (const s of scenes) set.add(Math.round(((s.start + s.end) / 2) * fps) / fps);
-      for (const s of scenes.slice(1)) set.add(Math.round(s.start * fps) / fps);
-      set.add((channels.frames - 1) / fps);
-      times = [...set].sort((a, b) => a - b);
-    }
-    manifest.referenceFrames = times.map((t) => Math.round(t * fps));
+    manifest.review = reviewPlan(meta, manifest.scenes, channels, refTimes);
+    manifest.referenceFrames = manifest.review.frames;
+    manifest.trackedIds = Object.keys(channels.projections);
     manifest.exportFps = fps;
     await fs.mkdir(path.join(exp, 'reference'), { recursive: true });
     await setLayer(page, 'base');
